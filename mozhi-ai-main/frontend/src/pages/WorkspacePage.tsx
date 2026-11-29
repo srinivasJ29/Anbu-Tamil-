@@ -4,6 +4,7 @@ import {
   BookOpen,
   ShieldCheck,
   WifiOff,
+  MapPin,
 } from 'lucide-react';
 import { translationApi } from '../api/translation';
 import { useAppStore } from '../stores/useAppStore';
@@ -175,14 +176,27 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
           </div>
         </section>
 
-        {/* Short About Section */}
+        {/* About & Institutional Patronage Section */}
         <section className="mt-16 rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-8 text-center sm:p-10">
           <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">
-            About Tamil Mandram
+            About Anbu Tamil
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-[var(--steel)] sm:text-sm">
-            Tamil Mandram bridges cultures through language intelligence. By uniting modern transformer models with deep Tamil linguistic scholarship, Tamil Mandram delivers translations that preserve rhythm, respect idiom, and eliminate friction across text, vision, and voice.
+            Anbu Tamil bridges cultures through language intelligence. Developed under the patronship and institutional guidance of Arul Anandar College (Autonomous), it unites modern neural transformer architectures with classical Tamil linguistic scholarship to deliver translations that preserve cultural rhythm, respect idiom, and eliminate friction across text, vision, and voice.
           </p>
+
+          <div className="mx-auto mt-6 flex flex-col items-center justify-center gap-1.5 border-t border-[var(--mist)]/80 pt-6">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--ink)]" />
+              Institutional Location
+            </span>
+            <p className="text-sm font-bold tracking-wide text-[var(--ink)]">
+              ARUL ANANDAR COLLEGE (AUTONOMOUS)
+            </p>
+            <p className="text-xs text-[var(--steel)]">
+              Karumathur - 625 514, Madurai, Tamilnadu, India.
+            </p>
+          </div>
         </section>
 
         {/* Minimal Ink Editorial Footer */}
