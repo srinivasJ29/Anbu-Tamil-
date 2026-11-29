@@ -361,7 +361,7 @@ export function CommandPalette({
         {/* Footer shortcuts */}
         <div className="flex items-center justify-between border-t border-[var(--mist)] bg-[var(--surface-raised)] px-4 py-2 text-[11px] text-[var(--steel)]">
           <span>Navigate with ↑ ↓, press Enter to select</span>
-          <span className="font-mono">Mozhi AI Command Hub</span>
+          <span className="font-mono">Tamil Mandram Command Hub</span>
         </div>
       </div>
     </div>

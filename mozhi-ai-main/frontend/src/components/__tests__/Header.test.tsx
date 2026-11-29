@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { Header } from '../Header';
 
 describe('Header Component', () => {
-  it('renders Anbu Tamil brand emblem and Mozhi AI wordmark', () => {
+  it('renders Anbu Tamil brand emblem and product wordmark', () => {
     render(
       <Header
         onOpenSettings={vi.fn()}
@@ -13,7 +13,7 @@ describe('Header Component', () => {
     );
 
     expect(screen.getByAltText(/Anbu Tamil Emblem/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mozhi AI/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tamil Mandram/i)).toBeInTheDocument();
   });
 
   it('renders unified mode switcher with Text, Image, Audio, and Live', () => {

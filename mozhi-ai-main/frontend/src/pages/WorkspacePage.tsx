@@ -10,6 +10,7 @@ import {
 import { translationApi } from '../api/translation';
 import { useAppStore } from '../stores/useAppStore';
 import type { InputMode } from '../types/translation';
+import { AnimatedHero } from '../components/AnimatedHero';
 import { LanguageBar } from '../components/LanguageBar';
 import { TextWorkspace } from '../features/text/TextWorkspace';
 import { ImageWorkspace } from '../features/image/ImageWorkspace';
@@ -39,94 +40,14 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
         </div>
       )}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-20 sm:px-6 lg:px-8">
-        {/* Editorial Hero Header */}
-        <div className="mb-8 text-center sm:mb-12">
-          {/* Brand Emblem Badge */}
-          <div className="mb-5 inline-flex items-center gap-3 rounded-2xl bg-[#111111] p-2 pr-4 shadow-lg ring-1 ring-white/15 transition-transform hover:scale-[1.01]">
-            <picture>
-              <source srcSet="/anbu-tamil-mark.webp" type="image/webp" />
-              <img
-                src="/anbu-tamil-mark.png"
-                alt="Anbu Tamil Logo"
-                width={40}
-                height={40}
-                className="h-10 w-10 object-contain rounded-xl"
-              />
-            </picture>
-            <div className="text-left">
-              <span className="block text-xs font-bold tracking-tight text-white leading-tight">
-                Anbu Tamil · அன்புத் தமிழ்
-              </span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#9E9E9E] font-medium">
-                Tamil-First Neural Intelligence
-              </span>
-            </div>
-          </div>
+      {/* Animated Hero Section with Grayscale Portrait Carousel */}
+      <AnimatedHero />
 
-          <h1 className="editorial-hero-title mt-2 text-[var(--ink)]">
-            Translate anything.<br />
-            <span className="text-[var(--steel)]">Understand everything.</span>
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--steel)] sm:text-base">
-            High-precision neural translation designed specifically for Tamil, Tanglish, and global languages.
-            Faithful to cultural nuance, classical syntax, and conversational cadence.
-          </p>
-
-          {/* Guiding Patrons & Mentors Honor Ribbon */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            {/* Patron 1: Dr. Joseph A, SJ */}
-            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/85 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
-                <GraduationCap className="h-4 w-4" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
-                  Dr. Joseph A, SJ
-                </p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
-                  Guiding Patron
-                </p>
-              </div>
-            </div>
-
-            {/* Patron 2: Dr. Basil Xavier S, SJ */}
-            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/85 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
-                <GraduationCap className="h-4 w-4" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
-                  Dr. Basil Xavier S, SJ
-                </p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
-                  Guiding Patron
-                </p>
-              </div>
-            </div>
-
-            {/* Mentor: God of Anbu IoT */}
-            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/85 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] text-white ring-1 ring-white/10">
-                <Sparkles className="h-4 w-4 text-[#F5C518]" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
-                  God of Anbu IoT
-                </p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
-                  Chief Mentor
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Elevated Translator Card (Overlapping Hero Edge) */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+        {/* Floating Translator Card (Overlapping Lower Hero Edge) */}
         <section
           aria-label="Translator"
-          className="rounded-3xl border border-[var(--mist)] bg-[var(--card-bg)] p-4 shadow-xl sm:p-6 lg:p-8"
+          className="relative z-20 -mt-6 sm:-mt-10 lg:-mt-12 rounded-3xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 shadow-2xl sm:p-7 lg:p-9 transition-all"
         >
           {/* Language Selection Row */}
           <div className="mb-5">
@@ -142,8 +63,61 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
           </div>
         </section>
 
+        {/* Guiding Patrons & Chief Mentor Institutional Honor Ribbon */}
+        <section className="mt-14 sm:mt-16 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[var(--steel)] mb-4">
+            Under the Distinguished Guidance of
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {/* Patron 1: Dr. Joseph A, SJ */}
+            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/90 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
+                <GraduationCap className="h-4 w-4" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
+                  Dr. Joseph A, SJ
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
+                  Guiding Patron
+                </p>
+              </div>
+            </div>
+
+            {/* Patron 2: Dr. Basil Xavier S, SJ */}
+            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/90 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
+                <GraduationCap className="h-4 w-4" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
+                  Dr. Basil Xavier S, SJ
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
+                  Guiding Patron
+                </p>
+              </div>
+            </div>
+
+            {/* Mentor: God of Anbu IoT */}
+            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/90 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] text-white ring-1 ring-white/10">
+                <Sparkles className="h-4 w-4 text-[#F5C518]" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
+                  God of Anbu IoT
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
+                  Chief Mentor
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Below the Fold: Core Product Principles (3 Cards) */}
-        <section className="mt-20 border-t border-[var(--mist)] pt-16">
+        <section className="mt-16 border-t border-[var(--mist)] pt-16">
           <div className="mb-8 text-center sm:text-left">
             <h2 className="text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl">
               Engineered with Editorial Precision
@@ -192,10 +166,10 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
         {/* Short About Section */}
         <section className="mt-16 rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-8 text-center sm:p-10">
           <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">
-            About Mozhi AI
+            About Tamil Mandram
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-[var(--steel)] sm:text-sm">
-            Mozhi AI bridges cultures through language intelligence. By uniting modern transformer models with deep Tamil linguistic scholarship, Mozhi AI delivers translations that preserve rhythm, respect idiom, and eliminate friction across text, vision, and voice.
+            Tamil Mandram bridges cultures through language intelligence. By uniting modern transformer models with deep Tamil linguistic scholarship, Tamil Mandram delivers translations that preserve rhythm, respect idiom, and eliminate friction across text, vision, and voice.
           </p>
         </section>
 
@@ -218,8 +192,8 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
                 </picture>
               </div>
               <div>
-                <p className="font-bold text-[var(--ink)]">Mozhi AI</p>
-                <p className="text-[11px] text-[var(--steel)]">© 2026 Mozhi AI · Anbu Tamil</p>
+                <p className="font-bold text-[var(--ink)]">Tamil Mandram</p>
+                <p className="text-[11px] text-[var(--steel)]">© 2026 Tamil Mandram · Anbu Tamil</p>
               </div>
             </div>
 
@@ -232,7 +206,7 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
               <span>·</span>
               <span>Monochrome Noir Edition</span>
               <span>·</span>
-              <span>v2.0 (Front-End Only)</span>
+              <span>Production v2.0</span>
             </div>
           </div>
         </footer>
