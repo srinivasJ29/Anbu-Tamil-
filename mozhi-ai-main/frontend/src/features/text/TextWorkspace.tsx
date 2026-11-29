@@ -122,20 +122,20 @@ export function TextWorkspace() {
 
   return (
     <div className="space-y-4">
-      {/* Editorial Style Selector & Translate Trigger Row */}
+      {/* Style Selector & Translate Trigger Row */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mist)] pb-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--steel)] mr-1">
-            Tone:
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--steel)] mr-1">
+            Style:
           </span>
           {STYLES.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setStyle(s)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                 style === s
-                  ? 'bg-[var(--ink)] text-[var(--bg)] shadow-sm'
+                  ? 'bg-[var(--ink)] text-[var(--bg)] shadow-xs scale-[1.02]'
                   : 'border border-[var(--mist)] bg-transparent text-[var(--steel)] hover:text-[var(--ink)] hover:border-[var(--ink)]'
               }`}
             >
@@ -145,8 +145,8 @@ export function TextWorkspace() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden text-[11px] text-[var(--steel)] sm:inline-flex items-center gap-1">
-            <kbd className="rounded border border-[var(--mist)] px-1.5 py-0.5 text-[10px] font-mono">⌘/Ctrl+Enter</kbd>
+          <span className="hidden text-[11px] text-[var(--steel)] sm:inline-flex items-center gap-1 font-mono">
+            <kbd className="rounded border border-[var(--mist)] px-1.5 py-0.5 text-[10px]">⌘/Ctrl+Enter</kbd>
           </span>
           <button
             type="button"
@@ -166,13 +166,13 @@ export function TextWorkspace() {
 
       {/* Dual Panel Workspace (Side by Side Desktop / Stacked Mobile) */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* Left Panel: Original Input */}
-        <div className="flex min-h-[340px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 transition-shadow hover:shadow-sm">
+        {/* Left Panel: INPUT TEXT */}
+        <div className="flex min-h-[360px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 transition-shadow hover:shadow-sm">
           {/* Panel Header */}
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
-              Input Text
-            </span>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
+              INPUT TEXT
+            </h2>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -204,7 +204,7 @@ export function TextWorkspace() {
             onKeyDown={handleKeyDown}
             placeholder="Type or paste text in Tamil, Tanglish, English, or any supported language..."
             rows={8}
-            className="tamil-text w-full flex-1 resize-none bg-transparent text-base leading-relaxed text-[var(--ink)] outline-none placeholder:text-[var(--steel)]/50"
+            className="tamil-text w-full flex-1 resize-none bg-transparent text-base leading-relaxed text-[var(--ink)] outline-none placeholder:text-[var(--steel)]/40"
             aria-label="Source text to translate"
           />
 
@@ -219,13 +219,29 @@ export function TextWorkspace() {
           </div>
         </div>
 
-        {/* Right Panel: Translated Output */}
-        <div className="flex min-h-[340px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 transition-shadow hover:shadow-sm">
-          {/* Panel Header */}
+        {/* Right Panel: TRANSLATION */}
+        <div className="flex min-h-[360px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 transition-shadow hover:shadow-sm">
+          {/* Panel Header with Ready Status */}
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
-              Translation
-            </span>
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
+                TRANSLATION
+              </h2>
+              {/* Ready status badge */}
+              <div className="flex items-center gap-1.5 rounded-full border border-[var(--mist)] bg-[var(--surface-raised)] px-2 py-0.5 text-[10px] font-semibold text-[var(--steel)]">
+                <span
+                  className={`inline-block h-1.5 w-1.5 rounded-full ${
+                    loading
+                      ? 'bg-[var(--ink)] animate-ping'
+                      : outputText
+                      ? 'bg-[var(--ink)]'
+                      : 'bg-[var(--steel)]'
+                  }`}
+                />
+                <span>{loading ? 'Translating' : outputText ? 'Complete' : 'Ready'}</span>
+              </div>
+            </div>
+
             {durationMs !== null && !loading && outputText && (
               <span className="font-mono text-[11px] text-[var(--steel)]">
                 {durationMs} ms
@@ -266,8 +282,8 @@ export function TextWorkspace() {
               </div>
             ) : (
               <div className="flex h-full min-h-[160px] items-center justify-center text-center">
-                <p className="text-sm text-[var(--steel)]/60">
-                  Translation will appear here in real time...
+                <p className="text-sm font-medium text-[var(--steel)]/60">
+                  Your translation appears here.
                 </p>
               </div>
             )}

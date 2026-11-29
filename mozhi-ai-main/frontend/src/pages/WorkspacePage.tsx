@@ -4,6 +4,8 @@ import {
   BookOpen,
   ShieldCheck,
   WifiOff,
+  GraduationCap,
+  Sparkles,
 } from 'lucide-react';
 import { translationApi } from '../api/translation';
 import { useAppStore } from '../stores/useAppStore';
@@ -39,8 +41,9 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-20 sm:px-6 lg:px-8">
         {/* Editorial Hero Header */}
-        <div className="mb-10 text-center sm:mb-14">
-          <div className="mb-5 inline-flex items-center gap-3 rounded-2xl bg-[#111111] p-2 pr-4 shadow-lg ring-1 ring-white/15">
+        <div className="mb-8 text-center sm:mb-12">
+          {/* Brand Emblem Badge */}
+          <div className="mb-5 inline-flex items-center gap-3 rounded-2xl bg-[#111111] p-2 pr-4 shadow-lg ring-1 ring-white/15 transition-transform hover:scale-[1.01]">
             <picture>
               <source srcSet="/anbu-tamil-mark.webp" type="image/webp" />
               <img
@@ -68,8 +71,56 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--steel)] sm:text-base">
             High-precision neural translation designed specifically for Tamil, Tanglish, and global languages.
-            Faithful to cultural nuances, classical syntax, and conversational cadence.
+            Faithful to cultural nuance, classical syntax, and conversational cadence.
           </p>
+
+          {/* Guiding Patrons & Mentors Honor Ribbon */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {/* Patron 1: Dr. Joseph A, SJ */}
+            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/85 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
+                <GraduationCap className="h-4 w-4" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
+                  Dr. Joseph A, SJ
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
+                  Guiding Patron
+                </p>
+              </div>
+            </div>
+
+            {/* Patron 2: Dr. Basil Xavier S, SJ */}
+            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/85 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
+                <GraduationCap className="h-4 w-4" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
+                  Dr. Basil Xavier S, SJ
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
+                  Guiding Patron
+                </p>
+              </div>
+            </div>
+
+            {/* Mentor: God of Anbu IoT */}
+            <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/85 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] text-white ring-1 ring-white/10">
+                <Sparkles className="h-4 w-4 text-[#F5C518]" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
+                  God of Anbu IoT
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--steel)]">
+                  Chief Mentor
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Elevated Translator Card (Overlapping Hero Edge) */}
@@ -149,26 +200,26 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
         </section>
 
         {/* Minimal Ink Editorial Footer */}
-        <footer className="mt-20 border-t border-[var(--mist)] pt-10 text-xs text-[var(--steel)]">
+        <footer className="mt-20 border-t border-[var(--mist)] pt-10 pb-6 text-xs text-[var(--steel)]">
           <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
             {/* Brand Logo in Ink rounded badge */}
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] p-1.5 shadow-sm ring-1 ring-white/15">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] p-1.5 shadow-sm ring-1 ring-white/15">
                 <picture>
                   <source srcSet="/anbu-tamil-mark.webp" type="image/webp" />
                   <img
                     src="/anbu-tamil-mark.png"
                     alt="Anbu Tamil Logo"
-                    width={24}
-                    height={24}
-                    className="h-6 w-6 object-contain"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 object-contain"
                     loading="lazy"
                   />
                 </picture>
               </div>
               <div>
                 <p className="font-bold text-[var(--ink)]">Mozhi AI</p>
-                <p className="text-[11px] text-[var(--steel)]">Anbu Tamil AI Translation Platform</p>
+                <p className="text-[11px] text-[var(--steel)]">© 2026 Mozhi AI · Anbu Tamil</p>
               </div>
             </div>
 

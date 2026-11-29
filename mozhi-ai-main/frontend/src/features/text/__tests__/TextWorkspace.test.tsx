@@ -15,11 +15,13 @@ describe('TextWorkspace Component', () => {
     vi.clearAllMocks();
   });
 
-  it('renders input and output dual panels with placeholder', () => {
+  it('renders input and output dual panels with placeholder and ready status', () => {
     render(<TextWorkspace />);
 
-    expect(screen.getByText(/Input Text/i)).toBeInTheDocument();
-    expect(screen.getByText('Translation')).toBeInTheDocument();
+    expect(screen.getByText(/INPUT TEXT/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /TRANSLATION/i })).toBeInTheDocument();
+    expect(screen.getByText(/Ready/i)).toBeInTheDocument();
+    expect(screen.getByText(/Your translation appears here/i)).toBeInTheDocument();
     expect(
       screen.getByPlaceholderText(/Type or paste text in Tamil, Tanglish, English/i)
     ).toBeInTheDocument();

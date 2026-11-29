@@ -136,10 +136,29 @@ export function OutputActions({
           type="button"
           onClick={handleListen}
           aria-label={speaking ? 'Stop speech playback' : 'Listen to speech playback'}
-          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition-colors"
+          className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold transition-all ${
+            speaking
+              ? 'bg-[var(--ink)] text-[var(--bg)] shadow-xs'
+              : 'text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--surface-raised)]'
+          }`}
         >
-          {speaking ? <Square className="h-3.5 w-3.5 text-[var(--ink)]" /> : <Volume2 className="h-3.5 w-3.5" />}
-          <span>{speaking ? 'Stop' : 'Listen'}</span>
+          {speaking ? (
+            <>
+              <Square className="h-3.5 w-3.5" />
+              <span>Stop</span>
+              <div className="ml-1 flex items-center gap-0.5" aria-hidden="true">
+                <span className="h-2 w-0.5 animate-pulse bg-[var(--bg)]" />
+                <span className="h-3.5 w-0.5 animate-pulse bg-[var(--bg)] [animation-delay:150ms]" />
+                <span className="h-2.5 w-0.5 animate-pulse bg-[var(--bg)] [animation-delay:300ms]" />
+                <span className="h-1.5 w-0.5 animate-pulse bg-[var(--bg)] [animation-delay:75ms]" />
+              </div>
+            </>
+          ) : (
+            <>
+              <Volume2 className="h-3.5 w-3.5" />
+              <span>Listen</span>
+            </>
+          )}
         </button>
 
         {/* Download Button */}
