@@ -24,16 +24,19 @@ export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }
         {/* Left: Brand Logo in Ink Rounded Badge + Wordmark */}
         <div className="flex items-center gap-3">
           <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111111] p-1 shadow-sm border border-[var(--mist)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#111111] p-1 shadow-sm ring-1 ring-white/15"
             title="Mozhi AI - Anbu Tamil Brand Edition"
           >
-            <img
-              src="/anbu-tamil-mark.svg"
-              alt="Anbu Tamil Emblem"
-              width={28}
-              height={28}
-              className="h-7 w-7 object-contain"
-            />
+            <picture>
+              <source srcSet="/anbu-tamil-mark.webp" type="image/webp" />
+              <img
+                src="/anbu-tamil-mark.png"
+                alt="Anbu Tamil Emblem"
+                width={36}
+                height={36}
+                className="h-9 w-9 object-contain rounded-lg"
+              />
+            </picture>
           </div>
           <div>
             <span className="text-lg font-bold tracking-tight text-[var(--ink)] block leading-tight">

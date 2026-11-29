@@ -55,7 +55,7 @@ export const translationApi = {
   },
 
   /**
-   * Translates text extracted from an image, sign, or camera photo.
+   * Translates text extracted from an uploaded document, sign, or camera photo.
    */
   async translateImage(params: {
     file: File;
@@ -127,3 +127,4 @@ export const translationApi = {
     });
   },
 };
+

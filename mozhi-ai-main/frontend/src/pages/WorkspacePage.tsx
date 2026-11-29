@@ -40,12 +40,28 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
       <div className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-20 sm:px-6 lg:px-8">
         {/* Editorial Hero Header */}
         <div className="mb-10 text-center sm:mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--mist)] bg-[var(--card-bg)] px-3.5 py-1 text-xs font-medium text-[var(--steel)] shadow-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
-            <span>Tamil-first neural intelligence</span>
+          <div className="mb-5 inline-flex items-center gap-3 rounded-2xl bg-[#111111] p-2 pr-4 shadow-lg ring-1 ring-white/15">
+            <picture>
+              <source srcSet="/anbu-tamil-mark.webp" type="image/webp" />
+              <img
+                src="/anbu-tamil-mark.png"
+                alt="Anbu Tamil Logo"
+                width={40}
+                height={40}
+                className="h-10 w-10 object-contain rounded-xl"
+              />
+            </picture>
+            <div className="text-left">
+              <span className="block text-xs font-bold tracking-tight text-white leading-tight">
+                Anbu Tamil · அன்புத் தமிழ்
+              </span>
+              <span className="block text-[10px] uppercase tracking-wider text-[#9E9E9E] font-medium">
+                Tamil-First Neural Intelligence
+              </span>
+            </div>
           </div>
 
-          <h1 className="editorial-hero-title mt-4 text-[var(--ink)]">
+          <h1 className="editorial-hero-title mt-2 text-[var(--ink)]">
             Translate anything.<br />
             <span className="text-[var(--steel)]">Understand everything.</span>
           </h1>

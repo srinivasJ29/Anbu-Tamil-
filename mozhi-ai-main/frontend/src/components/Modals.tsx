@@ -60,7 +60,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
             </div>
             <p className="leading-relaxed">
               Mozhi AI processes Tamil OCR, HWCR character classification, and classical literary translations
-              directly via local neural models. No permanent file data or personal profiles are stored on remote
+              directly via local neural models. No permanent document data or personal profiles are stored on remote
               clouds.
             </p>
           </div>
