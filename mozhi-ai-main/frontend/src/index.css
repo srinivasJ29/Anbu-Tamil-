@@ -282,6 +282,21 @@ body {
   justify-content: center;
 }
 
+/* Rotating Patron 3-Second Cycle Animations (9s total for 3 patrons) */
+@keyframes cyc {
+  0% { opacity: 0; transform: translateY(24px) scale(1.07); filter: blur(10px); }
+  6.6% { opacity: 1; transform: none; filter: blur(0); }
+  26.6% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+  33.3% { opacity: 0; transform: translateY(-22px) scale(1.04); filter: blur(8px); }
+  100% { opacity: 0; }
+}
+
+@keyframes bar {
+  0% { transform: scaleX(0); }
+  33.3% { transform: scaleX(1); }
+  33.4%, 100% { transform: scaleX(0); }
+}
+
 /* Respect user's motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,

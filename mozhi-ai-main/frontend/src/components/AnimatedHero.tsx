@@ -37,12 +37,12 @@ export function AnimatedHero() {
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-advance every 4 seconds (12s complete cycle matching reference HTML)
+  // Auto-advance every 3 seconds (9s complete cycle matching user requirement)
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % PATRON_SLIDES.length);
-    }, 4000);
+    }, 3000);
     return () => clearInterval(timer);
   }, [isPaused]);
 
@@ -86,7 +86,7 @@ export function AnimatedHero() {
         </h1>
       </div>
 
-      {/* Column 3 (Right): Rotating Patrons and Chief Mentor (4s cycle) */}
+      {/* Column 3 (Right): Rotating Patrons and Chief Mentor (3s per photo) */}
       <aside className="side flex flex-col items-center gap-4" aria-label="Arul Anandar College and mentors">
         <div className="pf relative" role="img" aria-label="Guiding patrons and chief mentor">
           <AnimatePresence mode="wait">
@@ -95,7 +95,7 @@ export function AnimatedHero() {
               initial={{ opacity: 0, y: 16, filter: 'blur(8px)', scale: 1.04 }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)', scale: 1 }}
               exit={{ opacity: 0, y: -16, filter: 'blur(6px)', scale: 1.02 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0"
             >
               <picture>
@@ -115,7 +115,7 @@ export function AnimatedHero() {
           </AnimatePresence>
         </div>
 
-        {/* 3 Progress Dots / Bars */}
+        {/* 3 Progress Dots / Bars (3s duration each) */}
         <div className="dots" aria-hidden="true">
           {PATRON_SLIDES.map((s, idx) => (
             <button
@@ -123,10 +123,18 @@ export function AnimatedHero() {
               type="button"
               onClick={() => setCurrent(idx)}
               aria-label={`Jump to ${s.name}`}
-              className={`h-[3px] rounded-xs transition-all duration-300 ${
-                idx === current ? 'w-7 bg-[var(--ink)]' : 'w-7 bg-[var(--mist)] hover:bg-[var(--steel)]'
-              }`}
-            />
+              className="h-[3px] w-7 rounded-xs bg-[var(--mist)] hover:bg-[var(--steel)] relative overflow-hidden transition-colors duration-200 cursor-pointer"
+            >
+              {idx === current ? (
+                <motion.div
+                  key={`progress-${idx}-${isPaused}`}
+                  className="absolute inset-0 bg-[var(--ink)] origin-left"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: isPaused ? 0 : 3, ease: 'linear' }}
+                />
+              ) : null}
+            </button>
           ))}
         </div>
       </aside>
