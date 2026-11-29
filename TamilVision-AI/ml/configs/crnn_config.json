@@ -1,0 +1,38 @@
+{
+  "experiment_name": "tamil_crnn_ctc_v1",
+  "model_type": "CRNN_CTC",
+  "seed": 42,
+  "hardware": {
+    "device": "auto",
+    "num_workers": 0,
+    "pin_memory": false
+  },
+  "dataset": {
+    "target_height": 32,
+    "max_width": 512,
+    "train_manifest": "data/train/ocr_train.jsonl",
+    "val_manifest": "data/validation/ocr_val.jsonl",
+    "test_manifest": "data/test/ocr_test.jsonl",
+    "vocab_file": "data/metadata/tamil_vocab.json"
+  },
+  "model": {
+    "num_classes": 76,
+    "rnn_hidden_size": 256,
+    "dropout": 0.2
+  },
+  "training": {
+    "epochs": 10,
+    "batch_size": 8,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 5.0,
+    "lr_scheduler": "ReduceLROnPlateau",
+    "patience": 3,
+    "early_stopping_patience": 5
+  },
+  "checkpointing": {
+    "save_dir": "D:\\TamilVision-AI-Data\\checkpoints\\ocr",
+    "local_save_dir": "ml/checkpoints/ocr",
+    "save_best_only": true
+  }
+}

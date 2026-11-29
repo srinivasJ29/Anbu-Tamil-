@@ -1,0 +1,980 @@
+[
+  {
+    "image_file": "image12_1.tiff",
+    "document": "Image12",
+    "gt_text": "2 சைவபாலபோதம்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_1.tiff"
+  },
+  {
+    "image_file": "image12_10.tiff",
+    "document": "Image12",
+    "gt_text": "அவசியமாயிற்று. அதுபற்றியே லிங்க",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_10.tiff"
+  },
+  {
+    "image_file": "image12_11.tiff",
+    "document": "Image12",
+    "gt_text": "முதலிய பலதிருமேனிகொண்டு வழி",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_11.tiff"
+  },
+  {
+    "image_file": "image12_12.tiff",
+    "document": "Image12",
+    "gt_text": "படுகின்றோம்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_12.tiff"
+  },
+  {
+    "image_file": "image12_13.tiff",
+    "document": "Image12",
+    "gt_text": "5.அப்படியானால் விநாயகக்கடவுள் (பிள்ளையார்)",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_13.tiff"
+  },
+  {
+    "image_file": "image12_14.tiff",
+    "document": "Image12",
+    "gt_text": "சுப்பிரமணியக்கடவுள், முதலியோரைத்தெய்வமாகக்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_14.tiff"
+  },
+  {
+    "image_file": "image12_15.tiff",
+    "document": "Image12",
+    "gt_text": "கொண்டு வழிபடுவதென்ன?",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_15.tiff"
+  },
+  {
+    "image_file": "image12_16.tiff",
+    "document": "Image12",
+    "gt_text": "அவரெல்லாம் சிவபெருமானுடைய",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_16.tiff"
+  },
+  {
+    "image_file": "image12_17.tiff",
+    "document": "Image12",
+    "gt_text": "அதிகாரமூர்த்திகள்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_17.tiff"
+  },
+  {
+    "image_file": "image12_18.tiff",
+    "document": "Image12",
+    "gt_text": "ஓர் அரசன் தான் இருக்குமிடத்திலேயே",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_18.tiff"
+  },
+  {
+    "image_file": "image12_19.tiff",
+    "document": "Image12",
+    "gt_text": "இருந்துகொண்டு தனது மந்திரி",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_19.tiff"
+  },
+  {
+    "image_file": "image12_2.tiff",
+    "document": "Image12",
+    "gt_text": "சிவன்வாக்கினாலும் மனத்தினாலும்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_2.tiff"
+  },
+  {
+    "image_file": "image12_20.tiff",
+    "document": "Image12",
+    "gt_text": "பிரதானி முதலியோராலே இராச்சியத்தை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_20.tiff"
+  },
+  {
+    "image_file": "image12_21.tiff",
+    "document": "Image12",
+    "gt_text": "நடாத்துதல்போலச், சிவபெரு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_21.tiff"
+  },
+  {
+    "image_file": "image12_3.tiff",
+    "document": "Image12",
+    "gt_text": "இப்படிப் பட்டவரென்று அளவிடப்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_3.tiff"
+  },
+  {
+    "image_file": "image12_4.tiff",
+    "document": "Image12",
+    "gt_text": "படத்தக்கவரல்லர். செவியினாலன்றிக்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_4.tiff"
+  },
+  {
+    "image_file": "image12_5.tiff",
+    "document": "Image12",
+    "gt_text": "கண்ணாற்கிரகிக்கக்கூடா த ஒலிவடிவாகி",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_5.tiff"
+  },
+  {
+    "image_file": "image12_6.tiff",
+    "document": "Image12",
+    "gt_text": "ய எழுத்தை ஒவ்வொரு குறியினால் வழங்குதல்போலச்,",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_6.tiff"
+  },
+  {
+    "image_file": "image12_7.tiff",
+    "document": "Image12",
+    "gt_text": "சிவனுடைய திருவருட்குணங்களை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_7.tiff"
+  },
+  {
+    "image_file": "image12_8.tiff",
+    "document": "Image12",
+    "gt_text": "ஒவ்வொருகுறிசெய்து",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_8.tiff"
+  },
+  {
+    "image_file": "image12_9.tiff",
+    "document": "Image12",
+    "gt_text": "அக்குறிமூலமாக அவரை வழிபடுதல்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image12_9.tiff"
+  },
+  {
+    "image_file": "image37_1.tif",
+    "document": "Image37",
+    "gt_text": "இரண்டாம் அத்தியாயம்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_1.tif"
+  },
+  {
+    "image_file": "image37_10.tif",
+    "document": "Image37",
+    "gt_text": "வழியாகப் பிரயாணஞ் செய்து விலையுயர்ந்த",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_10.tif"
+  },
+  {
+    "image_file": "image37_11.tif",
+    "document": "Image37",
+    "gt_text": "பொருட்களை ஏற்றிச்சென்ற முஸ்லீம் வர்த்தகக் கப்பல்களைத்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_11.tif"
+  },
+  {
+    "image_file": "image37_12.tif",
+    "document": "Image37",
+    "gt_text": "தடுத்து நிறுத்துவதற்காக டொன் லொரன்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_12.tif"
+  },
+  {
+    "image_file": "image37_13.tif",
+    "document": "Image37",
+    "gt_text": "சோ டி அல்மேய்டா கொச்சியிலிருந்து இலங்கைக்கு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_13.tif"
+  },
+  {
+    "image_file": "image37_14.tif",
+    "document": "Image37",
+    "gt_text": "அனுப்பப்பட்டான். ஏனெனில் முஸ்லீம்கள் சிறந்த வர்த்தகம்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_14.tif"
+  },
+  {
+    "image_file": "image37_15.tif",
+    "document": "Image37",
+    "gt_text": "செய்துவந்ததும், இஸ்லாமிய மதத்தைத் தழுவி",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_15.tif"
+  },
+  {
+    "image_file": "image37_16.tif",
+    "document": "Image37",
+    "gt_text": "வந்ததும், கிறிஸ்தவரும் வர்த்தகப்பேராசை பிடித்தவருமான",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_16.tif"
+  },
+  {
+    "image_file": "image37_17.tif",
+    "document": "Image37",
+    "gt_text": "போர்த்துக்கேயருக்குப் பகைமையையுண்டாக்கியது.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_17.tif"
+  },
+  {
+    "image_file": "image37_18.tif",
+    "document": "Image37",
+    "gt_text": "காற்றில் சிக்கிய லொரன்சோவின் கப்பல் தற்செயலாகக்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_18.tif"
+  },
+  {
+    "image_file": "image37_19.tif",
+    "document": "Image37",
+    "gt_text": "காலித்துறையை அடைந்தது. எதிர்பாராத",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_19.tif"
+  },
+  {
+    "image_file": "image37_2.tif",
+    "document": "Image37",
+    "gt_text": "போர்த்துக்கேயர் காலம் 1597-1656",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_2.tif"
+  },
+  {
+    "image_file": "image37_20.tif",
+    "document": "Image37",
+    "gt_text": "துன்பமானது எதிர்பாராத இன்பத்தைக்கொணர்ந்தது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_20.tif"
+  },
+  {
+    "image_file": "image37_21.tif",
+    "document": "Image37",
+    "gt_text": "போன்று இச்சம்பவம் இலங்கையில் போர்த்துக்கேயரது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_21.tif"
+  },
+  {
+    "image_file": "image37_22.tif",
+    "document": "Image37",
+    "gt_text": "ஆட்சிக்கு அடிகோலியது எனலாம்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_22.tif"
+  },
+  {
+    "image_file": "image37_23.tif",
+    "document": "Image37",
+    "gt_text": "இலங்கைக்கும் போர்த்துக்கலுக்கும் சில ஒருமைப்பாடுகள்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_23.tif"
+  },
+  {
+    "image_file": "image37_24.tif",
+    "document": "Image37",
+    "gt_text": "உள. இரண்டும் சிறிய பிரதேசங்கள்; இரண்டிலும்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_24.tif"
+  },
+  {
+    "image_file": "image37_25.tif",
+    "document": "Image37",
+    "gt_text": "சனநெருக்கங் குறைவு; விவசாயமும் கைத்தொழிலும்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_25.tif"
+  },
+  {
+    "image_file": "image37_26.tif",
+    "document": "Image37",
+    "gt_text": "இருநாடுகளிலும் கவனிப்பாரற்றுக்கிடந்தன.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_26.tif"
+  },
+  {
+    "image_file": "image37_27.tif",
+    "document": "Image37",
+    "gt_text": "ஆனால் இருநாடுகளுக்குமிடையே சில முக்கியமான",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_27.tif"
+  },
+  {
+    "image_file": "image37_28.tif",
+    "document": "Image37",
+    "gt_text": "விஷயங்களில் வேறுபாடுகளும் இருந்துவந்தன. இலங்கையானது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_28.tif"
+  },
+  {
+    "image_file": "image37_29.tif",
+    "document": "Image37",
+    "gt_text": "கோட்டை, யாழ்ப்பாணம், கண்டி ஆகிய",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_29.tif"
+  },
+  {
+    "image_file": "image37_3.tif",
+    "document": "Image37",
+    "gt_text": "கோட்டையிற் போர்த்துக்கேயர்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_3.tif"
+  },
+  {
+    "image_file": "image37_30.tif",
+    "document": "Image37",
+    "gt_text": "முப்பெரும் இராச்சியங்களையும், அவற்றுள் கோட்டை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_30.tif"
+  },
+  {
+    "image_file": "image37_31.tif",
+    "document": "Image37",
+    "gt_text": "இராச்சியமானது றைகம, சீதவாக்கை, கோட்டை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_31.tif"
+  },
+  {
+    "image_file": "image37_32.tif",
+    "document": "Image37",
+    "gt_text": "என்னும் மூன்று உட்பிரிவுகளையும் கொண்டிருந்தது.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_32.tif"
+  },
+  {
+    "image_file": "image37_33.tif",
+    "document": "Image37",
+    "gt_text": "2",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_33.tif"
+  },
+  {
+    "image_file": "image37_4.tif",
+    "document": "Image37",
+    "gt_text": "கி.பி.1505-ம் ஆண்டில் எட்டாவது வீரபராக்கிரமபாகு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_4.tif"
+  },
+  {
+    "image_file": "image37_5.tif",
+    "document": "Image37",
+    "gt_text": "கோட்டை இராச்சியத்தின் அரசனாக இருந்தபோது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_5.tif"
+  },
+  {
+    "image_file": "image37_6.tif",
+    "document": "Image37",
+    "gt_text": "டொன் லொரன்சோடி அல்மேய்டா என்னும் போர்த்துக்கேய",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_6.tif"
+  },
+  {
+    "image_file": "image37_7.tif",
+    "document": "Image37",
+    "gt_text": "தளபதி புயற்காற்றினாற் சிக்குண்டு தனது கப்பலுடன்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_7.tif"
+  },
+  {
+    "image_file": "image37_8.tif",
+    "document": "Image37",
+    "gt_text": "இலங்கைக் கரையை அடைந்தான். இவன்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_8.tif"
+  },
+  {
+    "image_file": "image37_9.tif",
+    "document": "Image37",
+    "gt_text": "கோவைத் தேசாதிபதியின் மகனாவான், மலாக்கா தீவுகளின்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image37_9.tif"
+  },
+  {
+    "image_file": "image94_1.tif",
+    "document": "Image94",
+    "gt_text": "யாழ்ப்பாண அரச பரம்பரை\t119",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_1.tif"
+  },
+  {
+    "image_file": "image94_10.tif",
+    "document": "Image94",
+    "gt_text": "எண்ணங்கொண்டிருந்தார். அதனால் நல்லதொரு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_10.tif"
+  },
+  {
+    "image_file": "image94_11.tif",
+    "document": "Image94",
+    "gt_text": "வியாபாரத்தில் ஈடுபட்டுப் பொருள் சேர்க்க விருப்பங் கொண்டார்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_11.tif"
+  },
+  {
+    "image_file": "image94_12.tif",
+    "document": "Image94",
+    "gt_text": "அக்கால வேளையில் யாழ்ப்பாணக் குடாநாட்டில் இயங்கிய பிரதான",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_12.tif"
+  },
+  {
+    "image_file": "image94_13.tif",
+    "document": "Image94",
+    "gt_text": "சந்தைகளில் ஒன்று சங்கானை ஆகும். யாழ்ப்பாணக்குடா நாட்டின் பல",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_13.tif"
+  },
+  {
+    "image_file": "image94_14.tif",
+    "document": "Image94",
+    "gt_text": "பகுதிகளிலிருந்தும் சங்கானைச் சந்தைக்கு வியாபாரிகள் வந்தனர்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_14.tif"
+  },
+  {
+    "image_file": "image94_15.tif",
+    "document": "Image94",
+    "gt_text": "அத்தோடு சங்கானையில் நிலபுலன்களை வாங்கிக் குடியேறவுந்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_15.tif"
+  },
+  {
+    "image_file": "image94_16.tif",
+    "document": "Image94",
+    "gt_text": "தலைப்பட்டனர். சங்கானைச் சந்தை புகையிலை வாங்கல் - விற்றலில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_16.tif"
+  },
+  {
+    "image_file": "image94_17.tif",
+    "document": "Image94",
+    "gt_text": "முதன்மை பெற்றிருந்தது. ஊர்காவற்றுறை முக்கிய கப்பல்துறையாக",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_17.tif"
+  },
+  {
+    "image_file": "image94_18.tif",
+    "document": "Image94",
+    "gt_text": "விளங்கியதுடன், வடக்கன் மாடுகள் வாங்கும் - விற்கும் பெரும் சந்தையாக",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_18.tif"
+  },
+  {
+    "image_file": "image94_19.tif",
+    "document": "Image94",
+    "gt_text": "விளங்கியது. அதேபோல் சங்கானை பெரும் புகையிலைச்சந்தைகளில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_19.tif"
+  },
+  {
+    "image_file": "image94_2.tif",
+    "document": "Image94",
+    "gt_text": "அன்னாருடைய மகன் சேதுப்பிள்ளை அராலி, கொட்டைக்காட்டுப் பகுதிகளில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_2.tif"
+  },
+  {
+    "image_file": "image94_20.tif",
+    "document": "Image94",
+    "gt_text": "ஒன்றாக விளங்கியுள்ளது. இங்கிருந்து பாடமிடப்படும் புகையிலைச்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_20.tif"
+  },
+  {
+    "image_file": "image94_21.tif",
+    "document": "Image94",
+    "gt_text": "சிப்பங்கள் பார வண்டில்கள் மூலம் ஊர்காவற்றுறைக்கு எடுத்துவரப்பட்டு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_21.tif"
+  },
+  {
+    "image_file": "image94_22.tif",
+    "document": "Image94",
+    "gt_text": "மலையாளத்திற்கு ஏற்றுமதியாகின. இவ்வாறான புகையிலை வியாபாரத்தில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_22.tif"
+  },
+  {
+    "image_file": "image94_23.tif",
+    "document": "Image94",
+    "gt_text": "ஈடுபடும் எண்ணங் கொண்ட சிதம்பரப்பிள்ளை, அராலியிலிருந்து",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_23.tif"
+  },
+  {
+    "image_file": "image94_24.tif",
+    "document": "Image94",
+    "gt_text": "சங்கானைக்குத் தன் குடியிருப்பை மாற்றிக் கொண்டார். சங்கானையில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_24.tif"
+  },
+  {
+    "image_file": "image94_25.tif",
+    "document": "Image94",
+    "gt_text": "காணிபூமிகளை வாங்கி, வேளாண்மை செய்தலோடு புகையிலை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_25.tif"
+  },
+  {
+    "image_file": "image94_26.tif",
+    "document": "Image94",
+    "gt_text": "வர்த்தகத்திலும் ஈடுபட்டார்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_26.tif"
+  },
+  {
+    "image_file": "image94_27.tif",
+    "document": "Image94",
+    "gt_text": "யாழ்ப்பாண இராச்சியத்தின் அரசிறை வரலாற்றில் புகையிலை மிக",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_27.tif"
+  },
+  {
+    "image_file": "image94_28.tif",
+    "document": "Image94",
+    "gt_text": "முக்கியமான ஒரு பண்டமாகப் போர்த்துக்கேயர், ஒல்லாந்தர், ஆங்கிலேயர்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_28.tif"
+  },
+  {
+    "image_file": "image94_29.tif",
+    "document": "Image94",
+    "gt_text": "காலத்தில் விளங்கியுள்ளது. புகையிலைக்கு விதிக்கப்படும் வரிமூலம் அதிக",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_29.tif"
+  },
+  {
+    "image_file": "image94_3.tif",
+    "document": "Image94",
+    "gt_text": "வேளாண்மை நில புலங்களைக் கொண்டிருந்தான். பரநிருப சிங்கன்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_3.tif"
+  },
+  {
+    "image_file": "image94_30.tif",
+    "document": "Image94",
+    "gt_text": "வருமானம் அரசுக்குக் கிடைத்து வந்தது. 'புகையிலை வரியும் குத்தகையாய்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_30.tif"
+  },
+  {
+    "image_file": "image94_31.tif",
+    "document": "Image94",
+    "gt_text": "விற்கப்பட்டது. குத்தகைக் காரனைத்தவிர, ஒருவரும் புகையிலை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_31.tif"
+  },
+  {
+    "image_file": "image94_32.tif",
+    "document": "Image94",
+    "gt_text": "விற்கப்படாதெனவும் பிறதேசங்களிலிருந்து புகையிலை வியாபாரத்துக்கு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_32.tif"
+  },
+  {
+    "image_file": "image94_33.tif",
+    "document": "Image94",
+    "gt_text": "வருவிக்கப்பட்டால் அதைக் குத்தகைக்காரனுக்குகே விற்றுவிட வேண்டும்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_33.tif"
+  },
+  {
+    "image_file": "image94_4.tif",
+    "document": "Image94",
+    "gt_text": "பரம்பரையில் வந்த பரராஜசிங்க முதலி, விசய தெய்வேந்திர முதலி பரநிருப",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_4.tif"
+  },
+  {
+    "image_file": "image94_5.tif",
+    "document": "Image94",
+    "gt_text": "சிங்கமுதலி, விஜயேந்திர முதலி வழிவந்த ரதியை மணக்க நேரிட்டதால்,",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_5.tif"
+  },
+  {
+    "image_file": "image94_6.tif",
+    "document": "Image94",
+    "gt_text": "மேலதிகமாகச் சீதனச் சொத்தாகவும், நிலபுலன்கள் ஆடு, மாட்டுப் பட்டிகள்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_6.tif"
+  },
+  {
+    "image_file": "image94_7.tif",
+    "document": "Image94",
+    "gt_text": "என்பன சேர்ந்தன. சேதுப்பிள்ளைக்கும் ரதிக்கும் பிறந்த ஒரேமகன்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_7.tif"
+  },
+  {
+    "image_file": "image94_8.tif",
+    "document": "Image94",
+    "gt_text": "சிதம்பரப்பிள்ளை ஆவார். சிதம்பரப்பிள்ளை தனது முன்னோர்கள் போல",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_8.tif"
+  },
+  {
+    "image_file": "image94_9.tif",
+    "document": "Image94",
+    "gt_text": "ஆட்சியதிகாரத்தில் இல்லையென்றாலும், செல்வத்திலாவது உயரவேண்டுமென்ற",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image94_9.tif"
+  },
+  {
+    "image_file": "image104_1.tif",
+    "document": "Image104",
+    "gt_text": "கடைசி உணவு நாட்கள்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_1.tif"
+  },
+  {
+    "image_file": "image104_10.tif",
+    "document": "Image104",
+    "gt_text": "நாற்காலிகள் இருட்டாகிக் கிடக்கின்றன",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_10.tif"
+  },
+  {
+    "image_file": "image104_11.tif",
+    "document": "Image104",
+    "gt_text": "நான் திரும்பி வரமுடியாத",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_11.tif"
+  },
+  {
+    "image_file": "image104_12.tif",
+    "document": "Image104",
+    "gt_text": "பிரதேசம் ஒன்றிற்குப் போகப்போகிறேன்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_12.tif"
+  },
+  {
+    "image_file": "image104_13.tif",
+    "document": "Image104",
+    "gt_text": "நான் வாழமுடியாத நகரம் ஒன்றில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_13.tif"
+  },
+  {
+    "image_file": "image104_14.tif",
+    "document": "Image104",
+    "gt_text": "தங்கியிருக்கப்போகிறேன்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_14.tif"
+  },
+  {
+    "image_file": "image104_15.tif",
+    "document": "Image104",
+    "gt_text": "கோப்பைகள் பாரமாயிருக்கின்றன.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_15.tif"
+  },
+  {
+    "image_file": "image104_16.tif",
+    "document": "Image104",
+    "gt_text": "02",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_16.tif"
+  },
+  {
+    "image_file": "image104_17.tif",
+    "document": "Image104",
+    "gt_text": "எனக்கு மிகவும் பிடித்த",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_17.tif"
+  },
+  {
+    "image_file": "image104_18.tif",
+    "document": "Image104",
+    "gt_text": "தோழனே என்னால் தாங்கமுடியாதிருக்கிறது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_18.tif"
+  },
+  {
+    "image_file": "image104_19.tif",
+    "document": "Image104",
+    "gt_text": "சாந்தம் அழிந்திருக்கும் உனது முகத்திலும்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_19.tif"
+  },
+  {
+    "image_file": "image104_2.tif",
+    "document": "Image104",
+    "gt_text": "01",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_2.tif"
+  },
+  {
+    "image_file": "image104_20.tif",
+    "document": "Image104",
+    "gt_text": "சிவந்து கசிந்துகொண்டிருக்கும்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_20.tif"
+  },
+  {
+    "image_file": "image104_21.tif",
+    "document": "Image104",
+    "gt_text": "உனது கண்களிலும் சூழ்ந்திருக்கும் துயரத்தை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_21.tif"
+  },
+  {
+    "image_file": "image104_22.tif",
+    "document": "Image104",
+    "gt_text": "கொஞ்சமும் பார்க்கமுடியாதிருக்கிறது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_22.tif"
+  },
+  {
+    "image_file": "image104_23.tif",
+    "document": "Image104",
+    "gt_text": "நான் உன்னோடு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_23.tif"
+  },
+  {
+    "image_file": "image104_24.tif",
+    "document": "Image104",
+    "gt_text": "பேச முடியாமல் மௌனமாயிருக்கிறேன்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_24.tif"
+  },
+  {
+    "image_file": "image104_25.tif",
+    "document": "Image104",
+    "gt_text": "நமது விளக்குகளை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_25.tif"
+  },
+  {
+    "image_file": "image104_26.tif",
+    "document": "Image104",
+    "gt_text": "இரவுகள் விழுங்கிவிட்டன",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_26.tif"
+  },
+  {
+    "image_file": "image104_27.tif",
+    "document": "Image104",
+    "gt_text": "எனது பயணம் இருட்டு வீதியில் தத்தளிக்கிறது.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_27.tif"
+  },
+  {
+    "image_file": "image104_28.tif",
+    "document": "Image104",
+    "gt_text": "நாம் வளர்த்த மரத்தின் கீழ்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_28.tif"
+  },
+  {
+    "image_file": "image104_29.tif",
+    "document": "Image104",
+    "gt_text": "அடையாளம் தெரியாத",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_29.tif"
+  },
+  {
+    "image_file": "image104_3.tif",
+    "document": "Image104",
+    "gt_text": "நமது கோப்பைகள்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_3.tif"
+  },
+  {
+    "image_file": "image104_30.tif",
+    "document": "Image104",
+    "gt_text": "நிழல் படருகிறது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_30.tif"
+  },
+  {
+    "image_file": "image104_31.tif",
+    "document": "Image104",
+    "gt_text": "அந்த மரத்தின் வேர் படுகிறது",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_31.tif"
+  },
+  {
+    "image_file": "image104_32.tif",
+    "document": "Image104",
+    "gt_text": "சந்தர்ப்பங்களற்றிருக்கும்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_32.tif"
+  },
+  {
+    "image_file": "image104_33.tif",
+    "document": "Image104",
+    "gt_text": "நமது நாற்காலிகளில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_33.tif"
+  },
+  {
+    "image_file": "image104_34.tif",
+    "document": "Image104",
+    "gt_text": "தெரு நாய்கள் மலம் கழித்திருக்கின்றன",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_34.tif"
+  },
+  {
+    "image_file": "image104_35.tif",
+    "document": "Image104",
+    "gt_text": "சிறுநீர் பெய்திருக்கின்றன.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_35.tif"
+  },
+  {
+    "image_file": "image104_36.tif",
+    "document": "Image104",
+    "gt_text": "எனது கோப்பை நெளிய",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_36.tif"
+  },
+  {
+    "image_file": "image104_37.tif",
+    "document": "Image104",
+    "gt_text": "உணவு பழுதாகி கிடக்கிறது.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_37.tif"
+  },
+  {
+    "image_file": "image104_38.tif",
+    "document": "Image104",
+    "gt_text": "44 தீபச்செல்வன்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_38.tif"
+  },
+  {
+    "image_file": "image104_4.tif",
+    "document": "Image104",
+    "gt_text": "வெறுமையாயிருக்கின்றன",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_4.tif"
+  },
+  {
+    "image_file": "image104_5.tif",
+    "document": "Image104",
+    "gt_text": "துயரங்கள் நிரம்பிய கோப்பைகளோடு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_5.tif"
+  },
+  {
+    "image_file": "image104_6.tif",
+    "document": "Image104",
+    "gt_text": "நாட்கள் கடைசியாகிவிட்டன.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_6.tif"
+  },
+  {
+    "image_file": "image104_7.tif",
+    "document": "Image104",
+    "gt_text": "கோப்பையில் நிரம்பியிருக்கும் துயரத்தை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_7.tif"
+  },
+  {
+    "image_file": "image104_8.tif",
+    "document": "Image104",
+    "gt_text": "என்னால் சாப்பிடமுடியவில்லை.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_8.tif"
+  },
+  {
+    "image_file": "image104_9.tif",
+    "document": "Image104",
+    "gt_text": "இருட்டுப் பந்தலில்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image104_9.tif"
+  },
+  {
+    "image_file": "image112_1.tif",
+    "document": "Image112",
+    "gt_text": "ஒடுக்கப்பட்டவர்கள் \t3",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_1.tif"
+  },
+  {
+    "image_file": "image112_10.tif",
+    "document": "Image112",
+    "gt_text": "குடையை விரித்துக் கொண்டு நடக்கின்றாள்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_10.tif"
+  },
+  {
+    "image_file": "image112_11.tif",
+    "document": "Image112",
+    "gt_text": "\"என்ன மச்சான்....\" றைவர் வினவுகிறான்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_11.tif"
+  },
+  {
+    "image_file": "image112_12.tif",
+    "document": "Image112",
+    "gt_text": "\"சரி... எடு... வஸ் வருகிது போலை கிடக்குது\" கொண்டக்ரர்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_12.tif"
+  },
+  {
+    "image_file": "image112_13.tif",
+    "document": "Image112",
+    "gt_text": "உற்சாகம் இழந்து சோர்வுடன் சொல்கிறான்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_13.tif"
+  },
+  {
+    "image_file": "image112_14.tif",
+    "document": "Image112",
+    "gt_text": "வான் கிளம்பிக் கொண்டிருக்க வாலிபர் ஒருவர் இரைக்க இரைக்க",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_14.tif"
+  },
+  {
+    "image_file": "image112_15.tif",
+    "document": "Image112",
+    "gt_text": "ஓடி வந்து \"அச்சுவேலி\" சொல்லிக் கொண்டு ஏற முயற்சிக்கிறார்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_15.tif"
+  },
+  {
+    "image_file": "image112_16.tif",
+    "document": "Image112",
+    "gt_text": "\"இறங்கிறங்கு...இதுக்குள்ளை எங்கெ நிற்கப் போறீர்? வஸ்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_16.tif"
+  },
+  {
+    "image_file": "image112_17.tif",
+    "document": "Image112",
+    "gt_text": "பின்னுக்கு வருகிது'",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_17.tif"
+  },
+  {
+    "image_file": "image112_18.tif",
+    "document": "Image112",
+    "gt_text": "\"நான் வெளியிலை நிண்டு வாறன். அவசரமாகப் போக வேணும்\"",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_18.tif"
+  },
+  {
+    "image_file": "image112_19.tif",
+    "document": "Image112",
+    "gt_text": "வாலிபர் வேண்டிக் கொள்கிறார்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_19.tif"
+  },
+  {
+    "image_file": "image112_2.tif",
+    "document": "Image112",
+    "gt_text": "கையால் உள்ளே தள்ளிவிட்டுக் கொண்டு மிதிபலகையிற் கால் வைத்து",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_2.tif"
+  },
+  {
+    "image_file": "image112_20.tif",
+    "document": "Image112",
+    "gt_text": "\"இஞ்சை நிக்கவுமிடமில்லை. றைற்...\"",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_20.tif"
+  },
+  {
+    "image_file": "image112_21.tif",
+    "document": "Image112",
+    "gt_text": "வான் கள்ளியங்காட்டுச் சந்திக்கு வந்துவிட்டது.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_21.tif"
+  },
+  {
+    "image_file": "image112_22.tif",
+    "document": "Image112",
+    "gt_text": "சந்தையில் மீன் விற்றுவிட்டு வந்து நிற்கும் மீன்காரிகள் மூவர் கை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_22.tif"
+  },
+  {
+    "image_file": "image112_23.tif",
+    "document": "Image112",
+    "gt_text": "நீட்டி வானை மறிக்கிறார்கள். அவர்களைக் கடந்து சற்றுத் தூரம் வந்து",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_23.tif"
+  },
+  {
+    "image_file": "image112_24.tif",
+    "document": "Image112",
+    "gt_text": "வான் தரித்து நிற்கிறது.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_24.tif"
+  },
+  {
+    "image_file": "image112_25.tif",
+    "document": "Image112",
+    "gt_text": "கொண்டக்ரர் கீழே இறங்குகிறான்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_25.tif"
+  },
+  {
+    "image_file": "image112_26.tif",
+    "document": "Image112",
+    "gt_text": "\"கெதியா வாங்கெடி\"",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_26.tif"
+  },
+  {
+    "image_file": "image112_27.tif",
+    "document": "Image112",
+    "gt_text": "மீன் கடகத்தைத் தலைகளிற் தூக்கி வைத்துக்கொண்டு வானை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_27.tif"
+  },
+  {
+    "image_file": "image112_28.tif",
+    "document": "Image112",
+    "gt_text": "நோக்கி ஓடி வருகிறார்கள் அவர்கள்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_28.tif"
+  },
+  {
+    "image_file": "image112_29.tif",
+    "document": "Image112",
+    "gt_text": "\"பெட்டியைப் பின்னுக்கு வைச்சிட்டு ஏறுங்கெடி பின்னாலே..",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_29.tif"
+  },
+  {
+    "image_file": "image112_3.tif",
+    "document": "Image112",
+    "gt_text": "ஏறுகிறாள். பாதி உடல் வானுக்குள்ளும், மீதி வெளியிலுமாகத்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_3.tif"
+  },
+  {
+    "image_file": "image112_30.tif",
+    "document": "Image112",
+    "gt_text": "பெட்டிக்கு ஒவ்வொரு ரூவாத் தர வேணும்'",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_30.tif"
+  },
+  {
+    "image_file": "image112_31.tif",
+    "document": "Image112",
+    "gt_text": "\"ஏன் நயினார், வெள்ளென வரயிக்கெயும் ஒரு பெட்டிக்கு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_31.tif"
+  },
+  {
+    "image_file": "image112_32.tif",
+    "document": "Image112",
+    "gt_text": "ஐஞ்சுறுவா நயினார் எடுத்துப் போட்டுது\"",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_32.tif"
+  },
+  {
+    "image_file": "image112_33.tif",
+    "document": "Image112",
+    "gt_text": "'ஏன்ரி சின்னன், ஒருருவா கூடிப் போய்ச்சே, ஒரு பெட்டிக்கை",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_33.tif"
+  },
+  {
+    "image_file": "image112_34.tif",
+    "document": "Image112",
+    "gt_text": "கொண்டு போறது நூறு... இருநூறு என்டெல்லே வித்துப்போட்டு",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_34.tif"
+  },
+  {
+    "image_file": "image112_35.tif",
+    "document": "Image112",
+    "gt_text": "வாறியள். இப்ப உங்களிட்டைத்தானே காசு பிளங்கிது. இப்பவே",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_35.tif"
+  },
+  {
+    "image_file": "image112_36.tif",
+    "document": "Image112",
+    "gt_text": "சொல்லிப் போட்டன். பேந்து வேறெ கதை கதைக்கக் கூடாது.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_36.tif"
+  },
+  {
+    "image_file": "image112_37.tif",
+    "document": "Image112",
+    "gt_text": "ஒவரு ரூபாத் தர வேணும். சரி... சரி... பின்னுக்கு போய் ஏறுங்கெடி.\"",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_37.tif"
+  },
+  {
+    "image_file": "image112_38.tif",
+    "document": "Image112",
+    "gt_text": "",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_38.tif"
+  },
+  {
+    "image_file": "image112_4.tif",
+    "document": "Image112",
+    "gt_text": "தொங்கிக் கொண்டு நிற்கும் அவளை அணையாமல் அணைத்த",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_4.tif"
+  },
+  {
+    "image_file": "image112_5.tif",
+    "document": "Image112",
+    "gt_text": "வண்ணம் மிதி பலகையிற் தூங்குகிறான் கொண்டக்ரர்.",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_5.tif"
+  },
+  {
+    "image_file": "image112_6.tif",
+    "document": "Image112",
+    "gt_text": "வான் முத்திரைச் சந்தையில் வந்து நிற்கிறது. அவள் கீழே",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_6.tif"
+  },
+  {
+    "image_file": "image112_7.tif",
+    "document": "Image112",
+    "gt_text": "இறங்கிக் கொண்டக்ரரிடம் காசைக் கொடுத்த வண்ணம் அவனை ஓரக்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_7.tif"
+  },
+  {
+    "image_file": "image112_8.tif",
+    "document": "Image112",
+    "gt_text": "கண்ணால் நோக்குகின்றாள். அவன் அவளைப் பார்த்து ஓர் அசட்டுச்",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_8.tif"
+  },
+  {
+    "image_file": "image112_9.tif",
+    "document": "Image112",
+    "gt_text": "சிரிப்பைச் சிந்த, பதிலுக்கு அவளும் ஒரு நமட்டுச் சிரிப்புச் சிரித்தபடி",
+    "path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tamil_ocr_benchmark\\lines\\image112_9.tif"
+  }
+]

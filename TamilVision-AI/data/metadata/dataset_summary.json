@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-11-28T21:05:00+05:30",
+  "phase": "PHASE_3_VALIDATION_COMPLETED",
+  "ocr_dataset": {
+    "total_lines": 163,
+    "train_count": 87,
+    "val_count": 38,
+    "test_count": 38,
+    "documents": [
+      "Image104",
+      "Image112",
+      "Image12",
+      "Image37",
+      "Image94"
+    ],
+    "train_documents": [
+      "Image94",
+      "Image12",
+      "Image37"
+    ],
+    "test_documents": [
+      "Image112"
+    ],
+    "mean_image_width": 917.6,
+    "mean_image_height": 57.1
+  },
+  "translation_dataset": {
+    "total_pairs": 1345,
+    "train_count": 1076,
+    "val_count": 134,
+    "test_count": 135,
+    "domains": {
+      "literary": 1333,
+      "conversational": 4,
+      "formal": 3,
+      "technical": 2,
+      "news": 2,
+      "general": 1
+    },
+    "mean_ta_words": 7.0,
+    "mean_en_words": 12.5
+  }
+}

@@ -1,0 +1,61 @@
+version: '3.9'
+
+# Root Production Compose Orchestration
+# Run: docker compose -f docker-compose.yml up --build
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tamilvision-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-lingua_ai}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - tamilvision-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: TamilVision-AI/deployment/docker/Dockerfile.backend
+    container_name: tamilvision-backend
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-lingua_ai}
+      - TAMILVISION_DATA_ROOT=/data/tamilvision
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${MODEL_DATA_DIR:-D:/TamilVision-AI-Data}:/data/tamilvision:ro
+      - audio_cache:/data/tamilvision/audio_cache
+    depends_on:
+      - db
+    networks:
+      - tamilvision-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: TamilVision-AI/deployment/docker/Dockerfile.frontend
+    container_name: tamilvision-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "5174:80"
+    depends_on:
+      - backend
+    networks:
+      - tamilvision-net
+
+volumes:
+  pgdata:
+  audio_cache:
+
+networks:
+  tamilvision-net:
+    driver: bridge

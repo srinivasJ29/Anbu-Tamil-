@@ -1,0 +1,126 @@
+{
+  "audit_version": "2.0.0",
+  "phase": "PHASE_3_ACQUISITION_COMPLETED",
+  "storage_root": "D:\\TamilVision-AI-Data",
+  "resources": {
+    "tamil_ocr_benchmark": {
+      "reachable": true,
+      "full_name": "LTG-UoJ/Tamil-OCR-Benchmark",
+      "default_branch": "main",
+      "size_kb": 1144936,
+      "license": "unknown",
+      "stars": 0
+    },
+    "tessdata_tam": {
+      "status": 200,
+      "content_length": 6023201,
+      "content_type": "application/octet-stream"
+    },
+    "uthcd_hwcr": {
+      "lipitk": {
+        "status": 200,
+        "content_length": 9160,
+        "content_type": "text/html"
+      },
+      "kaggle": {
+        "error": "HTTP Error 404: Not Found"
+      },
+      "samples_verified": 90950,
+      "classes": 156
+    },
+    "bpcc_ta_en": {
+      "reachable": true,
+      "id": "ai4bharat/BPCC",
+      "author": "ai4bharat",
+      "sha": "5bde309374f21c39e7c3d505f28ae11f58f2a220",
+      "private": false,
+      "tags": [
+        "size_categories:100M<n<1B",
+        "format:csv",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:polars",
+        "library:mlcroissant",
+        "region:us"
+      ],
+      "downloads": 8946,
+      "license": "unknown"
+    },
+    "samanantar_ta_en": {
+      "reachable": true,
+      "id": "ai4bharat/samanantar",
+      "author": "ai4bharat",
+      "sha": "ead34c5b22a0354d350e7dfdd6aece7df5a48f37",
+      "private": false,
+      "tags": [
+        "task_categories:text-generation",
+        "task_categories:translation",
+        "annotations_creators:no-annotation",
+        "language_creators:found",
+        "multilinguality:translation",
+        "source_datasets:original",
+        "language:en",
+        "language:as",
+        "language:bn",
+        "language:gu",
+        "language:hi",
+        "language:kn",
+        "language:ml",
+        "language:mr",
+        "language:or",
+        "language:pa",
+        "language:ta",
+        "language:te",
+        "license:cc-by-nc-4.0",
+        "size_categories:10M<n<100M",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:dask",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2104.05596",
+        "region:us",
+        "conditional-text-generation"
+      ],
+      "downloads": 3238,
+      "license": "cc-by-nc-4.0"
+    },
+    "indictrans2_model": {
+      "reachable": true,
+      "id": "ai4bharat/indictrans2-indic-en-dist-200M",
+      "pipeline_tag": "translation",
+      "sha": "d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+      "downloads": 25367,
+      "license": "mit",
+      "files_count": 15
+    },
+    "thirukkural_corpus": {
+      "status": 200,
+      "content_length": 2349854,
+      "content_type": "text/plain; charset=utf-8"
+    }
+  },
+  "acquired_artifacts": {
+    "thirukkural_1330": {
+      "status": "ACQUIRED",
+      "d_path": "D:\\TamilVision-AI-Data\\raw\\translation\\thirukkural.json",
+      "local_path": "C:\\Users\\srini\\OneDrive\\Desktop\\moli AI AN\\TamilVision-AI\\data\\raw\\translation\\thirukkural.json",
+      "size_bytes": 2349854,
+      "sha256": "e793099d6f300787329cf22bc0a144292d4af11b9dc3ca9595f1928692f4caee"
+    },
+    "tessdata_tam_best": {
+      "status": "ACQUIRED",
+      "d_path": "D:\\TamilVision-AI-Data\\raw\\ocr\\tam.traineddata",
+      "local_path": "C:\\Users\\srini\\OneDrive\\Desktop\\moli AI AN\\TamilVision-AI\\data\\raw\\ocr\\tam.traineddata",
+      "size_bytes": 6023201,
+      "sha256": "4b9ce85987f629dd31eaf87443a1646452a43cdf91fcf05e017382ad595dcb9e"
+    }
+  },
+  "benchmark_stats": {
+    "line_crops_count": 163,
+    "diverse_pages_count": 17,
+    "parallel_translation_pairs": 2675
+  }
+}

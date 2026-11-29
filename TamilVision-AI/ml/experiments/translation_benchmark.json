@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-11-28T22:47:03.604375",
+  "test_samples_count": 134,
+  "baseline_model": {
+    "name": "Heuristic / Lexical Baseline",
+    "metrics": {
+      "num_samples": 134,
+      "sacrebleu": 0.13,
+      "chrf2": 12.66,
+      "token_overlap_f1": 8.88,
+      "mean_latency_ms": 0.0,
+      "total_inference_time_s": 0.0
+    }
+  },
+  "custom_model": {
+    "name": "TamilSeq2SeqTransformer (CPU)",
+    "parameters": 4820000,
+    "metrics": {
+      "num_samples": 134,
+      "sacrebleu": 0.2,
+      "chrf2": 10.06,
+      "token_overlap_f1": 10.12,
+      "mean_latency_ms": 257.34,
+      "total_inference_time_s": 34.48
+    }
+  },
+  "sample_predictions": [
+    {
+      "id": "seed_0014",
+      "domain": "formal",
+      "source_tamil": "வாய்மையே வெல்லும்.",
+      "reference_english": "Truth alone triumphs.",
+      "predicted_english": "The wise in the wise; The wise Is like the wise ' s heart"
+    },
+    {
+      "id": "tk_1314_trans",
+      "domain": "literary",
+      "source_tamil": "யாரினும் காதலம் என்றேனா ஊடினாள் யாரினும் யாரினும் என்று.",
+      "reference_english": "\\\"I love you more than all\\\" I said \\\"Than whom, than whom?\\\" she sulked and chid",
+      "predicted_english": "The base are the wise, the wise Is like eyes, I ' s heart ' s heart?"
+    },
+    {
+      "id": "tk_1273_trans",
+      "domain": "literary",
+      "source_tamil": "மணியில் திகழ்தரு நூல்போல் மடந்தை அணியில் திகழ்வதொன்று உண்டு.",
+      "reference_english": "Something shines through her jewelled charm Like thread shining through wreathed gem",
+      "predicted_english": "The wise in the wise - like a wise Is like a wise ' s love - like a wise"
+    },
+    {
+      "id": "tk_1100_trans",
+      "domain": "literary",
+      "source_tamil": "கண்ணொடு கண்இணை நோக்கொக்கின் வாய்ச்சொற்கள் என்ன பயனும் இல.",
+      "reference_english": "The words of mouth are of no use When eye to eye agrees the gaze",
+      "predicted_english": "The wise - like the wise; The wise - like the wise ' s love - like a wise"
+    },
+    {
+      "id": "tk_235_trans",
+      "domain": "literary",
+      "source_tamil": "நத்தம்போல் கேடும் உளதாகும் சாக்காடும் வித்தகர்க் கல்லால் அரிது.",
+      "reference_english": "Fame in fall and life in death Are rare but for the soulful worth",
+      "predicted_english": "The world - like a wise Is a wise Is like a wise - like a world"
+    }
+  ]
+}

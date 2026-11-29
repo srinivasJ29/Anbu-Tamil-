@@ -1,0 +1,89 @@
+version: '3.9'
+
+# ==============================================================================
+# TamilVision AI - Multi-Container Production Orchestration
+# Services:
+#   - frontend: Nginx Reverse Proxy + React SPA (Port 80 / 5174)
+#   - backend: FastAPI + PyTorch CPU + OCR / MT / TTS Pipeline (Port 8000)
+#   - db: PostgreSQL 16 (Port 5432)
+# ==============================================================================
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tamilvision-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-lingua_ai}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tamilvision-net
+
+  backend:
+    build:
+      context: ../../../
+      dockerfile: TamilVision-AI/deployment/docker/Dockerfile.backend
+    container_name: tamilvision-backend
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-lingua_ai}
+      - TAMILVISION_DATA_ROOT=/data/tamilvision
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount external models and datasets (avoiding bloated container images)
+      - ${MODEL_DATA_DIR:-D:/TamilVision-AI-Data}:/data/tamilvision:ro
+      - audio_cache:/data/tamilvision/audio_cache
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 25s
+      retries: 3
+    networks:
+      - tamilvision-net
+
+  frontend:
+    build:
+      context: ../../../
+      dockerfile: TamilVision-AI/deployment/docker/Dockerfile.frontend
+    container_name: tamilvision-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "5174:80"
+    depends_on:
+      backend:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - tamilvision-net
+
+volumes:
+  pgdata:
+    driver: local
+  audio_cache:
+    driver: local
+
+networks:
+  tamilvision-net:
+    driver: bridge

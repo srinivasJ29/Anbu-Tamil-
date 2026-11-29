@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-11-29T09:50:50.078937",
+  "total_test_samples": 312,
+  "classes_count": 156,
+  "metrics": {
+    "top1_accuracy_pct": 1.92,
+    "top3_accuracy_pct": 3.85,
+    "top5_accuracy_pct": 7.05,
+    "mean_latency_ms": 4.406
+  },
+  "sample_confusions": [
+    {
+      "true_char": "ஓ",
+      "pred_char": "ஞ",
+      "true_id": 10,
+      "pred_id": 39
+    },
+    {
+      "true_char": "ஊ",
+      "pred_char": "ஞ",
+      "true_id": 5,
+      "pred_id": 39
+    },
+    {
+      "true_char": "னீ",
+      "pred_char": "ற்",
+      "true_id": 146,
+      "pred_id": 29
+    },
+    {
+      "true_char": "ழா",
+      "pred_char": "ஙு",
+      "true_id": 129,
+      "pred_id": 67
+    },
+    {
+      "true_char": "சீ",
+      "pred_char": "ரு",
+      "true_id": 71,
+      "pred_id": 117
+    }
+  ]
+}

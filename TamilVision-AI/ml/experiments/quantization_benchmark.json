@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-11-29T10:10:05.826720",
+  "model": "TamilHWCRResNet",
+  "num_classes": 156,
+  "sizes_mb": {
+    "fp32": 14.55,
+    "int8": 4.75,
+    "onnx": 0.05
+  },
+  "numerical_parity": {
+    "max_absolute_error": 2.384185791015625e-06,
+    "status": "passed"
+  },
+  "benchmarks": {
+    "pytorch_fp32": {
+      "mean_latency_ms": 4.047,
+      "p50_latency_ms": 3.921,
+      "p95_latency_ms": 6.137,
+      "throughput_qps": 247.1
+    },
+    "pytorch_int8": {
+      "mean_latency_ms": 4.388,
+      "p50_latency_ms": 4.072,
+      "p95_latency_ms": 6.802,
+      "throughput_qps": 227.9
+    },
+    "onnx_runtime": {
+      "mean_latency_ms": 0.777,
+      "p50_latency_ms": 0.687,
+      "p95_latency_ms": 1.355,
+      "throughput_qps": 1286.8
+    }
+  },
+  "speedup_factor": 5.21
+}

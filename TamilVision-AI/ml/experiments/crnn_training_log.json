@@ -1,0 +1,97 @@
+{
+  "experiment": "tamil_crnn_ctc_v1",
+  "total_duration_s": 220.2,
+  "best_val_loss": 3.5105,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.0564,
+      "val_loss": 3.7913,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 27.64,
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.5571,
+      "val_loss": 3.6092,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 25.13,
+      "is_best": true
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.4715,
+      "val_loss": 3.5323,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 21.53,
+      "is_best": true
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.438,
+      "val_loss": 3.5186,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 21.91,
+      "is_best": true
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.409,
+      "val_loss": 3.54,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 19.5,
+      "is_best": false
+    },
+    {
+      "epoch": 6,
+      "train_loss": 3.4202,
+      "val_loss": 3.5321,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 19.66,
+      "is_best": false
+    },
+    {
+      "epoch": 7,
+      "train_loss": 3.4235,
+      "val_loss": 3.518,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 19.93,
+      "is_best": true
+    },
+    {
+      "epoch": 8,
+      "train_loss": 3.4033,
+      "val_loss": 3.5188,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 19.19,
+      "is_best": false
+    },
+    {
+      "epoch": 9,
+      "train_loss": 3.3918,
+      "val_loss": 3.5391,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 21.09,
+      "is_best": false
+    },
+    {
+      "epoch": 10,
+      "train_loss": 3.3479,
+      "val_loss": 3.5105,
+      "val_cer": 1.0,
+      "lr": 0.0005,
+      "duration_s": 21.89,
+      "is_best": true
+    }
+  ]
+}

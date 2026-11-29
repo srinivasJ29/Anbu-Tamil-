@@ -1,0 +1,82 @@
+{
+  "model_architecture": "TamilHWCRResNet",
+  "parameters": 1265916,
+  "classes_count": 156,
+  "epochs": 8,
+  "training_time_s": 78.53,
+  "best_val_top1_pct": 2.75,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.0587,
+      "train_top1": 0.68,
+      "val_loss": 4.7977,
+      "val_top1": 0.52,
+      "val_top3": 1.56,
+      "duration_s": 11.55
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.6568,
+      "train_top1": 1.04,
+      "val_loss": 4.5784,
+      "val_top1": 2.75,
+      "val_top3": 5.36,
+      "duration_s": 9.67
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.529,
+      "train_top1": 2.4,
+      "val_loss": 4.5982,
+      "val_top1": 2.75,
+      "val_top3": 5.13,
+      "duration_s": 9.41
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.4211,
+      "train_top1": 2.76,
+      "val_loss": 4.5724,
+      "val_top1": 1.56,
+      "val_top3": 4.84,
+      "duration_s": 9.57
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.3072,
+      "train_top1": 4.01,
+      "val_loss": 4.6584,
+      "val_top1": 1.04,
+      "val_top3": 4.99,
+      "duration_s": 9.47
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.1908,
+      "train_top1": 5.68,
+      "val_loss": 4.8428,
+      "val_top1": 1.56,
+      "val_top3": 2.6,
+      "duration_s": 9.55
+    },
+    {
+      "epoch": 7,
+      "train_loss": 3.9974,
+      "train_top1": 8.39,
+      "val_loss": 4.8671,
+      "val_top1": 2.23,
+      "val_top3": 3.79,
+      "duration_s": 9.38
+    },
+    {
+      "epoch": 8,
+      "train_loss": 3.6755,
+      "train_top1": 14.9,
+      "val_loss": 5.1166,
+      "val_top1": 2.08,
+      "val_top3": 4.99,
+      "duration_s": 9.71
+    }
+  ]
+}

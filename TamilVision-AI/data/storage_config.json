@@ -1,0 +1,14 @@
+{
+  "storage_root": "D:\\TamilVision-AI-Data",
+  "local_symlink_dir": "data",
+  "guardrail_min_free_disk_gb": 5.0,
+  "paths": {
+    "raw_ocr": "D:\\TamilVision-AI-Data\\raw\\ocr",
+    "raw_translation": "D:\\TamilVision-AI-Data\\raw\\translation",
+    "extracted_ocr": "D:\\TamilVision-AI-Data\\extracted\\ocr",
+    "extracted_translation": "D:\\TamilVision-AI-Data\\extracted\\translation",
+    "processed_ocr": "D:\\TamilVision-AI-Data\\processed\\ocr",
+    "processed_translation": "D:\\TamilVision-AI-Data\\processed\\translation",
+    "checkpoints": "D:\\TamilVision-AI-Data\\checkpoints"
+  }
+}

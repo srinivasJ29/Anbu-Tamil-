@@ -1,0 +1,83 @@
+{
+  "model_architecture": "TamilSeq2SeqTransformer",
+  "parameters": 6237467,
+  "d_model": 256,
+  "nhead": 4,
+  "encoder_layers": 3,
+  "decoder_layers": 3,
+  "epochs": 10,
+  "total_training_time_s": 601.23,
+  "best_val_loss": 6.3955,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.194,
+      "val_loss": 6.8594,
+      "duration_s": 39.53,
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 6.794,
+      "val_loss": 6.8341,
+      "duration_s": 69.19,
+      "is_best": true
+    },
+    {
+      "epoch": 3,
+      "train_loss": 6.7077,
+      "val_loss": 6.737,
+      "duration_s": 56.41,
+      "is_best": true
+    },
+    {
+      "epoch": 4,
+      "train_loss": 6.5453,
+      "val_loss": 6.6632,
+      "duration_s": 42.25,
+      "is_best": true
+    },
+    {
+      "epoch": 5,
+      "train_loss": 6.279,
+      "val_loss": 6.5741,
+      "duration_s": 35.07,
+      "is_best": true
+    },
+    {
+      "epoch": 6,
+      "train_loss": 5.9453,
+      "val_loss": 6.467,
+      "duration_s": 35.31,
+      "is_best": true
+    },
+    {
+      "epoch": 7,
+      "train_loss": 5.612,
+      "val_loss": 6.3981,
+      "duration_s": 34.74,
+      "is_best": true
+    },
+    {
+      "epoch": 8,
+      "train_loss": 5.2774,
+      "val_loss": 6.3955,
+      "duration_s": 90.67,
+      "is_best": true
+    },
+    {
+      "epoch": 9,
+      "train_loss": 4.9672,
+      "val_loss": 6.4202,
+      "duration_s": 98.42,
+      "is_best": false
+    },
+    {
+      "epoch": 10,
+      "train_loss": 4.655,
+      "val_loss": 6.4399,
+      "duration_s": 96.25,
+      "is_best": false
+    }
+  ]
+}

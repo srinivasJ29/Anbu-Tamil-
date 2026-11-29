@@ -1,0 +1,90 @@
+{
+  "pipeline_version": "1.0.0",
+  "processed_at": "2026-11-28T22:33:18.860327",
+  "storage_location": "D:\\TamilVision-AI-Data\\processed\\translation",
+  "tokenizers": {
+    "source_tamil": {
+      "vocab_size": 3220,
+      "min_freq": 2,
+      "val_oov_rate_pct": 0.0,
+      "test_oov_rate_pct": 0.0
+    },
+    "target_english": {
+      "vocab_size": 2843,
+      "min_freq": 2,
+      "val_oov_rate_pct": 0.0,
+      "test_oov_rate_pct": 0.0
+    }
+  },
+  "splits": {
+    "train": {
+      "sample_count": 1076,
+      "source_tokens": {
+        "count": 1076,
+        "mean": 16.07,
+        "min": 6,
+        "max": 24,
+        "std": 2.51
+      },
+      "target_tokens": {
+        "count": 1076,
+        "mean": 18.25,
+        "min": 6,
+        "max": 54,
+        "std": 2.84
+      },
+      "domain_distribution": {
+        "literary": 1071,
+        "formal": 1,
+        "conversational": 2,
+        "general": 1,
+        "technical": 1
+      }
+    },
+    "validation": {
+      "sample_count": 133,
+      "source_tokens": {
+        "count": 133,
+        "mean": 18.72,
+        "min": 13,
+        "max": 25,
+        "std": 2.46
+      },
+      "target_tokens": {
+        "count": 133,
+        "mean": 20.07,
+        "min": 11,
+        "max": 27,
+        "std": 2.77
+      },
+      "domain_distribution": {
+        "literary": 132,
+        "conversational": 1
+      }
+    },
+    "test": {
+      "sample_count": 134,
+      "source_tokens": {
+        "count": 134,
+        "mean": 18.57,
+        "min": 7,
+        "max": 29,
+        "std": 2.95
+      },
+      "target_tokens": {
+        "count": 134,
+        "mean": 20.08,
+        "min": 10,
+        "max": 31,
+        "std": 3.26
+      },
+      "domain_distribution": {
+        "formal": 2,
+        "literary": 128,
+        "news": 2,
+        "conversational": 1,
+        "technical": 1
+      }
+    }
+  }
+}

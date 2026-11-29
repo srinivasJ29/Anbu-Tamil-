@@ -1,0 +1,166 @@
+name: TamilVision AI - Enterprise CI/CD & Quality Gates
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # 1. Code Quality, Syntax Compilation & Static Type Checks
+  # ============================================================================
+  quality-checks:
+    name: Lint, Syntax & Type Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: mozhi-ai-main/frontend/package-lock.json
+
+      - name: Verify Python Syntax Across Entire Repository
+        run: |
+          python -m py_compile $(git ls-files '*.py')
+
+      - name: Install Frontend Dependencies
+        working-directory: mozhi-ai-main/frontend
+        run: npm ci
+
+      - name: Frontend Static Type Verification (tsc)
+        working-directory: mozhi-ai-main/frontend
+        run: npx tsc -b
+
+  # ============================================================================
+  # 2. Automated Test Suite (38 Tests across PyTorch CPU, OCR, MT, DLA, TTS)
+  # ============================================================================
+  test-suite:
+    name: Regression Test Suite (Python ${{ matrix.python-version }})
+    needs: quality-checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libgl1 \
+            libglib2.0-0 \
+            tesseract-ocr \
+            tesseract-ocr-tam \
+            tesseract-ocr-eng
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install Python Dependencies
+        run: |
+          pip install --upgrade pip setuptools wheel
+          pip install -r mozhi-ai-main/backend/requirements.txt
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install gTTS==2.5.4 onnx==1.23.2 onnxruntime==1.32.0 PyMuPDF==1.25.3 opencv-python-headless pytest pytest-asyncio requests
+
+      - name: Execute Full 38-Test Suite
+        run: |
+          pytest TamilVision-AI/tests/ -v --durations=10
+
+  # ============================================================================
+  # 3. Enterprise Regression Threshold Gate
+  # ============================================================================
+  regression-gate:
+    name: Quality & Regression Gate Validator
+    needs: test-suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Requirements for Regression Gate
+        run: |
+          pip install -r mozhi-ai-main/backend/requirements.txt
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install gTTS==2.5.4 onnx==1.23.2 onnxruntime==1.32.0 PyMuPDF==1.25.3 opencv-python-headless
+
+      - name: Run Regression Threshold Gate
+        run: |
+          python TamilVision-AI/scripts/regression_gate.py
+
+  # ============================================================================
+  # 4. Production Frontend Build & Artifact Packaging
+  # ============================================================================
+  build-frontend:
+    name: Production Frontend Bundle Build
+    needs: quality-checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: mozhi-ai-main/frontend/package-lock.json
+
+      - name: Install Dependencies
+        working-directory: mozhi-ai-main/frontend
+        run: npm ci
+
+      - name: Build Production Assets
+        working-directory: mozhi-ai-main/frontend
+        run: npm run build
+
+      - name: Upload Production Web Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-production-dist
+          path: mozhi-ai-main/frontend/dist/
+          retention-days: 7
+
+  # ============================================================================
+  # 5. Docker Configuration Smoke Test
+  # ============================================================================
+  docker-smoke-test:
+    name: Docker Compose Syntax & Compose Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose Configuration
+        run: |
+          docker compose -f TamilVision-AI/deployment/docker/docker-compose.yml config --quiet
+          docker compose -f docker-compose.yml config --quiet

@@ -1,0 +1,367 @@
+{
+  "sample_count": 38,
+  "micro_cer": 1.0,
+  "character_accuracy": 0.0,
+  "micro_wer": 1.0,
+  "word_accuracy": 0.0,
+  "exact_line_accuracy": 0.0263,
+  "mean_latency_ms": 67.35,
+  "total_reference_characters": 1688,
+  "total_reference_words": 201,
+  "details": [
+    {
+      "reference": "ஒடுக்கப்பட்டவர்கள் 3",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 61.5,
+      "file": "image112_1.tif"
+    },
+    {
+      "reference": "குடையை விரித்துக் கொண்டு நடக்கின்றாள்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 48.54,
+      "file": "image112_10.tif"
+    },
+    {
+      "reference": "\"என்ன மச்சான்....\" றைவர் வினவுகிறான்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 61.11,
+      "file": "image112_11.tif"
+    },
+    {
+      "reference": "\"சரி... எடு... வஸ் வருகிது போலை கிடக்குது\" கொண்டக்ரர்",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 59.47,
+      "file": "image112_12.tif"
+    },
+    {
+      "reference": "உற்சாகம் இழந்து சோர்வுடன் சொல்கிறான்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 69.58,
+      "file": "image112_13.tif"
+    },
+    {
+      "reference": "வான் கிளம்பிக் கொண்டிருக்க வாலிபர் ஒருவர் இரைக்க இரைக்க",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 57.09,
+      "file": "image112_14.tif"
+    },
+    {
+      "reference": "ஓடி வந்து \"அச்சுவேலி\" சொல்லிக் கொண்டு ஏற முயற்சிக்கிறார்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 62.35,
+      "file": "image112_15.tif"
+    },
+    {
+      "reference": "\"இறங்கிறங்கு...இதுக்குள்ளை எங்கெ நிற்கப் போறீர்? வஸ்",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 74.13,
+      "file": "image112_16.tif"
+    },
+    {
+      "reference": "பின்னுக்கு வருகிது'",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 77.43,
+      "file": "image112_17.tif"
+    },
+    {
+      "reference": "\"நான் வெளியிலை நிண்டு வாறன். அவசரமாகப் போக வேணும்\"",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 138.13,
+      "file": "image112_18.tif"
+    },
+    {
+      "reference": "வாலிபர் வேண்டிக் கொள்கிறார்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 62.2,
+      "file": "image112_19.tif"
+    },
+    {
+      "reference": "கையால் உள்ளே தள்ளிவிட்டுக் கொண்டு மிதிபலகையிற் கால் வைத்து",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 76.39,
+      "file": "image112_2.tif"
+    },
+    {
+      "reference": "\"இஞ்சை நிக்கவுமிடமில்லை. றைற்...\"",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 65.91,
+      "file": "image112_20.tif"
+    },
+    {
+      "reference": "வான் கள்ளியங்காட்டுச் சந்திக்கு வந்துவிட்டது.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 75.47,
+      "file": "image112_21.tif"
+    },
+    {
+      "reference": "சந்தையில் மீன் விற்றுவிட்டு வந்து நிற்கும் மீன்காரிகள் மூவர் கை",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 60.39,
+      "file": "image112_22.tif"
+    },
+    {
+      "reference": "நீட்டி வானை மறிக்கிறார்கள். அவர்களைக் கடந்து சற்றுத் தூரம் வந்து",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 57.34,
+      "file": "image112_23.tif"
+    },
+    {
+      "reference": "வான் தரித்து நிற்கிறது.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 74.79,
+      "file": "image112_24.tif"
+    },
+    {
+      "reference": "கொண்டக்ரர் கீழே இறங்குகிறான்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 78.4,
+      "file": "image112_25.tif"
+    },
+    {
+      "reference": "\"கெதியா வாங்கெடி\"",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 68.7,
+      "file": "image112_26.tif"
+    },
+    {
+      "reference": "மீன் கடகத்தைத் தலைகளிற் தூக்கி வைத்துக்கொண்டு வானை",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 61.74,
+      "file": "image112_27.tif"
+    },
+    {
+      "reference": "நோக்கி ஓடி வருகிறார்கள் அவர்கள்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 70.93,
+      "file": "image112_28.tif"
+    },
+    {
+      "reference": "\"பெட்டியைப் பின்னுக்கு வைச்சிட்டு ஏறுங்கெடி பின்னாலே..",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 59.6,
+      "file": "image112_29.tif"
+    },
+    {
+      "reference": "ஏறுகிறாள். பாதி உடல் வானுக்குள்ளும், மீதி வெளியிலுமாகத்",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 65.44,
+      "file": "image112_3.tif"
+    },
+    {
+      "reference": "பெட்டிக்கு ஒவ்வொரு ரூவாத் தர வேணும்'",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 68.71,
+      "file": "image112_30.tif"
+    },
+    {
+      "reference": "\"ஏன் நயினார், வெள்ளென வரயிக்கெயும் ஒரு பெட்டிக்கு",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 71.01,
+      "file": "image112_31.tif"
+    },
+    {
+      "reference": "ஐஞ்சுறுவா நயினார் எடுத்துப் போட்டுது\"",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 60.0,
+      "file": "image112_32.tif"
+    },
+    {
+      "reference": "'ஏன்ரி சின்னன், ஒருருவா கூடிப் போய்ச்சே, ஒரு பெட்டிக்கை",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 61.42,
+      "file": "image112_33.tif"
+    },
+    {
+      "reference": "கொண்டு போறது நூறு... இருநூறு என்டெல்லே வித்துப்போட்டு",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 58.63,
+      "file": "image112_34.tif"
+    },
+    {
+      "reference": "வாறியள். இப்ப உங்களிட்டைத்தானே காசு பிளங்கிது. இப்பவே",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 63.43,
+      "file": "image112_35.tif"
+    },
+    {
+      "reference": "சொல்லிப் போட்டன். பேந்து வேறெ கதை கதைக்கக் கூடாது.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 61.59,
+      "file": "image112_36.tif"
+    },
+    {
+      "reference": "ஒவரு ரூபாத் தர வேணும். சரி... சரி... பின்னுக்கு போய் ஏறுங்கெடி.\"",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 74.78,
+      "file": "image112_37.tif"
+    },
+    {
+      "reference": "",
+      "hypothesis": "",
+      "cer": 0.0,
+      "wer": 0.0,
+      "exact_match": true,
+      "latency_ms": 71.53,
+      "file": "image112_38.tif"
+    },
+    {
+      "reference": "தொங்கிக் கொண்டு நிற்கும் அவளை அணையாமல் அணைத்த",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 67.65,
+      "file": "image112_4.tif"
+    },
+    {
+      "reference": "வண்ணம் மிதி பலகையிற் தூங்குகிறான் கொண்டக்ரர்.",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 65.26,
+      "file": "image112_5.tif"
+    },
+    {
+      "reference": "வான் முத்திரைச் சந்தையில் வந்து நிற்கிறது. அவள் கீழே",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 65.11,
+      "file": "image112_6.tif"
+    },
+    {
+      "reference": "இறங்கிக் கொண்டக்ரரிடம் காசைக் கொடுத்த வண்ணம் அவனை ஓரக்",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 56.58,
+      "file": "image112_7.tif"
+    },
+    {
+      "reference": "கண்ணால் நோக்குகின்றாள். அவன் அவளைப் பார்த்து ஓர் அசட்டுச்",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 62.24,
+      "file": "image112_8.tif"
+    },
+    {
+      "reference": "சிரிப்பைச் சிந்த, பதிலுக்கு அவளும் ஒரு நமட்டுச் சிரிப்புச் சிரித்தபடி",
+      "hypothesis": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "exact_match": false,
+      "latency_ms": 64.73,
+      "file": "image112_9.tif"
+    }
+  ],
+  "model_name": "Custom-Tamil-CRNN-CTC (VGG+BiLSTM)",
+  "checkpoint": "best_crnn.pt",
+  "eval_date": "2026-11-28",
+  "baseline_comparison": {
+    "baseline_model": "EasyOCR-Tamil-Baseline (Pretrained CRNN+ResNet)",
+    "baseline_cer": 0.5895,
+    "custom_cer": 1.0,
+    "cer_reduction": -41.05,
+    "baseline_latency_ms": 2952.45,
+    "custom_latency_ms": 67.35,
+    "speedup_factor": 43.8
+  }
+}
