@@ -13,7 +13,7 @@ describe('Header Component', () => {
     );
 
     expect(screen.getByAltText(/Anbu Tamil Emblem/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mozhi AI|Tamil Mandram/i)).toBeInTheDocument();
+    expect(screen.getByText(/Anbu Tamil/i)).toBeInTheDocument();
   });
 
   it('renders unified mode switcher with Text, Image, Audio, and Live', () => {

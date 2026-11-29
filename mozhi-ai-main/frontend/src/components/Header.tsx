@@ -25,7 +25,7 @@ export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }
         <div className="flex items-center gap-3">
           <div
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#111111] p-1 shadow-sm ring-1 ring-white/15"
-            title="Mozhi AI - Anbu Tamil Brand Edition"
+            title="Anbu Tamil - Tamil-First AI"
           >
             <picture>
               <source srcSet="/brand-logo.jpg" type="image/jpeg" />
@@ -40,7 +40,7 @@ export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }
           </div>
           <div>
             <strong className="text-base font-bold tracking-tight text-[var(--ink)] block leading-tight">
-              {appName}
+              {appName || 'Anbu Tamil'}
             </strong>
             <small className="text-[10px] uppercase tracking-widest text-[var(--steel)] font-semibold block">
               TAMIL-FIRST AI

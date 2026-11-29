@@ -29,7 +29,7 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      appName: 'Mozhi AI',
+      appName: 'Anbu Tamil',
       theme: 'light',
       activeMode: 'text',
       sourceLanguage: 'auto',

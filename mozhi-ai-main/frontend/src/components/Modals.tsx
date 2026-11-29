@@ -59,7 +59,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
               <span>Offline-First Privacy Guarantee</span>
             </div>
             <p className="leading-relaxed">
-              Mozhi AI processes Tamil OCR, HWCR character classification, and classical literary translations
+              Anbu Tamil processes Tamil OCR, HWCR character classification, and classical literary translations
               directly via local neural models. No permanent document data or personal profiles are stored on remote
               clouds.
             </p>

@@ -204,8 +204,8 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
                 </picture>
               </div>
               <div>
-                <p className="font-bold text-[var(--ink)]">Mozhi AI · Tamil Mandram</p>
-                <p className="text-[11px] text-[var(--steel)]">© 2026 Mozhi AI · Anbu Tamil</p>
+                <p className="font-bold text-[var(--ink)]">Anbu Tamil · Tamil Mandram</p>
+                <p className="text-[11px] text-[var(--steel)]">© 2026 Anbu Tamil · Tamil-First AI</p>
               </div>
             </div>
 

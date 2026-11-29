@@ -21,7 +21,7 @@ export function OutputActions({
   text,
   language,
   onRegenerate,
-  downloadFilename = 'mozhi-translation.txt',
+  downloadFilename = 'anbu-tamil-translation.txt',
 }: OutputActionsProps) {
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -106,7 +106,7 @@ export function OutputActions({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Mozhi AI Translation',
+          title: 'Anbu Tamil Translation',
           text,
         });
       } catch {
