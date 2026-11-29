@@ -1,13 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { InputMode, TranslationStyle } from '../types/translation';
-
-interface UserProfile {
-  uid: string;
-  email?: string | null;
-  displayName?: string | null;
-  token?: string | null;
-}
+import type { InputMode, TranslationStyle } from '../api/types';
 
 interface AppState {
   appName: string;
@@ -19,9 +12,7 @@ interface AppState {
   style: TranslationStyle;
   recentLanguages: string[];
   favoriteLanguages: string[];
-  historyEnabled: boolean;
-  user: UserProfile | null;
-  pendingFile: File | null;
+  isOffline: boolean;
 
   setTheme: (theme: 'light' | 'dark') => void;
   toggleTheme: () => void;
@@ -32,15 +23,13 @@ interface AppState {
   swapLanguages: () => void;
   setStyle: (style: TranslationStyle) => void;
   toggleFavoriteLanguage: (code: string) => void;
-  setHistoryEnabled: (enabled: boolean) => void;
-  setUser: (user: UserProfile | null) => void;
-  setPendingFile: (file: File | null) => void;
+  setIsOffline: (offline: boolean) => void;
 }
 
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      appName: import.meta.env.VITE_APP_NAME || 'Mozhi AI',
+      appName: 'Mozhi AI',
       theme: 'light',
       activeMode: 'text',
       sourceLanguage: 'auto',
@@ -49,9 +38,7 @@ export const useAppStore = create<AppState>()(
       style: 'Natural',
       recentLanguages: ['ta', 'en', 'hi'],
       favoriteLanguages: ['ta', 'en'],
-      historyEnabled: true,
-      user: null,
-      pendingFile: null,
+      isOffline: typeof navigator !== 'undefined' ? !navigator.onLine : false,
 
       setTheme: (theme) => {
         if (theme === 'dark') {
@@ -98,20 +85,18 @@ export const useAppStore = create<AppState>()(
             ? state.favoriteLanguages.filter((c) => c !== code)
             : [...state.favoriteLanguages, code],
         })),
-      setHistoryEnabled: (historyEnabled) => set({ historyEnabled }),
-      setUser: (user) => set({ user }),
-      setPendingFile: (pendingFile) => set({ pendingFile }),
+      setIsOffline: (isOffline) => set({ isOffline }),
     }),
     {
-      name: 'lingua-ai-storage',
+      name: 'mozhi-ai-store',
       partialize: (state) => ({
         theme: state.theme,
+        activeMode: state.activeMode,
         sourceLanguage: state.sourceLanguage,
         targetLanguage: state.targetLanguage,
         style: state.style,
         recentLanguages: state.recentLanguages,
         favoriteLanguages: state.favoriteLanguages,
-        historyEnabled: state.historyEnabled,
       }),
     }
   )

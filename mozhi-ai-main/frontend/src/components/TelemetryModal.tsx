@@ -1,22 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Activity, X, RefreshCw, Cpu, Zap, Database, Server, ExternalLink } from 'lucide-react';
-
-interface TelemetryData {
-  status: string;
-  uptime_seconds: number;
-  total_requests: number;
-  requests_by_endpoint: Record<string, number>;
-  stage_latencies_ms: Record<string, { count: number; mean_ms: number; p50_ms: number; p95_ms: number }>;
-  cache_efficiency: Record<string, { hits: number; misses: number; hit_ratio_percent: number }>;
-  system_telemetry: {
-    cpu_percent: number;
-    memory_percent: number;
-    memory_used_mb: number;
-    memory_total_mb: number;
-    disk_c_free_gb: number;
-    disk_d_free_gb: number | null;
-  };
-}
+import { Activity, X, RefreshCw, Cpu, Server, HardDrive, Clock, BarChart2 } from 'lucide-react';
+import { telemetryApi } from '../api/telemetry';
+import type { TelemetryData } from '../api/types';
 
 interface TelemetryModalProps {
   isOpen: boolean;
@@ -31,13 +16,11 @@ export function TelemetryModal({ isOpen, onClose }: TelemetryModalProps) {
   const fetchTelemetry = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/v1/tamilvision/telemetry');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
+      const json = await telemetryApi.getTelemetry();
       setData(json);
       setError(null);
     } catch (err: any) {
-      setError(err.message || 'Failed to fetch telemetry');
+      setError(err.message || 'Telemetry unavailable');
     } finally {
       setLoading(false);
     }
@@ -64,24 +47,31 @@ export function TelemetryModal({ isOpen, onClose }: TelemetryModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-      <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl overflow-hidden">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="telemetry-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+    >
+      <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col rounded-3xl border border-[var(--mist)] bg-[var(--card-bg)] shadow-2xl overflow-hidden text-[var(--ink)]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4 bg-[var(--bg)]/50">
+        <div className="flex items-center justify-between border-b border-[var(--mist)] px-6 py-4 bg-[var(--surface-raised)]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500">
-              <Activity className="h-5 w-5 animate-pulse" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--ink)] text-[var(--bg)]">
+              <Activity className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-[var(--text)]">System Observability & Telemetry</h2>
-                <span className="flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
-                  Live Metrics
+                <h2 id="telemetry-title" className="text-base font-bold uppercase tracking-wider text-[var(--ink)]">
+                  System Observability & Telemetry
+                </h2>
+                <span className="flex items-center gap-1.5 rounded-full border border-[var(--mist)] bg-[var(--bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--ink)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink)] animate-pulse" />
+                  Live Feed
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-secondary)]">
-                Real-time latency breakdown, cache hit ratios, and Prometheus telemetry
+              <p className="text-xs text-[var(--steel)]">
+                Prometheus exporter metrics, memory utilization, and pipeline latency percentiles
               </p>
             </div>
           </div>
@@ -90,14 +80,16 @@ export function TelemetryModal({ isOpen, onClose }: TelemetryModalProps) {
             <button
               onClick={fetchTelemetry}
               disabled={loading}
-              className="rounded-xl border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg)] transition disabled:opacity-50"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--mist)] text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition disabled:opacity-50"
+              aria-label="Refresh Telemetry"
               title="Refresh Telemetry"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
             <button
               onClick={onClose}
-              className="rounded-xl border border-[var(--border)] p-2 text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg)] transition"
+              aria-label="Close modal"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--mist)] text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition"
             >
               <X className="h-4 w-4" />
             </button>
@@ -105,169 +97,131 @@ export function TelemetryModal({ isOpen, onClose }: TelemetryModalProps) {
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="overflow-y-auto p-6 space-y-6">
           {error && (
-            <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 text-xs text-rose-500">
-              Telemetry unavailable: {error}
+            <div className="rounded-2xl border border-[var(--mist)] bg-[var(--bg)] p-4 text-xs text-[var(--steel)]">
+              <span className="font-semibold text-[var(--ink)]">Notice:</span> {error}
             </div>
           )}
 
           {data && (
             <>
-              {/* Top Stats Overview */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 p-3.5">
-                  <div className="text-[11px] font-medium text-[var(--text-secondary)]">Uptime</div>
-                  <div className="mt-1 text-lg font-bold text-[var(--text)]">
+              {/* High-level KPIs */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div className="rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[var(--steel)] mb-1">
+                    <Clock className="h-3.5 w-3.5" />
+                    <span>Uptime</span>
+                  </div>
+                  <div className="text-xl font-bold tracking-tight text-[var(--ink)]">
                     {formatUptime(data.uptime_seconds)}
                   </div>
+                  <p className="text-[10px] text-[var(--steel)] mt-0.5">Continuous service availability</p>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 p-3.5">
-                  <div className="text-[11px] font-medium text-[var(--text-secondary)]">Total Requests</div>
-                  <div className="mt-1 text-lg font-bold text-[var(--text)]">
-                    {data.total_requests.toLocaleString()}
+                <div className="rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[var(--steel)] mb-1">
+                    <BarChart2 className="h-3.5 w-3.5" />
+                    <span>Total Requests</span>
                   </div>
+                  <div className="text-xl font-bold tracking-tight text-[var(--ink)]">
+                    {data.total_requests}
+                  </div>
+                  <p className="text-[10px] text-[var(--steel)] mt-0.5">Stimulated & live transactions</p>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 p-3.5">
-                  <div className="text-[11px] font-medium text-[var(--text-secondary)]">CPU Utilization</div>
-                  <div className="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[var(--steel)] mb-1">
+                    <Cpu className="h-3.5 w-3.5" />
+                    <span>CPU Load</span>
+                  </div>
+                  <div className="text-xl font-bold tracking-tight text-[var(--ink)]">
                     {data.system_telemetry.cpu_percent}%
                   </div>
+                  <p className="text-[10px] text-[var(--steel)] mt-0.5">Host processor utilization</p>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 p-3.5">
-                  <div className="text-[11px] font-medium text-[var(--text-secondary)]">Drive D Storage</div>
-                  <div className="mt-1 text-lg font-bold text-amber-600 dark:text-amber-400">
-                    {data.system_telemetry.disk_d_free_gb ?? 'N/A'} GB free
+                <div className="rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[var(--steel)] mb-1">
+                    <Server className="h-3.5 w-3.5" />
+                    <span>RAM Allocated</span>
+                  </div>
+                  <div className="text-xl font-bold tracking-tight text-[var(--ink)]">
+                    {Math.round(data.system_telemetry.memory_used_mb)} MB
+                  </div>
+                  <p className="text-[10px] text-[var(--steel)] mt-0.5">{data.system_telemetry.memory_percent}% of system memory</p>
+                </div>
+              </div>
+
+              {/* Host Storage Protection */}
+              <div className="rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-5">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-3">
+                  <HardDrive className="h-4 w-4" />
+                  <span>Disk Storage & Weight Partitioning</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div className="rounded-xl border border-[var(--mist)] bg-[var(--bg)] p-3">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-semibold text-[var(--ink)]">Drive C: (OS & Application)</span>
+                      <span className="text-[var(--steel)] font-mono">{data.system_telemetry.disk_c_free_gb} GB Free</span>
+                    </div>
+                    <p className="text-[11px] text-[var(--steel)]">Storage guard threshold active</p>
+                  </div>
+                  <div className="rounded-xl border border-[var(--mist)] bg-[var(--bg)] p-3">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-semibold text-[var(--ink)]">Drive D: (Models & Data)</span>
+                      <span className="text-[var(--steel)] font-mono">{data.system_telemetry.disk_d_free_gb ?? 'N/A'} GB Free</span>
+                    </div>
+                    <p className="text-[11px] text-[var(--steel)]">Holds PyTorch, EasyOCR & ONNX weights</p>
                   </div>
                 </div>
               </div>
 
-              {/* Host Resource Meters */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/40 p-4 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                  <Cpu className="h-4 w-4 text-[var(--primary)]" />
-                  Host Resource Capacity
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Memory */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-xs font-medium">
-                      <span className="text-[var(--text-secondary)]">RAM Usage</span>
-                      <span className="text-[var(--text)]">
-                        {data.system_telemetry.memory_used_mb} / {data.system_telemetry.memory_total_mb} MB ({data.system_telemetry.memory_percent}%)
-                      </span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
-                      <div
-                        className="h-full bg-[var(--primary)] transition-all duration-500"
-                        style={{ width: `${Math.min(data.system_telemetry.memory_percent, 100)}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Disk C */}
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-xs font-medium">
-                      <span className="text-[var(--text-secondary)]">Drive C Free Space</span>
-                      <span className="text-[var(--text)]">{data.system_telemetry.disk_c_free_gb} GB</span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
-                      <div className="h-full bg-emerald-500 transition-all duration-500" style={{ width: '100%' }} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Pipeline Stage Latencies */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/40 p-4 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                  <Zap className="h-4 w-4 text-amber-500" />
-                  Pipeline Latency Distributions
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-[var(--border)] text-[var(--text-secondary)]">
-                        <th className="pb-2 font-semibold">Stage Name</th>
-                        <th className="pb-2 font-semibold">Count</th>
-                        <th className="pb-2 font-semibold">Mean (ms)</th>
-                        <th className="pb-2 font-semibold">p50 (ms)</th>
-                        <th className="pb-2 font-semibold">p95 (ms)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--border)]/50">
-                      {Object.keys(data.stage_latencies_ms).length === 0 ? (
-                        <tr>
-                          <td colSpan={5} className="py-3 text-center text-[var(--text-secondary)]">
-                            No requests executed yet.
-                          </td>
+              {/* Stage Latencies */}
+              {Object.keys(data.stage_latencies_ms || {}).length > 0 && (
+                <div className="rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-3">
+                    Pipeline Latency Distribution (ms)
+                  </h3>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--mist)] text-[var(--steel)]">
+                          <th className="pb-2 font-semibold">Stage / Subsystem</th>
+                          <th className="pb-2 font-semibold">Invocations</th>
+                          <th className="pb-2 font-semibold">Mean (ms)</th>
+                          <th className="pb-2 font-semibold">p50 Median</th>
+                          <th className="pb-2 font-semibold">p95 Tail</th>
                         </tr>
-                      ) : (
-                        Object.entries(data.stage_latencies_ms).map(([stage, stats]) => (
-                          <tr key={stage} className="hover:bg-[var(--surface)]/50">
-                            <td className="py-2.5 font-mono text-[var(--text)]">{stage}</td>
-                            <td className="py-2.5 text-[var(--text-secondary)]">{stats.count}</td>
-                            <td className="py-2.5 font-semibold text-emerald-600 dark:text-emerald-400">{stats.mean_ms} ms</td>
-                            <td className="py-2.5 text-[var(--text-secondary)]">{stats.p50_ms} ms</td>
-                            <td className="py-2.5 text-[var(--text-secondary)]">{stats.p95_ms} ms</td>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--mist)]">
+                        {Object.entries(data.stage_latencies_ms).map(([stage, lat]) => (
+                          <tr key={stage} className="text-[var(--ink)]">
+                            <td className="py-2.5 font-medium">{stage}</td>
+                            <td className="py-2.5 text-[var(--steel)]">{lat.count}</td>
+                            <td className="py-2.5 font-mono">{lat.mean_ms.toFixed(1)}</td>
+                            <td className="py-2.5 font-mono">{lat.p50_ms.toFixed(1)}</td>
+                            <td className="py-2.5 font-mono">{lat.p95_ms.toFixed(1)}</td>
                           </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {/* Cache Efficiency & Prometheus Endpoint */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Cache Stats */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/40 p-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                    <Database className="h-4 w-4 text-purple-500" />
-                    Cache Efficiency
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
-                  {Object.keys(data.cache_efficiency).length === 0 ? (
-                    <p className="text-xs text-[var(--text-secondary)]">No cache events logged yet.</p>
-                  ) : (
-                    Object.entries(data.cache_efficiency).map(([name, s]) => (
-                      <div key={name} className="flex items-center justify-between text-xs py-1">
-                        <span className="font-mono text-[var(--text)]">{name}</span>
-                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                          {s.hit_ratio_percent}% hit ({s.hits} hits / {s.misses} misses)
-                        </span>
-                      </div>
-                    ))
-                  )}
                 </div>
-
-                {/* Prometheus Export */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/40 p-4 space-y-2 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                      <Server className="h-4 w-4 text-cyan-500" />
-                      Prometheus Metrics Scraper
-                    </div>
-                    <p className="text-xs text-[var(--text-secondary)] mt-1">
-                      Standard text/plain exposition format compatible with Grafana & Prometheus server scraping.
-                    </p>
-                  </div>
-                  <a
-                    href="http://127.0.0.1:8000/metrics"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)] hover:underline pt-2"
-                  >
-                    <span>View /metrics Endpoint</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
+              )}
             </>
           )}
+        </div>
+
+        {/* Footer */}
+        <div className="flex items-center justify-between border-t border-[var(--mist)] px-6 py-3 bg-[var(--surface-raised)] text-xs text-[var(--steel)]">
+          <span>Scrapable Prometheus Metrics: <code>/metrics</code></span>
+          <button
+            onClick={onClose}
+            className="rounded-xl bg-[var(--ink)] px-4 py-1.5 font-medium text-[var(--bg)] hover:opacity-90 transition"
+          >
+            Close
+          </button>
         </div>
       </div>
     </div>

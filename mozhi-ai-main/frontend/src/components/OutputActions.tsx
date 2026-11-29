@@ -3,13 +3,12 @@ import {
   Check,
   Copy,
   Download,
-  RefreshCw,
-  Share2,
-  ThumbsDown,
-  ThumbsUp,
+  RotateCcw,
   Volume2,
   Square,
+  Share2,
 } from 'lucide-react';
+import { translationApi } from '../api/translation';
 
 interface OutputActionsProps {
   text: string;
@@ -22,34 +21,75 @@ export function OutputActions({
   text,
   language,
   onRegenerate,
-  downloadFilename = 'translation.txt',
+  downloadFilename = 'mozhi-translation.txt',
 }: OutputActionsProps) {
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const [feedback, setFeedback] = useState<'up' | 'down' | null>(null);
+  const [audioElem, setAudioElem] = useState<HTMLAudioElement | null>(null);
 
-  if (!text) return null;
+  if (!text || text.trim().length === 0) return null;
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback
+    }
   };
 
   const handleListen = () => {
-    if (!('speechSynthesis' in window)) return;
     if (speaking) {
-      window.speechSynthesis.cancel();
+      if (audioElem) {
+        audioElem.pause();
+        audioElem.currentTime = 0;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       setSpeaking(false);
       return;
     }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = language === 'ta' ? 'ta-IN' : language;
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
-    setSpeaking(true);
-    window.speechSynthesis.speak(utter);
+
+    // Try high-fidelity backend TamilVision TTS first
+    try {
+      const audioUrl = translationApi.getTTSAudioUrl(text, language);
+      const audio = new Audio(audioUrl);
+      setAudioElem(audio);
+      setSpeaking(true);
+
+      audio.onended = () => setSpeaking(false);
+      audio.onerror = () => {
+        // Fallback to browser Web Speech API
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = language === 'ta' ? 'ta-IN' : language;
+          utter.onend = () => setSpeaking(false);
+          utter.onerror = () => setSpeaking(false);
+          window.speechSynthesis.speak(utter);
+        } else {
+          setSpeaking(false);
+        }
+      };
+
+      audio.play().catch(() => {
+        // Browser autoplay or network fallback to Web Speech
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = language === 'ta' ? 'ta-IN' : language;
+          utter.onend = () => setSpeaking(false);
+          utter.onerror = () => setSpeaking(false);
+          window.speechSynthesis.speak(utter);
+        } else {
+          setSpeaking(false);
+        }
+      });
+    } catch {
+      setSpeaking(false);
+    }
   };
 
   const handleDownload = () => {
@@ -65,9 +105,12 @@ export function OutputActions({
   const handleShare = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Lingua AI Translation', text });
+        await navigator.share({
+          title: 'Mozhi AI Translation',
+          text,
+        });
       } catch {
-        // user cancelled
+        // dismissed
       }
     } else {
       await handleCopy();
@@ -75,81 +118,65 @@ export function OutputActions({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--mist)] pt-3 text-xs">
       <div className="flex items-center gap-1">
+        {/* Copy Button */}
         <button
           type="button"
           onClick={handleCopy}
-          title="Copy translation"
-          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+          aria-label={copied ? 'Copied to clipboard' : 'Copy translation'}
+          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition-colors"
         >
-          {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? <Check className="h-3.5 w-3.5 text-[var(--ink)]" /> : <Copy className="h-3.5 w-3.5" />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
 
+        {/* Listen / TTS Button */}
         <button
           type="button"
           onClick={handleListen}
-          title={speaking ? 'Stop listening' : 'Listen'}
-          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+          aria-label={speaking ? 'Stop speech playback' : 'Listen to speech playback'}
+          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition-colors"
         >
-          {speaking ? <Square className="h-3.5 w-3.5 text-[var(--primary)]" /> : <Volume2 className="h-3.5 w-3.5" />}
+          {speaking ? <Square className="h-3.5 w-3.5 text-[var(--ink)]" /> : <Volume2 className="h-3.5 w-3.5" />}
           <span>{speaking ? 'Stop' : 'Listen'}</span>
         </button>
 
+        {/* Download Button */}
         <button
           type="button"
           onClick={handleDownload}
-          title="Download TXT"
-          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+          aria-label="Download translation as text"
+          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition-colors"
         >
           <Download className="h-3.5 w-3.5" />
-          <span>Download</span>
+          <span>Export</span>
         </button>
 
+        {/* Share Button */}
         <button
           type="button"
           onClick={handleShare}
-          title="Share"
-          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+          aria-label="Share translation"
+          className="hidden sm:flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition-colors"
         >
           <Share2 className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Share</span>
+          <span>Share</span>
         </button>
       </div>
 
-      <div className="flex items-center gap-1">
-        {onRegenerate && (
-          <button
-            type="button"
-            onClick={onRegenerate}
-            title="Regenerate translation"
-            className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-          </button>
-        )}
+      {/* Optional Regenerate Action */}
+      {onRegenerate && (
         <button
           type="button"
-          onClick={() => setFeedback('up')}
-          title="Good translation"
-          className={`rounded-lg p-1.5 ${
-            feedback === 'up' ? 'text-emerald-500' : 'text-[var(--text-secondary)] hover:bg-[var(--bg)]'
-          }`}
+          onClick={onRegenerate}
+          aria-label="Re-translate content"
+          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-[var(--steel)] hover:text-[var(--ink)] hover:bg-[var(--mist)]/20 transition-colors"
         >
-          <ThumbsUp className="h-3.5 w-3.5" />
+          <RotateCcw className="h-3.5 w-3.5" />
+          <span>Retry</span>
         </button>
-        <button
-          type="button"
-          onClick={() => setFeedback('down')}
-          title="Needs improvement"
-          className={`rounded-lg p-1.5 ${
-            feedback === 'down' ? 'text-rose-500' : 'text-[var(--text-secondary)] hover:bg-[var(--bg)]'
-          }`}
-        >
-          <ThumbsDown className="h-3.5 w-3.5" />
-        </button>
-      </div>
+      )}
     </div>
   );
 }

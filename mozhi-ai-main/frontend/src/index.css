@@ -1,38 +1,210 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #eef2ee;
-  --surface: rgba(255, 255, 255, 0.76);
-  --primary: #141414;
-  --text: #111111;
-  --text-secondary: #5c5c5c;
-  --border: rgba(0, 0, 0, 0.08);
+  --bg: #FFFFFF;
+  --ink: #111111;
+  --steel: #6B6B6B;
+  --mist: #E5E5E5;
+  --card-bg: #FFFFFF;
+  --card-border: #E5E5E5;
+  --surface-raised: #F9F9F9;
+  --button-primary-bg: #111111;
+  --button-primary-text: #FFFFFF;
+  --button-secondary-bg: #FFFFFF;
+  --button-secondary-text: #111111;
+  --button-secondary-border: #E5E5E5;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(229, 229, 229, 0.8);
 }
 
 .dark {
-  --bg: #0B0F19;
-  --surface: rgba(21, 27, 40, 0.88);
-  --primary: #818CF8;
-  --text: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --border: #273244;
+  --bg: #111111;
+  --ink: #FFFFFF;
+  --steel: #8E8E8E;
+  --mist: rgba(229, 229, 229, 0.12);
+  --card-bg: #161616;
+  --card-border: rgba(229, 229, 229, 0.12);
+  --surface-raised: #1C1C1C;
+  --button-primary-bg: #FFFFFF;
+  --button-primary-text: #111111;
+  --button-secondary-bg: #1A1A1A;
+  --button-secondary-text: #FFFFFF;
+  --button-secondary-border: rgba(229, 229, 229, 0.14);
+  --glass-bg: rgba(17, 17, 17, 0.88);
+  --glass-border: rgba(229, 229, 229, 0.12);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   background-color: var(--bg);
-  color: var(--text);
-  font-family: 'Poppins', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Tamil Typography with +10% line-height */
 .tamil-text {
-  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
-  line-height: 1.7;
+  font-family: 'Noto Sans Tamil', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.76;
 }
 
+/* Big Bold Editorial Display Headings */
+.editorial-hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+/* Glassmorphism Surface */
 .glass-surface {
-  background: var(--surface);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  backdrop-filter: blur(18px) saturate(1.15);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Primary Button: Ink fill, 12px radius, slight lift, focus ring */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Secondary Button: White fill, Mist border, subtle hover lift */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: 1px solid var(--button-secondary-border);
+  border-radius: 12px;
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: var(--surface-raised);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Skeleton Shimmer Loading State */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.04) 25%,
+    rgba(17, 17, 17, 0.09) 37%,
+    rgba(17, 17, 17, 0.04) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.8s ease infinite;
+}
+
+.dark .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 37%,
+    rgba(255, 255, 255, 0.03) 63%
+  );
+  background-size: 400% 100%;
+}
+
+/* Monochrome Error State Box (NO RED) */
+.monochrome-error-box {
+  background: var(--surface-raised);
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  color: var(--ink);
+}
+
+/* Monochrome Success State Box (NO GREEN) */
+.monochrome-success-box {
+  background: var(--surface-raised);
+  border: 1px solid var(--mist);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  color: var(--ink);
+}
+
+/* Frosted Botanical Backdrop for Hero */
+.hero-botanical-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url('./assets/hero.png');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%);
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .hero-botanical-backdrop {
+  opacity: 0.035;
+  filter: grayscale(100%) invert(100%);
+}
+
+/* Respect user's motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

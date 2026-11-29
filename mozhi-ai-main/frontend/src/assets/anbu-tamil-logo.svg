@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Rich Metallic Gold Gradients -->
+    <linearGradient id="goldMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="25%" stop-color="#E8B923"/>
+      <stop offset="50%" stop-color="#FCE181"/>
+      <stop offset="75%" stop-color="#C69214"/>
+      <stop offset="100%" stop-color="#8F6200"/>
+    </linearGradient>
+    <linearGradient id="goldSheen" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E8B923" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#FFF3B0" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#C69214" stop-opacity="0.3"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FCE181" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background: Deep Ink #111111 with rounded border -->
+  <rect width="512" height="512" rx="48" fill="#111111"/>
+  <rect x="4" y="4" width="504" height="504" rx="44" fill="none" stroke="url(#goldMetallic)" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="256" cy="220" r="160" fill="url(#goldGlow)"/>
+
+  <!-- Ornate Decorative Ring -->
+  <circle cx="256" cy="216" r="132" fill="none" stroke="url(#goldMetallic)" stroke-width="2.5" stroke-dasharray="4 8" stroke-opacity="0.5"/>
+  <circle cx="256" cy="216" r="144" fill="none" stroke="url(#goldMetallic)" stroke-width="1.2" stroke-opacity="0.4"/>
+
+  <!-- Iconic Classical Tamil Glyph 'அ' (Anbu) in Calligraphic Gold -->
+  <g filter="url(#softShadow)" fill="url(#goldMetallic)" stroke="url(#goldMetallic)" stroke-width="1.5">
+    <!-- Stylized Classical Tamil Letter 'அ' -->
+    <path d="M228 142 C206 142 188 158 188 180 C188 202 205 218 226 218 C244 218 258 206 258 190 C258 178 250 170 240 170 C232 170 226 176 226 182 C226 186 229 190 234 191 C231 197 222 199 216 194 C208 188 208 174 216 164 C224 154 238 152 248 158 C262 166 270 184 266 204 C262 226 244 246 222 254 C198 262 168 252 154 232 C140 212 142 182 158 160 C178 132 212 118 248 122 C286 126 316 154 322 192 C326 218 316 244 298 262 L344 262 C352 262 358 268 358 276 C358 284 352 290 344 290 L274 290 C264 290 256 282 256 272 L256 264 C244 274 228 280 212 280 C172 280 138 248 138 206 C138 164 172 130 216 128 C222 128 228 128 234 130 Z"/>
+    <!-- Diacritic Flourish / Flame of Knowledge -->
+    <path d="M256 94 C256 94 274 116 274 130 C274 140 266 146 256 146 C246 146 238 140 238 130 C238 116 256 94 256 94 Z"/>
+  </g>
+
+  <!-- Typography: 'அன்பு தமிழ்' (Anbu Tamil) -->
+  <text x="256" y="380" font-family="'Noto Sans Tamil', 'Inter', sans-serif" font-size="44" font-weight="700" fill="url(#goldMetallic)" text-anchor="middle" letter-spacing="3" filter="url(#softShadow)">
+    அன்பு தமிழ்
+  </text>
+
+  <!-- Subtitle: 'MOZHI AI · TAMIL-FIRST' -->
+  <text x="256" y="420" font-family="'Inter', -apple-system, sans-serif" font-size="14" font-weight="600" fill="url(#goldSheen)" text-anchor="middle" letter-spacing="6">
+    MOZHI AI · TAMIL-FIRST
+  </text>
+
+  <!-- Bottom Accent Divider Line -->
+  <line x1="176" y1="446" x2="336" y2="446" stroke="url(#goldMetallic)" stroke-width="1.5" stroke-opacity="0.6"/>
+  <polygon points="256,442 260,446 256,450 252,446" fill="url(#goldMetallic)"/>
+</svg>

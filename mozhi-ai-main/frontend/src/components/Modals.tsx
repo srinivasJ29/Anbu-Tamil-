@@ -1,109 +1,80 @@
-import { useState } from 'react';
-import { X, ShieldAlert } from 'lucide-react';
+import { useEffect } from 'react';
+import { X, ShieldCheck } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
 
 export function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { theme, setTheme, historyEnabled, setHistoryEnabled } = useAppStore();
-  if (!open) return null;
+  const { theme, setTheme } = useAppStore();
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[var(--text)]">Settings & Privacy</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 text-[var(--text-secondary)]">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="space-y-4 text-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-[var(--text)]">Theme</span>
-            <select
-              value={theme}
-              onChange={(e) => setTheme(e.target.value as 'light' | 'dark')}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-[var(--text)]"
-            >
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[var(--text)]">Save Translation History</p>
-              <p className="text-xs text-[var(--text-secondary)]">Store recent translations</p>
-            </div>
-            <input
-              type="checkbox"
-              checked={historyEnabled}
-              onChange={(e) => setHistoryEnabled(e.target.checked)}
-              className="h-4 w-4 accent-[var(--primary)]"
-            />
-          </div>
-
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--text-secondary)]">
-            <div className="mb-1 flex items-center gap-1.5 font-medium text-[var(--text)]">
-              <ShieldAlert className="h-4 w-4 text-[var(--primary)]" />
-              <span>AI Processing Notice</span>
-            </div>
-            Uploaded text, images, audio, and documents are sent securely to configured AI providers
-            for translation and are not permanently retained by default.
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function AuthModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { setUser } = useAppStore();
-  const [email, setEmail] = useState('');
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && open) onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onClose]);
 
   if (!open) return null;
 
-  const handleGuestOrDemo = (e: React.FormEvent) => {
-    e.preventDefault();
-    setUser({
-      uid: 'local-user',
-      email: email || 'guest@lingua-ai.local',
-      displayName: email ? email.split('@')[0] : 'Guest User',
-    });
-    onClose();
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[var(--text)]">Sign In</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 text-[var(--text-secondary)]">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <form onSubmit={handleGuestOrDemo} className="space-y-3">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email address"
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] outline-none"
-          />
-          <button
-            type="submit"
-            className="w-full rounded-xl bg-[var(--primary)] py-2.5 text-sm font-semibold text-white hover:opacity-90"
-          >
-            Continue
-          </button>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-dialog-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+    >
+      <div className="w-full max-w-md rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-6 shadow-2xl text-[var(--ink)]">
+        <div className="mb-5 flex items-center justify-between border-b border-[var(--mist)] pb-3">
+          <h2 id="settings-dialog-title" className="text-base font-bold uppercase tracking-wider text-[var(--ink)]">
+            Preferences & Privacy
+          </h2>
           <button
             type="button"
             onClick={onClose}
-            className="w-full rounded-xl border border-[var(--border)] py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
+            aria-label="Close settings"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--steel)] hover:bg-[var(--mist)]/20 hover:text-[var(--ink)] transition-colors"
           >
-            Continue as Guest
+            <X className="h-4 w-4" />
           </button>
-        </form>
+        </div>
+
+        <div className="space-y-5 text-sm">
+          <div className="flex items-center justify-between py-1">
+            <div>
+              <p className="font-semibold text-[var(--ink)]">Interface Theme</p>
+              <p className="text-xs text-[var(--steel)]">Monochrome High-Contrast Editorial</p>
+            </div>
+            <select
+              value={theme}
+              onChange={(e) => setTheme(e.target.value as 'light' | 'dark')}
+              className="rounded-xl border border-[var(--mist)] bg-[var(--bg)] px-3 py-1.5 font-medium text-[var(--ink)] outline-none focus:ring-2 focus:ring-[var(--ink)]"
+            >
+              <option value="light">Light (Noir White)</option>
+              <option value="dark">Dark (Deep Ink)</option>
+            </select>
+          </div>
+
+          <div className="rounded-xl border border-[var(--mist)] bg-[var(--bg)] p-4 text-xs text-[var(--steel)]">
+            <div className="mb-2 flex items-center gap-2 font-semibold text-[var(--ink)]">
+              <ShieldCheck className="h-4 w-4 text-[var(--ink)]" />
+              <span>Offline-First Privacy Guarantee</span>
+            </div>
+            <p className="leading-relaxed">
+              Mozhi AI processes Tamil OCR, HWCR character classification, and classical literary translations
+              directly via local neural models. No permanent file data or personal profiles are stored on remote
+              clouds.
+            </p>
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full rounded-xl bg-[var(--ink)] py-2.5 text-sm font-semibold text-[var(--bg)] hover:opacity-90 active:scale-[0.99] transition"
+            >
+              Done
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

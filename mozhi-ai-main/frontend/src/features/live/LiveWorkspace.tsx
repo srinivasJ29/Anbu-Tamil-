@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mic, MicOff, Pause, Play, Square } from 'lucide-react';
+import { Mic, MicOff, AlertCircle } from 'lucide-react';
 import { useAppStore } from '../../stores/useAppStore';
 import { OutputActions } from '../../components/OutputActions';
 
-const WS_BASE = import.meta.env.VITE_WS_BASE_URL || `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/api/v1`;
+const WS_BASE =
+  import.meta.env.VITE_WS_BASE_URL ||
+  `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/api/v1`;
 
 export function LiveWorkspace() {
   const { sourceLanguage, targetLanguage, style, setDetectedLanguage } = useAppStore();
-  const [status, setStatus] = useState<'idle' | 'listening' | 'paused'>('idle');
+  const [status, setStatus] = useState<'idle' | 'listening'>('idle');
   const [seconds, setSeconds] = useState(0);
   const [originalLines, setOriginalLines] = useState<string[]>([]);
   const [translatedLines, setTranslatedLines] = useState<string[]>([]);
@@ -23,8 +25,16 @@ export function LiveWorkspace() {
   }, [status]);
 
   const stopSession = () => {
-    recognitionRef.current?.stop();
-    wsRef.current?.close();
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      // ignore
+    }
+    try {
+      wsRef.current?.close();
+    } catch {
+      // ignore
+    }
     setStatus('idle');
   };
 
@@ -34,165 +44,217 @@ export function LiveWorkspace() {
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      setError('Your browser does not support Web Speech Recognition. Please use Chrome or Edge.');
+      setError('Web Speech Recognition is not supported in this browser. Please use Chrome, Edge, or Safari.');
       return;
     }
 
     try {
       await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
-      setError('Microphone permission denied. Please allow microphone access to use Live Translator.');
+      setError('Microphone access denied. Please grant microphone permission in your browser settings.');
       return;
     }
 
-    const ws = new WebSocket(`${WS_BASE}/live/translate`);
-    wsRef.current = ws;
+    try {
+      const ws = new WebSocket(`${WS_BASE}/live/translate`);
+      wsRef.current = ws;
 
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.status === 'ok') {
-        setTranslatedLines((prev) => [...prev, data.translated_text]);
-        if (data.detected_language) setDetectedLanguage(data.detected_language);
-      } else if (data.status === 'error') {
-        setError(data.detail);
-      }
-    };
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.status === 'ok') {
+            setTranslatedLines((prev) => [...prev, data.translated_text]);
+            if (data.detected_language) setDetectedLanguage(data.detected_language);
+          } else if (data.status === 'error') {
+            setError(data.detail || 'WebSocket live translation error.');
+          }
+        } catch {
+          // ignore parsing error
+        }
+      };
 
-    const recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = false;
-    recognition.lang = sourceLanguage === 'ta' ? 'ta-IN' : sourceLanguage === 'auto' ? 'ta-IN' : sourceLanguage;
+      ws.onerror = () => {
+        setError('Real-time streaming connection error. Reconnecting...');
+      };
 
-    recognition.onresult = (event: any) => {
-      const last = event.results[event.results.length - 1];
-      if (last.isFinal) {
-        const text = last[0].transcript.trim();
-        if (text) {
-          setOriginalLines((prev) => [...prev, text]);
-          if (ws.readyState === WebSocket.OPEN) {
-            ws.send(
-              JSON.stringify({
-                text,
-                source_language: sourceLanguage,
-                target_language: targetLanguage,
-                style,
-              })
-            );
+      const recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.lang =
+        sourceLanguage === 'ta' ? 'ta-IN' : sourceLanguage === 'auto' ? 'ta-IN' : sourceLanguage;
+
+      recognition.onresult = (event: any) => {
+        const last = event.results[event.results.length - 1];
+        if (last && last.isFinal) {
+          const text = last[0].transcript.trim();
+          if (text) {
+            setOriginalLines((prev) => [...prev, text]);
+            if (ws.readyState === WebSocket.OPEN) {
+              ws.send(
+                JSON.stringify({
+                  text,
+                  source_language: sourceLanguage,
+                  target_language: targetLanguage,
+                  style,
+                })
+              );
+            }
           }
         }
-      }
-    };
+      };
 
-    recognition.onerror = (e: any) => {
-      if (e.error !== 'no-speech') {
-        setError(`Speech recognition error: ${e.error}`);
-      }
-    };
+      recognition.onerror = (e: any) => {
+        if (e.error !== 'no-speech') {
+          setError(`Microphone speech error: ${e.error}`);
+        }
+      };
 
-    recognition.start();
-    recognitionRef.current = recognition;
-    setSeconds(0);
-    setStatus('listening');
+      recognition.start();
+      recognitionRef.current = recognition;
+      setSeconds(0);
+      setStatus('listening');
+    } catch (err: any) {
+      setError(err.message || 'Could not initiate live translation session.');
+    }
+  };
+
+  const handleClear = () => {
+    setOriginalLines([]);
+    setTranslatedLines([]);
+    setError(null);
   };
 
   const formatTime = (s: number) =>
     `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
+  const accumulatedTranslated = translatedLines.join(' ');
+
   return (
-    <div className="space-y-6">
-      {/* Central Microphone Control */}
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+    <div className="space-y-5">
+      {/* Central Microphone Control Bar */}
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-6 text-center shadow-sm">
         <button
           type="button"
           onClick={status === 'idle' ? startSession : stopSession}
-          className={`flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105 ${
-            status === 'listening' ? 'animate-pulse bg-rose-500' : 'bg-[var(--primary)]'
+          className={`flex h-16 w-16 items-center justify-center rounded-full transition-all duration-200 ${
+            status === 'listening'
+              ? 'bg-[var(--ink)] text-[var(--bg)] ring-4 ring-[var(--mist)] scale-105'
+              : 'btn-primary'
           }`}
-          aria-label={status === 'idle' ? 'Start Recording' : 'Stop Recording'}
+          aria-label={status === 'idle' ? 'Start Live Translation' : 'Stop Live Translation'}
         >
-          {status === 'listening' ? <MicOff className="h-8 w-8" /> : <Mic className="h-8 w-8" />}
+          {status === 'listening' ? (
+            <MicOff className="h-6 w-6" />
+          ) : (
+            <Mic className="h-6 w-6" />
+          )}
         </button>
 
-        <div className="mt-3 flex items-center gap-3 text-sm font-medium text-[var(--text)]">
+        <div className="mt-3 flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
+          <span className={`inline-block h-2 w-2 rounded-full ${status === 'listening' ? 'bg-[var(--ink)] animate-ping' : 'bg-[var(--steel)]'}`} />
           <span>
             {status === 'idle'
-              ? 'Tap to start live translation'
-              : status === 'listening'
-              ? 'Listening...'
-              : 'Paused'}
+              ? 'Click to start real-time speech translation'
+              : `Listening actively · ${formatTime(seconds)}`}
           </span>
-          {status !== 'idle' && (
-            <span className="rounded-md bg-[var(--bg)] px-2 py-0.5 font-mono text-xs text-[var(--primary)]">
-              {formatTime(seconds)}
-            </span>
-          )}
         </div>
 
-        {status !== 'idle' && (
-          <div className="mt-3 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                if (status === 'listening') {
-                  recognitionRef.current?.stop();
-                  setStatus('paused');
-                } else {
-                  recognitionRef.current?.start();
-                  setStatus('listening');
-                }
-              }}
-              className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--text)]"
-            >
-              {status === 'listening' ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              <span>{status === 'listening' ? 'Pause' : 'Resume'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={stopSession}
-              className="flex items-center gap-1.5 rounded-lg border border-rose-500/30 px-3 py-1.5 text-xs font-medium text-rose-500"
-            >
-              <Square className="h-3.5 w-3.5" />
-              <span>Stop</span>
-            </button>
-          </div>
-        )}
-
-        {error && (
-          <p className="mt-3 rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-500">{error}</p>
-        )}
+        <p className="mt-1 text-xs text-[var(--steel)]">
+          Speak clearly into your microphone in Tamil, English, or any supported language.
+        </p>
       </div>
 
-      {/* Live Transcript Panels */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="flex min-h-[240px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <span className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
-            Original Speech Transcript
-          </span>
-          <div className="tamil-text flex-1 space-y-2 overflow-y-auto text-sm text-[var(--text)]">
-            {originalLines.length === 0 ? (
-              <span className="text-[var(--text-secondary)]/60">Speak into your microphone...</span>
+      {/* Monochrome Notice if Error */}
+      {error && (
+        <div className="monochrome-error-box flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)]" />
+            <span className="text-xs font-medium">{error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={startSession}
+            className="text-xs font-bold underline hover:opacity-80"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* Dual Live Transcripts (Side by side on desktop) */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {/* Spoken original */}
+        <div className="flex min-h-[300px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
+              Spoken Stream
+            </span>
+            {originalLines.length > 0 && (
+              <button
+                type="button"
+                onClick={handleClear}
+                className="text-xs text-[var(--steel)] hover:text-[var(--ink)]"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          <div className="tamil-text flex-1 overflow-y-auto rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] p-4 text-sm leading-relaxed text-[var(--ink)]">
+            {originalLines.length > 0 ? (
+              <div className="space-y-1.5">
+                {originalLines.map((line, idx) => (
+                  <p key={idx} className="border-b border-[var(--mist)]/50 pb-1 last:border-b-0">
+                    {line}
+                  </p>
+                ))}
+              </div>
             ) : (
-              originalLines.map((line, i) => <p key={i}>{line}</p>)
+              <div className="flex h-full min-h-[140px] items-center justify-center text-center">
+                <p className="text-xs text-[var(--steel)]/60">
+                  {status === 'listening' ? 'Listening for speech...' : 'Press the mic button to begin listening.'}
+                </p>
+              </div>
             )}
           </div>
         </div>
 
-        <div className="flex min-h-[240px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <span className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
-            Live Translated Transcript
-          </span>
-          <div className="tamil-text flex-1 space-y-2 overflow-y-auto text-sm text-[var(--text)]">
-            {translatedLines.length === 0 ? (
-              <span className="text-[var(--text-secondary)]/60">Live translation will appear here...</span>
+        {/* Live Translation */}
+        <div className="flex min-h-[300px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
+              Live Translation
+            </span>
+            <span className="font-mono text-xs text-[var(--steel)]">
+              {translatedLines.length} segments
+            </span>
+          </div>
+
+          <div className="tamil-text flex-1 overflow-y-auto rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] p-4 text-sm leading-relaxed text-[var(--ink)]">
+            {translatedLines.length > 0 ? (
+              <div className="space-y-1.5">
+                {translatedLines.map((line, idx) => (
+                  <p key={idx} className="border-b border-[var(--mist)]/50 pb-1 last:border-b-0">
+                    {line}
+                  </p>
+                ))}
+              </div>
             ) : (
-              translatedLines.map((line, i) => <p key={i}>{line}</p>)
+              <div className="flex h-full min-h-[140px] items-center justify-center text-center">
+                <p className="text-xs text-[var(--steel)]/60">
+                  Translated stream will appear here in real time...
+                </p>
+              </div>
             )}
           </div>
-          <OutputActions
-            text={translatedLines.join('\n')}
-            language={targetLanguage}
-            downloadFilename="live-translation.txt"
-          />
+
+          <div className="mt-3">
+            <OutputActions
+              text={accumulatedTranslated}
+              language={targetLanguage}
+              onRegenerate={undefined}
+            />
+          </div>
         </div>
       </div>
     </div>

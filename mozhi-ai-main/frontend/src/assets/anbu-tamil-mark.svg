@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldMark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="30%" stop-color="#E8B923"/>
+      <stop offset="70%" stop-color="#FCE181"/>
+      <stop offset="100%" stop-color="#A67400"/>
+    </linearGradient>
+    <filter id="markGlow">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Deep Ink Rounded Container -->
+  <rect width="128" height="128" rx="28" fill="#111111"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="none" stroke="url(#goldMark)" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <!-- Ornate Inner Frame -->
+  <circle cx="64" cy="64" r="46" fill="none" stroke="url(#goldMark)" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="2 4"/>
+
+  <!-- Sculpted Gold Tamil Emblem 'அ' -->
+  <g fill="url(#goldMark)" stroke="url(#goldMark)" stroke-width="0.5" filter="url(#markGlow)">
+    <path d="M58 38 C52 38 47 43 47 49 C47 55 52 59 58 59 C63 59 66 56 66 52 C66 49 64 47 61 47 C59 47 57 48 57 50 C55 49 53 45 55 42 C57 39 61 39 64 41 C68 43 70 48 69 53 C68 59 63 64 57 66 C51 68 43 65 39 60 C35 55 36 47 40 41 C45 34 54 30 63 31 C73 32 80 40 82 50 C83 57 80 63 75 68 L87 68 C89 68 91 70 91 72 C91 74 89 76 87 76 L69 76 C66 76 64 74 64 71 L64 69 C61 71 57 73 53 73 C43 73 34 65 34 54 C34 43 43 34 54 33 C56 33 57 33 58 34 Z"/>
+    <path d="M64 24 C64 24 69 30 69 34 C69 37 67 38 64 38 C61 38 59 37 59 34 C59 30 64 24 64 24 Z"/>
+  </g>
+</svg>

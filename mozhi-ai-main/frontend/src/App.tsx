@@ -1,23 +1,30 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Toaster } from 'sonner';
 import { Header } from './components/Header';
-import { AuthModal, SettingsModal } from './components/Modals';
-import { ThirukkuralExplorerModal } from './components/ThirukkuralExplorerModal';
+import { SettingsModal } from './components/Modals';
 import { TelemetryModal } from './components/TelemetryModal';
+import { CommandPalette } from './components/CommandPalette';
 import { WorkspacePage } from './pages/WorkspacePage';
-import { HistoryPage } from './pages/HistoryPage';
 import { useAppStore } from './stores/useAppStore';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
 
 export default function App() {
-  const { theme } = useAppStore();
+  const { theme, setIsOffline } = useAppStore();
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
-  const [kuralExplorerOpen, setKuralExplorerOpen] = useState(false);
   const [telemetryOpen, setTelemetryOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
+  // Sync theme class to document root
   useEffect(() => {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -26,45 +33,73 @@ export default function App() {
     }
   }, [theme]);
 
+  // Online / Offline network status listener
+  useEffect(() => {
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    // Initial check
+    setIsOffline(!navigator.onLine);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, [setIsOffline]);
+
+  // Global Ctrl+K / Cmd+K listener for Command Palette
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
-          {theme === 'light' && (
-            <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                poster="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260831_223518_f11bfa03-4e65-47e1-a4a7-30e42a7a8c2f.png&w=1920&q=85"
-                className="h-full w-full object-cover"
-              >
-                <source
-                  type="video/mp4"
-                  src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260831_232706_43757be4-2250-4f09-8cd7-23aebbf147ad.mp4"
-                />
-              </video>
-            </div>
-          )}
-          <div className="relative z-10">
-            <Header
-              onOpenSettings={() => setSettingsOpen(true)}
-              onOpenAuth={() => setAuthOpen(true)}
-              onOpenKuralExplorer={() => setKuralExplorerOpen(true)}
-              onOpenTelemetry={() => setTelemetryOpen(true)}
-            />
-            <Routes>
-              <Route path="/" element={<WorkspacePage />} />
-              <Route path="/live" element={<WorkspacePage forceMode="live" />} />
-              <Route path="/history" element={<HistoryPage />} />
-            </Routes>
-          </div>
+        <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)] antialiased transition-colors">
+          {/* Header */}
+          <Header
+            onOpenSettings={() => setSettingsOpen(true)}
+            onOpenTelemetry={() => setTelemetryOpen(true)}
+            onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+          />
+
+          {/* Main Routing */}
+          <Routes>
+            <Route path="/" element={<WorkspacePage />} />
+            <Route path="/live" element={<WorkspacePage forceMode="live" />} />
+            {/* Fallback route to avoid 404s */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+
+          {/* Modals */}
           <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
-          <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
-          <ThirukkuralExplorerModal isOpen={kuralExplorerOpen} onClose={() => setKuralExplorerOpen(false)} />
           <TelemetryModal isOpen={telemetryOpen} onClose={() => setTelemetryOpen(false)} />
+          <CommandPalette
+            isOpen={commandPaletteOpen}
+            onClose={() => setCommandPaletteOpen(false)}
+            onOpenSettings={() => setSettingsOpen(true)}
+            onOpenTelemetry={() => setTelemetryOpen(true)}
+          />
+
+          {/* Minimalist Monochrome Toast Notifications */}
+          <Toaster
+            position="bottom-right"
+            theme={theme === 'dark' ? 'dark' : 'light'}
+            toastOptions={{
+              className: 'rounded-xl border border-[var(--mist)] bg-[var(--card-bg)] text-[var(--ink)] shadow-md',
+            }}
+          />
         </div>
       </BrowserRouter>
     </QueryClientProvider>

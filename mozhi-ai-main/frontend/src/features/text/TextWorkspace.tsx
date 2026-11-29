@@ -1,6 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { ClipboardPaste, Loader2, Mic, Sparkles, X } from 'lucide-react';
-import { api } from '../../services/api';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ClipboardPaste,
+  X,
+  Languages,
+  AlertCircle,
+  RotateCcw,
+  CornerDownLeft,
+} from 'lucide-react';
+import { translationApi } from '../../api/translation';
 import { useAppStore } from '../../stores/useAppStore';
 import type { TranslationStyle } from '../../types/translation';
 import { OutputActions } from '../../components/OutputActions';
@@ -21,7 +28,6 @@ export function TextWorkspace() {
     style,
     setStyle,
     setDetectedLanguage,
-    historyEnabled,
   } = useAppStore();
 
   const [inputText, setInputText] = useState('');
@@ -32,7 +38,11 @@ export function TextWorkspace() {
   const abortRef = useRef<AbortController | null>(null);
 
   const runTranslation = async (textToTranslate: string) => {
-    if (!textToTranslate.trim()) {
+    // Sanitize input (strip hidden control characters except newlines/tabs)
+    const sanitized = textToTranslate.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+    const trimmed = sanitized.trim();
+
+    if (!trimmed) {
       setOutputText('');
       setError(null);
       return;
@@ -44,28 +54,39 @@ export function TextWorkspace() {
 
     setLoading(true);
     setError(null);
+
     try {
-      const res = await api.translateText({
-        text: textToTranslate,
+      const res = await translationApi.translateText({
+        text: trimmed,
         source_language: sourceLanguage,
         target_language: targetLanguage,
         style,
-        save_history: historyEnabled,
         signal: controller.signal,
       });
+
       setOutputText(res.translated_content);
-      setDetectedLanguage(res.detected_language);
-      setDurationMs(res.processing_duration_ms);
+      if (res.detected_language) {
+        setDetectedLanguage(res.detected_language);
+      }
+      setDurationMs(res.processing_duration_ms || null);
     } catch (err: any) {
       if (err.name !== 'AbortError') {
-        setError(err.message || 'Translation failed.');
+        setError(err.message || 'Translation failed. Please check network connection and try again.');
       }
     } finally {
       setLoading(false);
     }
   };
 
-  // Debounced instant translation
+  // Keyboard shortcut: Ctrl+Enter or Cmd+Enter to translate immediately
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runTranslation(inputText);
+    }
+  };
+
+  // Debounced translation on typing (1.2s delay for natural typing rhythm)
   useEffect(() => {
     if (!inputText.trim()) {
       setOutputText('');
@@ -81,29 +102,41 @@ export function TextWorkspace() {
   const handlePaste = async () => {
     try {
       const clip = await navigator.clipboard.readText();
-      if (clip) setInputText(clip);
+      if (clip) {
+        const sanitized = clip.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+        setInputText(sanitized);
+      }
     } catch {
-      // clipboard permission denied
+      // Permission denied or clipboard empty
     }
+  };
+
+  const handleClear = () => {
+    setInputText('');
+    setOutputText('');
+    setError(null);
+    setDurationMs(null);
   };
 
   const wordCount = inputText.trim() ? inputText.trim().split(/\s+/).length : 0;
 
   return (
-    <div className="space-y-3">
-      {/* Style Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-4">
+      {/* Editorial Style Selector & Translate Trigger Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mist)] pb-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-medium text-[var(--text-secondary)]">Style:</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--steel)] mr-1">
+            Tone:
+          </span>
           {STYLES.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setStyle(s)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                 style === s
-                  ? 'bg-[var(--primary)] text-white'
-                  : 'bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)] hover:text-[var(--text)]'
+                  ? 'bg-[var(--ink)] text-[var(--bg)] shadow-sm'
+                  : 'border border-[var(--mist)] bg-transparent text-[var(--steel)] hover:text-[var(--ink)] hover:border-[var(--ink)]'
               }`}
             >
               {s}
@@ -111,29 +144,41 @@ export function TextWorkspace() {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={() => runTranslation(inputText)}
-          disabled={loading || !inputText.trim()}
-          className="flex items-center gap-1.5 rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40"
-        >
-          {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
-          <span>Translate</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <span className="hidden text-[11px] text-[var(--steel)] sm:inline-flex items-center gap-1">
+            <kbd className="rounded border border-[var(--mist)] px-1.5 py-0.5 text-[10px] font-mono">⌘/Ctrl+Enter</kbd>
+          </span>
+          <button
+            type="button"
+            onClick={() => runTranslation(inputText)}
+            disabled={loading || !inputText.trim()}
+            className="btn-primary flex items-center gap-2 py-2 text-xs"
+          >
+            {loading ? (
+              <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent dark:border-black dark:border-t-transparent" />
+            ) : (
+              <CornerDownLeft className="h-3.5 w-3.5" />
+            )}
+            <span>Translate</span>
+          </button>
+        </div>
       </div>
 
-      {/* Two-panel workspace */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* Left Panel: Original */}
-        <div className="flex min-h-[280px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-medium text-[var(--text-secondary)]">Original</span>
-            <div className="flex items-center gap-1">
+      {/* Dual Panel Workspace (Side by Side Desktop / Stacked Mobile) */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {/* Left Panel: Original Input */}
+        <div className="flex min-h-[340px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 transition-shadow hover:shadow-sm">
+          {/* Panel Header */}
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
+              Input Text
+            </span>
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={handlePaste}
                 title="Paste from clipboard"
-                className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+                className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-[var(--steel)] hover:bg-[var(--surface-raised)] hover:text-[var(--ink)]"
               >
                 <ClipboardPaste className="h-3.5 w-3.5" />
                 <span>Paste</span>
@@ -141,13 +186,10 @@ export function TextWorkspace() {
               {inputText && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setInputText('');
-                    setOutputText('');
-                    setError(null);
-                  }}
+                  onClick={handleClear}
                   title="Clear text"
-                  className="rounded-lg p-1 text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+                  className="rounded-lg p-1 text-[var(--steel)] hover:bg-[var(--surface-raised)] hover:text-[var(--ink)]"
+                  aria-label="Clear input text"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -155,49 +197,83 @@ export function TextWorkspace() {
             </div>
           </div>
 
+          {/* Text Area */}
           <textarea
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
+            onKeyDown={handleKeyDown}
             placeholder="Type or paste text in Tamil, Tanglish, English, or any supported language..."
-            className="tamil-text w-full flex-1 resize-none bg-transparent text-base text-[var(--text)] outline-none placeholder:text-[var(--text-secondary)]/60"
+            rows={8}
+            className="tamil-text w-full flex-1 resize-none bg-transparent text-base leading-relaxed text-[var(--ink)] outline-none placeholder:text-[var(--steel)]/50"
+            aria-label="Source text to translate"
           />
 
-          <div className="mt-2 flex items-center justify-between border-t border-[var(--border)] pt-2 text-xs text-[var(--text-secondary)]">
-            <span>
+          {/* Panel Footer: Counts & Tamil Script Hint */}
+          <div className="mt-4 flex flex-wrap items-center justify-between border-t border-[var(--mist)] pt-3 text-xs text-[var(--steel)]">
+            <span className="font-mono">
               {inputText.length} chars · {wordCount} words
             </span>
-            <span className="flex items-center gap-1 text-[11px]">
-              <Mic className="h-3 w-3" /> Supports Tamil script & Tanglish
+            <span className="flex items-center gap-1 text-[11px] font-medium tracking-wide">
+              <Languages className="h-3.5 w-3.5" /> Supports Tamil script & Tanglish
             </span>
           </div>
         </div>
 
-        {/* Right Panel: Translated */}
-        <div className="flex min-h-[280px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-medium text-[var(--text-secondary)]">Translation</span>
+        {/* Right Panel: Translated Output */}
+        <div className="flex min-h-[340px] flex-col rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 transition-shadow hover:shadow-sm">
+          {/* Panel Header */}
+          <div className="mb-3 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--steel)]">
+              Translation
+            </span>
             {durationMs !== null && !loading && outputText && (
-              <span className="text-[11px] text-[var(--text-secondary)]">{durationMs} ms</span>
+              <span className="font-mono text-[11px] text-[var(--steel)]">
+                {durationMs} ms
+              </span>
             )}
           </div>
 
-          <div className="tamil-text flex-1 whitespace-pre-wrap text-base text-[var(--text)]">
+          {/* Output Content / Loading Shimmer / Monochrome Error */}
+          <div className="flex-1">
             {loading ? (
-              <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-                <Loader2 className="h-4 w-4 animate-spin text-[var(--primary)]" />
-                <span>Translating...</span>
+              <div className="space-y-3 pt-2">
+                <div className="skeleton-shimmer h-4 w-5/6 rounded-md" />
+                <div className="skeleton-shimmer h-4 w-full rounded-md" />
+                <div className="skeleton-shimmer h-4 w-4/6 rounded-md" />
+                <div className="skeleton-shimmer h-4 w-3/4 rounded-md" />
               </div>
             ) : error ? (
-              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-600 dark:text-rose-400">
-                {error}
+              <div className="monochrome-error-box flex flex-col gap-2.5">
+                <div className="flex items-center gap-2">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-[var(--ink)]" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Translation Notice</span>
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--steel)]">{error}</p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => runTranslation(inputText)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ink)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--surface-raised)]"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Retry</span>
+                  </button>
+                </div>
               </div>
             ) : outputText ? (
-              outputText
+              <div className="tamil-text whitespace-pre-wrap text-base leading-relaxed text-[var(--ink)]">
+                {outputText}
+              </div>
             ) : (
-              <span className="text-[var(--text-secondary)]/60">Translation will appear here...</span>
+              <div className="flex h-full min-h-[160px] items-center justify-center text-center">
+                <p className="text-sm text-[var(--steel)]/60">
+                  Translation will appear here in real time...
+                </p>
+              </div>
             )}
           </div>
 
+          {/* Footer Actions (Copy, TTS Listen, Export, Share, Regenerate) */}
           <OutputActions
             text={outputText}
             language={targetLanguage}

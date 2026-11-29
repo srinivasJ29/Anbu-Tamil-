@@ -1,148 +1,142 @@
-import { Link, useLocation } from 'react-router-dom';
-import { Languages, Moon, Sun, Settings, History, Mic, User, LogOut, BookOpen, Activity } from 'lucide-react';
+import { Activity, Moon, Sun, Settings, Type, Image as ImageIcon, FileAudio, Mic } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
+import type { InputMode } from '../api/types';
 
 interface HeaderProps {
   onOpenSettings: () => void;
-  onOpenAuth: () => void;
-  onOpenKuralExplorer?: () => void;
-  onOpenTelemetry?: () => void;
+  onOpenTelemetry: () => void;
+  onOpenCommandPalette?: () => void;
 }
 
-export function Header({ onOpenSettings, onOpenAuth, onOpenKuralExplorer, onOpenTelemetry }: HeaderProps) {
-  const { appName, theme, toggleTheme, user, setUser, setActiveMode } = useAppStore();
-  const location = useLocation();
+const MODES: { id: InputMode; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'text', label: 'Text', icon: Type },
+  { id: 'image', label: 'Image', icon: ImageIcon },
+  { id: 'audio', label: 'Audio', icon: FileAudio },
+  { id: 'live', label: 'Live', icon: Mic },
+];
 
-  const navItems = [
-    { label: 'Translate', path: '/', icon: Languages, onClick: () => setActiveMode('text') },
-    { label: 'Image OCR', path: '/', icon: Languages, onClick: () => setActiveMode('image') },
-    { label: 'Live Translator', path: '/live', icon: Mic, onClick: () => setActiveMode('live') },
-    { label: 'History', path: '/history', icon: History },
-  ];
-
+export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }: HeaderProps) {
+  const { appName, theme, toggleTheme, activeMode, setActiveMode } = useAppStore();
 
   return (
-    <header className="sticky top-0 z-40 bg-transparent">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6">
-        {/* Left: Logo + Brand */}
-        <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <svg className="h-7 w-7 text-[var(--text)]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path
-              d="M16 2.5 29.5 16 16 29.5 2.5 16 16 2.5Z"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinejoin="round"
+    <header className="sticky top-0 z-40 w-full border-b border-[var(--mist)] bg-[var(--bg)]/90 backdrop-blur-md transition-colors">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Left: Brand Logo in Ink Rounded Badge + Wordmark */}
+        <div className="flex items-center gap-3">
+          <div
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111111] p-1 shadow-sm border border-[var(--mist)]"
+            title="Mozhi AI - Anbu Tamil Brand Edition"
+          >
+            <img
+              src="/anbu-tamil-mark.svg"
+              alt="Anbu Tamil Emblem"
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain"
             />
-            <path d="M16 9.5 22.5 16 16 22.5 9.5 16 16 9.5Z" fill="currentColor" />
-          </svg>
-          <span className="text-xl font-semibold tracking-tight text-[var(--text)]">{appName}</span>
-        </Link>
+          </div>
+          <div>
+            <span className="text-lg font-bold tracking-tight text-[var(--ink)] block leading-tight">
+              {appName}
+            </span>
+            <span className="text-[10px] uppercase tracking-widest text-[var(--steel)] font-medium">
+              Tamil-First AI
+            </span>
+          </div>
+        </div>
 
-        {/* Center: Navigation */}
-        <nav className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => {
-            const active = location.pathname === item.path;
-            const Icon = item.icon;
+        {/* Center: Unified Mode Switcher (Desktop) */}
+        <nav
+          aria-label="Translation modes"
+          className="hidden md:flex items-center rounded-full border border-[var(--mist)] bg-[var(--card-bg)] p-1 shadow-sm"
+        >
+          {MODES.map((m) => {
+            const Icon = m.icon;
+            const active = activeMode === m.id;
             return (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={item.onClick}
-                className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setActiveMode(m.id)}
+                className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all ${
                   active
-                    ? 'bg-[var(--primary)]/10 text-[var(--primary)]'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]'
+                    ? 'bg-[var(--ink)] text-[var(--bg)] shadow-xs'
+                    : 'text-[var(--steel)] hover:text-[var(--ink)]'
                 }`}
+                aria-pressed={active}
               >
-                <Icon className="h-4 w-4" />
-                {item.label}
-              </Link>
+                <Icon className="h-3.5 w-3.5" />
+                <span>{m.label}</span>
+              </button>
             );
           })}
         </nav>
 
-        {/* Right: Theme, Settings, Auth */}
+        {/* Right: Telemetry Chip, Command Palette Trigger, Theme Toggle, Settings */}
         <div className="flex items-center gap-2">
-          {onOpenKuralExplorer && (
+          {/* Command Palette Trigger */}
+          {onOpenCommandPalette && (
             <button
-              onClick={onOpenKuralExplorer}
-              className="flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 transition"
-              title="Explore all 1,330 Thirukkural couplets"
+              onClick={onOpenCommandPalette}
+              className="hidden lg:flex items-center gap-1.5 rounded-xl border border-[var(--mist)] bg-[var(--card-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--steel)] hover:text-[var(--ink)] hover:border-[var(--ink)] transition-colors"
+              title="Command Palette (Ctrl+K)"
+              aria-label="Open command palette"
             >
-              <BookOpen className="h-4 w-4" />
-              <span className="hidden sm:inline">திருக்குறள் (1,330)</span>
+              <span>Search</span>
+              <kbd className="rounded border border-[var(--mist)] bg-[var(--bg)] px-1 py-0.5 text-[10px] font-mono text-[var(--steel)]">
+                ⌘K
+              </kbd>
             </button>
           )}
 
-          {onOpenTelemetry && (
-            <button
-              onClick={onOpenTelemetry}
-              className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition"
-              title="System Telemetry & Prometheus Observability"
-            >
-              <Activity className="h-4 w-4 animate-pulse" />
-              <span className="hidden sm:inline">Telemetry</span>
-            </button>
-          )}
+          {/* Telemetry Indicator Chip */}
+          <button
+            onClick={onOpenTelemetry}
+            className="flex items-center gap-1.5 rounded-xl border border-[var(--mist)] bg-[var(--card-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)] transition-colors shadow-xs"
+            title="System Telemetry & Prometheus Metrics"
+            aria-label="View system telemetry"
+          >
+            <Activity className="h-3.5 w-3.5 text-[var(--ink)]" />
+            <span className="hidden sm:inline">Telemetry</span>
+          </button>
 
+          {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--text)]"
+            aria-label="Toggle dark/light theme"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--card-bg)] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
           >
             {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
 
+          {/* Settings */}
           <button
             onClick={onOpenSettings}
             aria-label="Settings"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--text)]"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--card-bg)] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
           >
             <Settings className="h-4 w-4" />
           </button>
-
-          {user ? (
-            <div className="flex items-center gap-2">
-              <span className="hidden text-sm font-medium text-[var(--text)] sm:inline">
-                {user.displayName || user.email || 'User'}
-              </span>
-              <button
-                onClick={() => setUser(null)}
-                title="Sign out"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg)]"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={onOpenAuth}
-              className="flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-            >
-              <User className="h-4 w-4" />
-              <span>Sign In</span>
-            </button>
-          )}
         </div>
       </div>
 
-      {/* Mobile Nav */}
-      <div className="flex items-center justify-around border-t border-[var(--border)] py-1.5 md:hidden">
-        {navItems.map((item) => {
-          const active = location.pathname === item.path;
-          const Icon = item.icon;
+      {/* Mobile Bottom Navigation Bar */}
+      <div className="md:hidden border-t border-[var(--mist)] bg-[var(--card-bg)] px-3 py-1.5 flex items-center justify-around">
+        {MODES.map((m) => {
+          const Icon = m.icon;
+          const active = activeMode === m.id;
           return (
-            <Link
-              key={item.path}
-              to={item.path}
-              onClick={item.onClick}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
-                active ? 'text-[var(--primary)]' : 'text-[var(--text-secondary)]'
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setActiveMode(m.id)}
+              className={`flex flex-col items-center gap-0.5 py-1 px-3 text-[11px] font-semibold transition-colors ${
+                active ? 'text-[var(--ink)]' : 'text-[var(--steel)]'
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
-              {item.label}
-            </Link>
+              <Icon className="h-4 w-4" />
+              <span>{m.label}</span>
+            </button>
           );
         })}
       </div>
