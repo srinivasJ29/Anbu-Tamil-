@@ -1,0 +1,15 @@
+# Netlify Configuration for Anbu Tamil (Tamil Mandram)
+# Configured for GitHub Monorepo build
+
+[build]
+  base = "mozhi-ai-main/frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

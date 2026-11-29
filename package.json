@@ -1,0 +1,9 @@
+{
+  "name": "anbu-tamil-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anbu Tamil - Tamil-First AI Translation Platform",
+  "scripts": {
+    "build": "npm --prefix mozhi-ai-main/frontend run build"
+  }
+}
