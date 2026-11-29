@@ -5,6 +5,9 @@ import {
   ShieldCheck,
   WifiOff,
   MapPin,
+  Languages,
+  Cpu,
+  GraduationCap,
 } from 'lucide-react';
 import { translationApi } from '../api/translation';
 import { useAppStore } from '../stores/useAppStore';
@@ -176,19 +179,59 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
           </div>
         </section>
 
-        {/* About & Institutional Patronage Section */}
-        <section className="mt-16 rounded-2xl border border-[var(--mist)] bg-[var(--surface-raised)] p-8 text-center sm:p-10">
-          <h2 className="text-lg font-bold tracking-tight text-[var(--ink)]">
-            About Anbu Tamil
+        {/* About the Anbu Tamil Project */}
+        <section className="mt-16 rounded-3xl border border-[var(--mist)] bg-[var(--surface-raised)] p-8 text-center sm:p-12 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--steel)]">
+            Institutional Research &amp; Language AI
+          </span>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+            About the Anbu Tamil Project
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-[var(--steel)] sm:text-sm">
-            Anbu Tamil bridges cultures through language intelligence. Developed under the patronship and institutional guidance of Arul Anandar College (Autonomous), it unites modern neural transformer architectures with classical Tamil linguistic scholarship to deliver translations that preserve cultural rhythm, respect idiom, and eliminate friction across text, vision, and voice.
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-[var(--steel)] sm:text-base">
+            The <strong className="text-[var(--ink)] font-semibold">Anbu Tamil Project</strong> is a pioneering language intelligence initiative dedicated to Tamil language empowerment in the digital age. Conceived and nurtured at <strong className="text-[var(--ink)] font-semibold">Arul Anandar College (Autonomous)</strong> under the visionary guidance of Guiding Patrons <strong className="text-[var(--ink)] font-semibold">Dr. Joseph A, SJ</strong>, <strong className="text-[var(--ink)] font-semibold">Dr. Basil Xavier S, SJ</strong>, and Chief Mentor <strong className="text-[var(--ink)] font-semibold">God of Anbu IoT</strong>, the platform fuses state-of-the-art transformer neural networks with classical Tamil linguistic scholarship.
+          </p>
+          <p className="mx-auto mt-3 max-w-3xl text-xs leading-relaxed text-[var(--steel)] sm:text-sm">
+            Whether deciphering ancient Sangam literature, transcribing regional spoken dialects, recognizing handwritten Tamil scripts via optical vision, or translating everyday conversational Tanglish, the Anbu Tamil project delivers cultural authenticity, poetic rhythm, and zero-friction communication across text, vision, and voice.
           </p>
 
-          <div className="mx-auto mt-6 flex flex-col items-center justify-center gap-1.5 border-t border-[var(--mist)]/80 pt-6">
+          {/* Project Pillars Grid */}
+          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 text-left sm:grid-cols-3">
+            <div className="rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-raised)] border border-[var(--mist)]">
+                <Languages className="h-4.5 w-4.5 text-[var(--ink)]" />
+              </div>
+              <h4 className="text-sm font-bold text-[var(--ink)]">Tamil-First Neural Core</h4>
+              <p className="mt-1.5 text-xs text-[var(--steel)] leading-relaxed">
+                Trained specifically for Tamil linguistic nuances, morphological richness, Tanglish code-mixing, and 6 adaptive tonal styles.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-raised)] border border-[var(--mist)]">
+                <Cpu className="h-4.5 w-4.5 text-[var(--ink)]" />
+              </div>
+              <h4 className="text-sm font-bold text-[var(--ink)]">Multimodal Vision &amp; Voice</h4>
+              <p className="mt-1.5 text-xs text-[var(--steel)] leading-relaxed">
+                End-to-end processing across raw text, printed &amp; handwritten document OCR, voice transcription, and real-time streaming audio.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)] p-5">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--surface-raised)] border border-[var(--mist)]">
+                <GraduationCap className="h-4.5 w-4.5 text-[var(--ink)]" />
+              </div>
+              <h4 className="text-sm font-bold text-[var(--ink)]">Anbu IoT Mentorship</h4>
+              <p className="mt-1.5 text-xs text-[var(--steel)] leading-relaxed">
+                Fostered through student innovation, faculty research, and institutional patronage at Arul Anandar College.
+              </p>
+            </div>
+          </div>
+
+          {/* Institutional Location Lockup */}
+          <div className="mx-auto mt-8 flex flex-col items-center justify-center gap-1.5 border-t border-[var(--mist)]/80 pt-6">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
               <MapPin className="h-3.5 w-3.5 text-[var(--ink)]" />
-              Institutional Location
+              Institutional Home &amp; Location
             </span>
             <p className="text-sm font-bold tracking-wide text-[var(--ink)]">
               ARUL ANANDAR COLLEGE (AUTONOMOUS)
