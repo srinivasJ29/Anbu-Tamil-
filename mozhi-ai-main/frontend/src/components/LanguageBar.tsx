@@ -90,11 +90,10 @@ function LanguageDropdown({ value, onChange, languages, allowAuto, label }: Lang
                   onChange('auto');
                   setOpen(false);
                 }}
-                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
-                  value === 'auto'
-                    ? 'bg-[var(--ink)] font-bold text-[var(--bg)]'
-                    : 'text-[var(--ink)] hover:bg-[var(--mist)]/20'
-                }`}
+                className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ${value === 'auto'
+                  ? 'bg-[var(--ink)] font-bold text-[var(--bg)]'
+                  : 'text-[var(--ink)] hover:bg-[var(--mist)]/20'
+                  }`}
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Auto Detect</span>
@@ -113,11 +112,10 @@ function LanguageDropdown({ value, onChange, languages, allowAuto, label }: Lang
               return (
                 <div
                   key={lang.code}
-                  className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors ${
-                    isSelected
-                      ? 'bg-[var(--ink)] font-bold text-[var(--bg)]'
-                      : 'text-[var(--ink)] hover:bg-[var(--mist)]/20'
-                  }`}
+                  className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors ${isSelected
+                    ? 'bg-[var(--ink)] font-bold text-[var(--bg)]'
+                    : 'text-[var(--ink)] hover:bg-[var(--mist)]/20'
+                    }`}
                 >
                   <button
                     type="button"
@@ -143,11 +141,10 @@ function LanguageDropdown({ value, onChange, languages, allowAuto, label }: Lang
                     className="p-1 text-[var(--steel)] hover:text-[var(--ink)] transition-colors"
                   >
                     <Star
-                      className={`h-3.5 w-3.5 ${
-                        isFav
-                          ? 'fill-[var(--ink)] text-[var(--ink)]'
-                          : 'stroke-[var(--steel)]'
-                      }`}
+                      className={`h-3.5 w-3.5 ${isFav
+                        ? 'fill-[var(--ink)] text-[var(--ink)]'
+                        : 'stroke-[var(--steel)]'
+                        }`}
                     />
                   </button>
                 </div>
@@ -239,11 +236,10 @@ export function LanguageBar({ languages }: { languages: LanguageInfo[] }) {
                 type="button"
                 onClick={() => setStyle(st)}
                 aria-pressed={active}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold tracking-wide transition-all ${
-                  active
-                    ? 'bg-[var(--ink)] text-[var(--bg)] shadow-xs'
-                    : 'border border-[var(--mist)] bg-[var(--card-bg)] text-[var(--steel)] hover:text-[var(--ink)] hover:border-[var(--ink)]'
-                }`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold tracking-wide transition-all ${active
+                  ? 'bg-[var(--ink)] text-[var(--bg)] shadow-xs'
+                  : 'border border-[var(--mist)] bg-[var(--card-bg)] text-[var(--steel)] hover:text-[var(--ink)] hover:border-[var(--ink)]'
+                  }`}
               >
                 {st}
               </button>

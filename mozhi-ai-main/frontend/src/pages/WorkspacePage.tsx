@@ -4,8 +4,6 @@ import {
   BookOpen,
   ShieldCheck,
   WifiOff,
-  GraduationCap,
-  Sparkles,
 } from 'lucide-react';
 import { translationApi } from '../api/translation';
 import { useAppStore } from '../stores/useAppStore';
@@ -40,17 +38,17 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
         </div>
       )}
 
-      {/* Animated Hero Section with Grayscale Portrait Carousel */}
+      {/* Animated 3-Column Hero Section matching reference HTML */}
       <AnimatedHero />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
-        {/* Floating Translator Card (Overlapping Lower Hero Edge) */}
+      <main className="relative z-10 mx-auto max-w-[1080px] px-4 pb-16 sm:px-6 mt-7">
+        {/* Floating Translator Card */}
         <section
           aria-label="Translator"
-          className="relative z-20 -mt-6 sm:-mt-10 lg:-mt-12 rounded-3xl border border-[var(--mist)] bg-[var(--card-bg)] p-5 shadow-2xl sm:p-7 lg:p-9 transition-all"
+          className="relative z-20 rounded-[28px] border border-[var(--mist)] bg-[var(--card-bg)]/90 p-4 shadow-[var(--sh)] backdrop-blur-lg sm:p-7 transition-all"
         >
           {/* Language Selection Row */}
-          <div className="mb-5">
+          <div className="mb-4">
             <LanguageBar languages={languages} />
           </div>
 
@@ -71,9 +69,13 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             {/* Patron 1: Dr. Joseph A, SJ */}
             <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/90 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
-                <GraduationCap className="h-4 w-4" />
-              </div>
+              <img
+                src="/portraits/dr-joseph.png"
+                alt="Dr. Joseph A, SJ"
+                width={32}
+                height={32}
+                className="h-8 w-8 rounded-xl object-cover grayscale ring-1 ring-black/10 dark:ring-white/10"
+              />
               <div className="text-left">
                 <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
                   Dr. Joseph A, SJ
@@ -86,9 +88,13 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
 
             {/* Patron 2: Dr. Basil Xavier S, SJ */}
             <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/90 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mist)] bg-[var(--surface-raised)] text-[var(--ink)]">
-                <GraduationCap className="h-4 w-4" />
-              </div>
+              <img
+                src="/portraits/dr-basil.png"
+                alt="Dr. Basil Xavier S, SJ"
+                width={32}
+                height={32}
+                className="h-8 w-8 rounded-xl object-cover grayscale ring-1 ring-black/10 dark:ring-white/10"
+              />
               <div className="text-left">
                 <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
                   Dr. Basil Xavier S, SJ
@@ -101,8 +107,14 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
 
             {/* Mentor: God of Anbu IoT */}
             <div className="group flex items-center gap-3 rounded-2xl border border-[var(--mist)] bg-[var(--card-bg)]/90 px-4 py-2.5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] text-white ring-1 ring-white/10">
-                <Sparkles className="h-4 w-4 text-[#F5C518]" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#111111] p-1 ring-1 ring-white/10">
+                <img
+                  src="/anbu-tamil-mark.png"
+                  alt="God of Anbu IoT"
+                  width={24}
+                  height={24}
+                  className="h-6 w-6 object-contain"
+                />
               </div>
               <div className="text-left">
                 <p className="text-xs font-bold tracking-tight text-[var(--ink)]">
@@ -192,8 +204,8 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
                 </picture>
               </div>
               <div>
-                <p className="font-bold text-[var(--ink)]">Tamil Mandram</p>
-                <p className="text-[11px] text-[var(--steel)]">© 2026 Tamil Mandram · Anbu Tamil</p>
+                <p className="font-bold text-[var(--ink)]">Mozhi AI · Tamil Mandram</p>
+                <p className="text-[11px] text-[var(--steel)]">© 2026 Mozhi AI · Anbu Tamil</p>
               </div>
             </div>
 
@@ -210,7 +222,7 @@ export function WorkspacePage({ forceMode }: { forceMode?: InputMode }) {
             </div>
           </div>
         </footer>
-      </div>
+      </main>
     </div>
   );
 }

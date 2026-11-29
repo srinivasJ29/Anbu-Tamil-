@@ -35,7 +35,25 @@ export function TextWorkspace() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [durationMs, setDurationMs] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+
+  const handleCopy = async () => {
+    if (!outputText) return;
+    try {
+      await navigator.clipboard.writeText(outputText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard write fallback
+    }
+  };
+
+  const handleClearOutput = () => {
+    setOutputText('');
+    setError(null);
+    setDurationMs(null);
+  };
 
   const runTranslation = async (textToTranslate: string) => {
     // Sanitize input (strip hidden control characters except newlines/tabs)
@@ -242,11 +260,31 @@ export function TextWorkspace() {
               </div>
             </div>
 
-            {durationMs !== null && !loading && outputText && (
-              <span className="font-mono text-[11px] text-[var(--steel)]">
-                {durationMs} ms
-              </span>
-            )}
+            <div className="flex items-center gap-1.5">
+              {durationMs !== null && !loading && outputText && (
+                <span className="font-mono text-[11px] text-[var(--steel)] mr-1">
+                  {durationMs} ms
+                </span>
+              )}
+              {outputText && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="rounded-lg px-2 py-1 text-xs font-medium text-[var(--steel)] hover:bg-[var(--surface-raised)] hover:text-[var(--ink)] transition-colors"
+                  >
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClearOutput}
+                    className="rounded-lg px-2 py-1 text-xs font-medium text-[var(--steel)] hover:bg-[var(--surface-raised)] hover:text-[var(--ink)] transition-colors"
+                  >
+                    Clear
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
           {/* Output Content / Loading Shimmer / Monochrome Error */}

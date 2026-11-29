@@ -28,23 +28,23 @@ export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }
             title="Mozhi AI - Anbu Tamil Brand Edition"
           >
             <picture>
-              <source srcSet="/anbu-tamil-mark.webp" type="image/webp" />
+              <source srcSet="/brand-logo.jpg" type="image/jpeg" />
               <img
-                src="/anbu-tamil-mark.png"
+                src="/brand-logo.jpg"
                 alt="Anbu Tamil Emblem"
                 width={36}
                 height={36}
-                className="h-9 w-9 object-contain rounded-lg"
+                className="h-9 w-9 object-cover rounded-lg"
               />
             </picture>
           </div>
           <div>
-            <span className="text-lg font-bold tracking-tight text-[var(--ink)] block leading-tight">
+            <strong className="text-base font-bold tracking-tight text-[var(--ink)] block leading-tight">
               {appName}
-            </span>
-            <span className="text-[10px] uppercase tracking-widest text-[var(--steel)] font-medium">
-              Tamil-First AI
-            </span>
+            </strong>
+            <small className="text-[10px] uppercase tracking-widest text-[var(--steel)] font-semibold block">
+              TAMIL-FIRST AI
+            </small>
           </div>
         </div>
 
