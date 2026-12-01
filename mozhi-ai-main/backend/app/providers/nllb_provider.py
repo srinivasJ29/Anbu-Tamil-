@@ -98,21 +98,31 @@ class NLLBLocalProvider(TranslationProvider):
         src_tag = NLLB_LANG_MAP[src_code]
         tgt_tag = NLLB_LANG_MAP[tgt_code]
 
-        # Split into sentences/lines for clean batched decoding without truncation
-        segments = [s.strip() for s in re.split(r"(?<=[.!?।])\s+|\n+", clean) if s.strip()]
-        if not segments:
-            return ""
-
+        # Preserve line structure while batch-decoding sentences cleanly
+        raw_lines = clean.splitlines()
+        line_segment_counts: List[int] = []
         batch_tokens: List[List[str]] = []
-        for seg in segments:
-            pieces = cls._sp.encode(seg, out_type=str)
-            batch_tokens.append([src_tag] + pieces + ["</s>"])
+        for line in raw_lines:
+            stripped_line = line.strip()
+            if not stripped_line:
+                line_segment_counts.append(0)
+                continue
+            segs = [s.strip() for s in re.split(r"(?<=[.!?।])\s+", stripped_line) if s.strip()]
+            line_segment_counts.append(len(segs))
+            for seg in segs:
+                pieces = cls._sp.encode(seg, out_type=str)
+                batch_tokens.append([src_tag] + pieces + ["</s>"])
+
+        if not batch_tokens:
+            return ""
 
         results = cls._translator.translate_batch(
             batch_tokens,
             target_prefix=[[tgt_tag]] * len(batch_tokens),
-            beam_size=2,
+            beam_size=4,
+            length_penalty=1.05,
             max_decoding_length=192,
+            no_repeat_ngram_size=3,
             repetition_penalty=1.15,
         )
 
@@ -123,7 +133,16 @@ class NLLBLocalProvider(TranslationProvider):
                 hyp = hyp[1:]
             decoded_parts.append(cls._sp.decode(hyp).strip())
 
-        out = " ".join(p for p in decoded_parts if p).strip()
+        out_lines: List[str] = []
+        idx = 0
+        for count in line_segment_counts:
+            if count == 0:
+                out_lines.append("")
+            else:
+                out_lines.append(" ".join(p for p in decoded_parts[idx : idx + count] if p).strip())
+                idx += count
+
+        out = "\n".join(out_lines).strip()
         if out:
             with cls._cache_lock:
                 cls._cache[cache_key] = out

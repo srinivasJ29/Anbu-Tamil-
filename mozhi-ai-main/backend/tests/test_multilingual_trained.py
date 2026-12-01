@@ -55,3 +55,30 @@ def test_unified_router_preserves_high_accuracy_for_diverse_languages():
         data = resp.json()
         assert data["target_language"] == tgt_lang
         assert len(data["translated_content"].strip()) > 0
+
+
+def test_tanglish_and_khasi_source_analysis():
+    from app.services.translation.input_analyzer import (
+        normalize_tanglish_to_tamil,
+        preprocess_khasi_source,
+    )
+
+    assert "கல்லூரி" in normalize_tanglish_to_tamil("Naan nalaiku college poganum.") or "நாளைக்கு" in normalize_tanglish_to_tamil("Naan nalaiku college poganum.")
+    assert "தண்ணி" in normalize_tanglish_to_tamil("Enaku konjam thanni venum.")
+    assert preprocess_khasi_source("U blei u kyrkhu ia phi.") == "U blei u kyrkhu ïa phi."
+
+    # Romanized Tanglish with auto-detection must analyze as Tamil and translate cleanly
+    for phrase in [
+        "Naan nalaiku college poganum.",
+        "Enaku konjam thanni venum.",
+        "Epdi irukinga?",
+    ]:
+        r = client.post(
+            "/api/v1/translate/text",
+            json={"text": phrase, "source_language": "auto", "target_language": "en", "style": "Natural", "save_history": False},
+        )
+        assert r.status_code == 200
+        d = r.json()
+        assert d["detected_language"] == "ta"
+        assert d["provider"] in ("nllb_200_int8", "universal_free", "multilingual_trained", "tamilvision_local")
+        assert d["translated_content"].strip().lower() != phrase.strip().lower()

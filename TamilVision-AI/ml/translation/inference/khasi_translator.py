@@ -203,8 +203,10 @@ class KhasiBidirectionalTranslator:
         results = self._ct2_translator.translate_batch(
             batch_tokens,
             target_prefix=[[tgt_tag]] * len(batch_tokens),
-            beam_size=2,
-            max_decoding_length=160,
+            beam_size=4,
+            length_penalty=1.15,
+            max_decoding_length=192,
+            no_repeat_ngram_size=3,
             repetition_penalty=1.15,
         )
         outputs: List[str] = []
@@ -350,21 +352,53 @@ class KhasiBidirectionalTranslator:
 
         has_nllb = self._ensure_khasi_nllb()
 
-        # Check Tier 0/1 exact match (skip noisy fuzzy TM if full NLLB-600M Khasi is loaded)
+        # When NLLB-600M Khasi is loaded, let the neural model read, analyze, and
+        # generate every sentence dynamically (use _CORE_* only for <=2-word greetings/yes/no).
         if use_tm:
-            hit = self._lookup_tm(clean, direction, allow_fuzzy=not has_nllb)
-            if hit:
-                with self._cache_lock:
-                    self._cache[cache_key] = hit
-                    if len(self._cache) > 2048:
-                        self._cache.popitem(last=False)
-                return hit
+            if has_nllb:
+                if len(clean.split()) <= 2:
+                    key = _ascii_fold(_norm_key(clean))
+                    core_map = _CORE_KHA_TO_EN if direction == "kha->en" else _CORE_EN_TO_KHA
+                    if key in core_map:
+                        hit = core_map[key]
+                        with self._cache_lock:
+                            self._cache[cache_key] = hit
+                            if len(self._cache) > 2048:
+                                self._cache.popitem(last=False)
+                        return hit
+            else:
+                hit = self._lookup_tm(clean, direction, allow_fuzzy=True)
+                if hit:
+                    with self._cache_lock:
+                        self._cache[cache_key] = hit
+                        if len(self._cache) > 2048:
+                            self._cache.popitem(last=False)
+                    return hit
 
-        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", clean) if s.strip()]
+        raw_lines = clean.splitlines()
+        line_counts: List[int] = []
+        sentences: List[str] = []
+        for line in raw_lines:
+            sl = line.strip()
+            if not sl:
+                line_counts.append(0)
+                continue
+            segs = [s.strip() for s in re.split(r"(?<=[.!?])\s+", sl) if s.strip()]
+            line_counts.append(len(segs))
+            sentences.extend(segs)
+
         if has_nllb:
             nllb_outs = self._nllb_translate_batch(sentences if sentences else [clean], direction)
             if nllb_outs:
-                result = " ".join(o for o in nllb_outs if o).strip()
+                out_lines: List[str] = []
+                idx = 0
+                for cnt in line_counts:
+                    if cnt == 0:
+                        out_lines.append("")
+                    else:
+                        out_lines.append(" ".join(o for o in nllb_outs[idx : idx + cnt] if o).strip())
+                        idx += cnt
+                result = "\n".join(out_lines).strip() if out_lines else " ".join(o for o in nllb_outs if o).strip()
                 if result:
                     if use_tm:
                         with self._cache_lock:

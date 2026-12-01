@@ -279,12 +279,15 @@ class FreeUniversalTranslationProvider(TranslationProvider):
     )
 
     def __init__(self):
-        self._client: Optional[httpx.AsyncClient] = None
+        self._clients: dict[int, httpx.AsyncClient] = {}
 
     async def _get_client(self) -> httpx.AsyncClient:
-        if self._client is None or self._client.is_closed:
-            self._client = httpx.AsyncClient(timeout=12.0)
-        return self._client
+        loop_id = id(asyncio.get_running_loop())
+        client = self._clients.get(loop_id)
+        if client is None or client.is_closed:
+            client = httpx.AsyncClient(timeout=12.0)
+            self._clients[loop_id] = client
+        return client
 
     @classmethod
     def _is_error_text(cls, value: str) -> bool:
@@ -618,19 +621,17 @@ class TranslationRouter:
             self.providers.append(GeminiTranslationProvider(settings.GEMINI_API_KEY, settings.GEMINI_MODEL))
         if settings.OPENAI_API_KEY and is_valid_api_key(settings.OPENAI_API_KEY):
             self.providers.append(OpenAITranslationProvider(settings.OPENAI_API_KEY, settings.OPENAI_MODEL))
-        # Trained Khasi <-> English Seq2Seq + 524k TM model
+        # Trained Khasi <-> English neural engine (NLLB-600M Khasi CT2 + fallback TM/Seq2Seq)
         self.providers.append(KhasiTrainedProvider())
         # Classical Thirukkural exact/fuzzy match (instant, 0ms)
         self.providers.append(LocalTamilVisionProvider(mode="thirukkural"))
-        # High-precision Tatoeba/NCERT exact Translation Memory (<1ms across 20 languages)
-        self.providers.append(MultilingualTrainedProvider(mode="tm_fastpath"))
-        # High-accuracy offline NLLB-200 CT2 INT8 (all 19 languages, zero spam)
+        # High-accuracy offline NLLB-200 CT2 INT8 (reads & generates all 19 languages)
         from app.providers.nllb_provider import NLLBLocalProvider
         self.providers.append(NLLBLocalProvider())
-        # Joint 20-language trained Seq2Seq Transformer + 308k-pair TM offline fallback
-        self.providers.append(MultilingualTrainedProvider(mode="neural"))
         # Universal free translation provider fallback
         self.providers.append(FreeUniversalTranslationProvider())
+        # Joint 20-language trained Seq2Seq Transformer + 308k-pair TM offline fallback
+        self.providers.append(MultilingualTrainedProvider(mode="neural"))
         # Offline local Tamil Seq2Seq Transformer fallback
         self.providers.append(LocalTamilVisionProvider(mode="fallback"))
 
@@ -651,19 +652,25 @@ class TranslationRouter:
 
         effective_source = (source_language or "auto").lower()
         effective_target = (target_language or "en").lower()
+        from app.services.translation.language_detector import detect_language_local
+        from app.services.translation.input_analyzer import preprocess_source_for_neural
+
+        detected_info = detect_language_local(text) if effective_source in ("auto", "ta") else None
         if effective_source == "auto":
-            from app.services.translation.language_detector import detect_language_local
-            effective_source = detect_language_local(text).detected_language
+            effective_source = detected_info.detected_language
 
         if effective_source == effective_target:
             return text.strip(), effective_source, "passthrough"
+
+        is_tanglish = bool(detected_info and detected_info.is_tanglish)
+        analyzed_text = preprocess_source_for_neural(text, effective_source, is_tanglish=is_tanglish)
 
         cache_key = (
             tuple(p.name for p in self.providers),
             effective_source,
             effective_target,
             style,
-            text.strip(),
+            analyzed_text.strip(),
         )
         with self._route_cache_lock:
             cached = self._route_cache.get(cache_key)
@@ -673,10 +680,11 @@ class TranslationRouter:
 
         last_error: Optional[Exception] = None
         for provider in self.providers:
+            provider_text = text if getattr(provider, "mode", None) == "thirukkural" else analyzed_text
             for attempt in range(2):
                 try:
                     translated, detected = await provider.translate(
-                        text=text,
+                        text=provider_text,
                         source_language=effective_source,
                         target_language=effective_target,
                         style=style,

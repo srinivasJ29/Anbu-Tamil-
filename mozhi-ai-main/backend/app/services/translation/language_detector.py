@@ -20,11 +20,17 @@ SCRIPT_RANGES: List[Tuple[str, str, int, int]] = [
 ]
 
 TANGLISH_MARKERS = {
-    "naan", "nalaiku", "poganum", "epdi", "irukinga", "irukken", "vanakkam",
-    "romba", "nallathu", "illai", "illa", "enna", "enga", "eppo", "yen",
-    "sollunga", "theriyum", "theriyala", "pannunga", "saaptingala", "vaanga",
-    "ponga", "machan", "da", "di", "thambi", "anna", "akka", "amma", "appa",
-    "kalyanam", "veedu", "kaasu", "neram", "valakkam", "nandri", "innum",
+    "naan", "naanga", "neenga", "nalaiku", "naalaiku", "innaiku", "inniku",
+    "nethu", "poganum", "ponum", "poren", "poringa", "varanum", "varen",
+    "epdi", "eppadi", "irukinga", "irukkeenga", "irukken", "iruken", "iruku",
+    "irukku", "vanakkam", "romba", "nallathu", "nalla", "illai", "illa",
+    "enna", "enga", "eppo", "yen", "enaku", "enakku", "unaku", "unakku",
+    "konjam", "thanni", "venum", "vendum", "venaam", "vendaam", "kudunga",
+    "sollunga", "theriyum", "theriyala", "theriyadhu", "puriyuthu", "puriyala",
+    "pannunga", "panra", "panren", "saaptingala", "saptingala", "saapten",
+    "vaanga", "ponga", "machan", "thambi", "anna", "akka", "amma", "appa",
+    "kalyanam", "veedu", "veetuku", "kaasu", "neram", "valakkam", "nandri",
+    "innum", "mazhai", "seekiram", "kandippa", "mudiyum", "mudiyala", "seri",
 }
 
 KHASI_MARKERS = {
