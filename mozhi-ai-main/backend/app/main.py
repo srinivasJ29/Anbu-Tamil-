@@ -36,11 +36,27 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["60/minute"])
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
-    try:
-        from app.api.v1.router import get_tamilvision_pipeline
-        threading.Thread(target=get_tamilvision_pipeline, daemon=True).start()
-    except Exception:
-        pass
+
+    def _warmup_models():
+        try:
+            from app.api.v1.router import get_tamilvision_pipeline
+            get_tamilvision_pipeline()
+        except Exception:
+            pass
+        try:
+            from app.providers.nllb_provider import NLLBLocalProvider
+            NLLBLocalProvider._ensure_loaded()
+        except Exception:
+            pass
+        try:
+            from app.providers.translation_provider import KhasiTrainedProvider
+            tr = KhasiTrainedProvider.get_translator()
+            if tr is not None:
+                tr._ensure_khasi_nllb()
+        except Exception:
+            pass
+
+    threading.Thread(target=_warmup_models, daemon=True).start()
     yield
 
 

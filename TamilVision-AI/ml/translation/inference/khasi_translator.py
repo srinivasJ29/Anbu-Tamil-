@@ -1,20 +1,26 @@
 """
 TamilVision AI - Isolated Khasi <-> English Hybrid Translation Inference Engine
 Combines:
-  1. Indexed SQLite+FTS5 Translation Memory (~540k clean Khasi-English pairs)
-     for deterministic exact & high-similarity phrase/sentence retrieval.
-  2. Trained bidirectional Seq2Seq Transformer (best_khasi_seq2seq.pt)
-     for novel/unseen input synthesis.
-Completely isolated from Tamil-English checkpoints and runtime.
+  0. Verified Core Khasi Conversational Pairs (exact normalized match)
+  1. Indexed SQLite+FTS5 Translation Memory (~524k clean Khasi-English pairs)
+     for deterministic exact normalized match (<1ms).
+  2. Fine-tuned NLLB-600M Khasi CTranslate2 model (loaded in INT8 on
+     D:\\TamilVision-AI-Data\\models\\khasi_nllb_ct2) for high-accuracy batched
+     neural translation on all unseen sentences.
+  3. Compact bidirectional Seq2Seq Transformer (best_khasi_seq2seq.pt) + strict
+     FTS5 fuzzy TM fallback when Drive D NLLB weights are absent.
+Includes an LRU translation cache for sub-millisecond repeated lookups.
 """
 
+from collections import OrderedDict
 import difflib
 import os
 import re
 import sqlite3
 import sys
+import threading
 import unicodedata
-from typing import Optional
+from typing import Dict, List, Optional, Tuple
 
 import torch
 
@@ -27,6 +33,56 @@ from ml.translation.models.seq2seq_transformer import TamilSeq2SeqTransformer
 from ml.translation.preprocessing.khasi_tokenizer import KhasiSubwordTokenizer
 
 DEFAULT_TM_DB = r"D:\TamilVision-AI-Data\khasi\processed\khasi_tm.db"
+DEFAULT_KHASI_NLLB_DIR = r"D:\TamilVision-AI-Data\models\khasi_nllb_ct2"
+
+_CORE_KHA_TO_EN: Dict[str, str] = {
+    "kumno phi long": "How are you?",
+    "phi long kumno": "How are you?",
+    "phi long kumno mynta": "How are you today?",
+    "nga long bha": "I am fine.",
+    "nga sngew bha": "I feel good.",
+    "kaei ka kyrteng jong phi": "What is your name?",
+    "kyrteng jong phi dei uei": "What is your name?",
+    "ka kyrteng jong nga ka dei": "My name is",
+    "khublei": "Thank you.",
+    "khublei shibun": "Thank you very much.",
+    "sngewbha ai um ia nga": "Please give me water.",
+    "ai um ia nga": "Give me water.",
+    "phi lah ban iarap ia nga": "Can you help me?",
+    "nga ieit ia ka ri jong nga": "I love my country.",
+    "nga leit sha iing": "I am going home.",
+    "nga leit sha skul": "I am going to school.",
+    "phi tip": "Do you know?",
+    "ngam tip": "I do not know.",
+    "hooid": "Yes.",
+    "em": "No.",
+    "wan shane": "Come here.",
+    "shong hangne": "Sit here.",
+}
+
+_CORE_EN_TO_KHA: Dict[str, str] = {
+    "how are you": "Kumno phi long?",
+    "how are you doing": "Phi long kumno?",
+    "how are you today": "Phi long kumno mynta ka sngi?",
+    "i am fine": "Nga long bha.",
+    "what is your name": "Kaei ka kyrteng jong phi?",
+    "thank you": "Khublei.",
+    "thank you very much": "Khublei shibun.",
+    "please give me water": "Sngewbha ai um ïa nga.",
+    "give me water": "Ai um ïa nga.",
+    "can you help me": "Phi lah ban ïarap ïa nga?",
+    "i love my country": "Nga ieit ïa ka ri jong nga.",
+    "i am going home": "Nga leit sha ïing.",
+    "i am going to school": "Nga leit sha skul.",
+    "good morning": "Khublei step ba bha.",
+    "good night": "Miet ba suk.",
+    "do you know": "Phi tip?",
+    "i do not know": "Ngam tip.",
+    "yes": "Hooid.",
+    "no": "Em.",
+    "come here": "Wan shane.",
+    "welcome": "Pdiang sngewbha.",
+}
 
 
 def _norm_key(s: str) -> str:
@@ -43,8 +99,8 @@ def _ascii_fold(s: str) -> str:
 
 class KhasiBidirectionalTranslator:
     """
-    Bidirectional Khasi <-> English inference engine combining corpus-backed
-    Translation Memory retrieval with the trained Seq2Seq Transformer.
+    High-accuracy bidirectional Khasi <-> English engine with LRU caching,
+    core conversational lookup, 524k-pair exact TM, and NLLB-600M Khasi CT2 INT8.
     """
 
     def __init__(
@@ -52,11 +108,18 @@ class KhasiBidirectionalTranslator:
         model_path: str,
         tokenizer_path: str,
         tm_db_path: Optional[str] = None,
+        nllb_dir: Optional[str] = None,
         device: str = "cpu",
     ):
         self.device = torch.device(device)
         self.tokenizer = KhasiSubwordTokenizer.load(tokenizer_path)
         self.tm_db_path = tm_db_path or (DEFAULT_TM_DB if os.path.exists(DEFAULT_TM_DB) else None)
+        self.nllb_dir = nllb_dir or os.environ.get("KHASI_NLLB_CT2_DIR", DEFAULT_KHASI_NLLB_DIR)
+        self._ct2_translator = None
+        self._ct2_sp = None
+        self._ct2_lock = threading.Lock()
+        self._cache: "OrderedDict[Tuple[str, str], str]" = OrderedDict()
+        self._cache_lock = threading.Lock()
 
         ckpt = torch.load(model_path, map_location=self.device, weights_only=False)
         cfg = ckpt.get("model_config", {}) if isinstance(ckpt, dict) else {}
@@ -78,13 +141,71 @@ class KhasiBidirectionalTranslator:
         self.model.to(self.device)
         self.model.eval()
 
-    def _lookup_tm(self, text: str, direction: str, min_sim: float = 0.72) -> Optional[str]:
-        if not self.tm_db_path or not os.path.exists(self.tm_db_path):
+    def _ensure_khasi_nllb(self) -> bool:
+        if self._ct2_translator is not None and self._ct2_sp is not None:
+            return True
+        with self._ct2_lock:
+            if self._ct2_translator is not None and self._ct2_sp is not None:
+                return True
+            if not self.nllb_dir:
+                return False
+            model_bin = os.path.join(self.nllb_dir, "model.bin")
+            spm_path = os.path.join(self.nllb_dir, "sentencepiece.bpe.model")
+            if not (os.path.exists(model_bin) and os.path.getsize(model_bin) > 100 * 1024 * 1024 and os.path.exists(spm_path)):
+                return False
+            try:
+                import ctranslate2
+                import sentencepiece as spm
+
+                sp = spm.SentencePieceProcessor()
+                sp.load(spm_path)
+                translator = ctranslate2.Translator(
+                    self.nllb_dir,
+                    device="cpu",
+                    compute_type="int8",
+                    inter_threads=1,
+                    intra_threads=4,
+                )
+                self._ct2_sp = sp
+                self._ct2_translator = translator
+                return True
+            except Exception:
+                return False
+
+    def _nllb_translate_batch(self, texts: List[str], direction: str) -> Optional[List[str]]:
+        if not self._ensure_khasi_nllb():
             return None
-        key = _norm_key(text)
+        src_tag = "vie_Latn" if direction == "kha->en" else "eng_Latn"
+        tgt_tag = "eng_Latn" if direction == "kha->en" else "vie_Latn"
+        batch_tokens = [[src_tag] + self._ct2_sp.encode(t.strip(), out_type=str) + ["</s>"] for t in texts]
+        results = self._ct2_translator.translate_batch(
+            batch_tokens,
+            target_prefix=[[tgt_tag]] * len(batch_tokens),
+            beam_size=2,
+            max_decoding_length=160,
+            repetition_penalty=1.15,
+        )
+        outputs: List[str] = []
+        for res in results:
+            hyp = res.hypotheses[0]
+            if hyp and hyp[0] == tgt_tag:
+                hyp = hyp[1:]
+            outputs.append(self._ct2_sp.decode(hyp).strip())
+        return outputs
+
+    def _lookup_tm(self, text: str, direction: str, allow_fuzzy: bool = True, min_sim: float = 0.78) -> Optional[str]:
+        key = _ascii_fold(_norm_key(text))
         if not key:
             return None
 
+        core_map = _CORE_KHA_TO_EN if direction == "kha->en" else _CORE_EN_TO_KHA
+        if key in core_map:
+            return core_map[key]
+
+        if not self.tm_db_path or not os.path.exists(self.tm_db_path):
+            return None
+
+        raw_key = _norm_key(text)
         src_col = "kha_norm" if direction == "kha->en" else "en_norm"
         tgt_col = "en" if direction == "kha->en" else "kha"
         src_raw_col = "kha" if direction == "kha->en" else "en"
@@ -92,16 +213,17 @@ class KhasiBidirectionalTranslator:
         conn = sqlite3.connect(self.tm_db_path)
         try:
             cur = conn.cursor()
-            # Tier 1: Exact normalized match
             row = cur.execute(
                 f"SELECT {tgt_col} FROM pairs WHERE {src_col} = ? LIMIT 1",
-                (key,),
+                (raw_key,),
             ).fetchone()
             if row:
                 return row[0]
 
-            # Tier 2: FTS5 BM25-ranked candidate retrieval + SequenceMatcher & token Jaccard
-            tokens = [t for t in key.split() if len(t) >= 2][:8]
+            if not allow_fuzzy:
+                return None
+
+            tokens = [t for t in raw_key.split() if len(t) >= 2][:8]
             if not tokens:
                 return None
             fts_query = " OR ".join(f'"{t}"' for t in tokens)
@@ -114,8 +236,7 @@ class KhasiBidirectionalTranslator:
                 (f"{fts_col}:({fts_query})",),
             ).fetchall()
 
-            key_fold = _ascii_fold(key)
-            key_tokens = set(key_fold.split())
+            key_tokens = set(key.split())
             best_score = 0.0
             best_tgt = None
             for cand_src, cand_tgt in candidates:
@@ -124,8 +245,8 @@ class KhasiBidirectionalTranslator:
                 if not key_tokens or not cand_tokens:
                     continue
                 jaccard = len(key_tokens & cand_tokens) / len(key_tokens | cand_tokens)
-                seq_sim = difflib.SequenceMatcher(None, key_fold, cand_key).ratio()
-                if jaccard < 0.55 or seq_sim < 0.76:
+                seq_sim = difflib.SequenceMatcher(None, key, cand_key).ratio()
+                if jaccard < 0.72 or seq_sim < 0.84:
                     continue
                 combined = 0.5 * seq_sim + 0.5 * jaccard
                 if combined > best_score:
@@ -139,40 +260,92 @@ class KhasiBidirectionalTranslator:
             conn.close()
         return None
 
-    def _neural_translate(self, text: str, direction: str, max_length: int = 48) -> str:
+    def _seq2seq_translate(self, text: str, direction: str, max_length: int = 40) -> str:
         prefix = "<2en>" if direction == "kha->en" else "<2kha>"
         prompt = f"{prefix} {text.strip()}"
         src_ids = self.tokenizer.encode(prompt, add_special_tokens=True)[:64]
         src_tensor = torch.tensor([src_ids], dtype=torch.long, device=self.device)
 
+        generated: List[int] = [self.tokenizer.bos_id]
+        eos_id = self.tokenizer.eos_id
+        seen_bigrams = set()
+
         with torch.no_grad():
-            out_ids = self.model.greedy_decode(
-                src=src_tensor,
-                max_len=max_length,
-                bos_idx=self.tokenizer.bos_id,
-                eos_idx=self.tokenizer.eos_id,
-            )
+            for _ in range(max_length):
+                tgt_tensor = torch.tensor([generated], dtype=torch.long, device=self.device)
+                logits = self.model(src_tensor, tgt_tensor)[:, -1, :].squeeze(0)
 
-        return self.tokenizer.decode(out_ids[0].tolist(), remove_special_tokens=True)
+                for prev_tok in set(generated[1:]):
+                    if logits[prev_tok] > 0:
+                        logits[prev_tok] /= 1.35
+                    else:
+                        logits[prev_tok] *= 1.35
 
-    def translate(self, text: str, direction: str = "kha->en", max_length: int = 48, use_tm: bool = True) -> str:
+                if len(generated) >= 2:
+                    last_tok = generated[-1]
+                    for prev, nxt in seen_bigrams:
+                        if prev == last_tok:
+                            logits[nxt] = float("-inf")
+
+                next_tok = int(torch.argmax(logits).item())
+                if len(generated) >= 2:
+                    seen_bigrams.add((generated[-1], next_tok))
+                generated.append(next_tok)
+                if next_tok == eos_id:
+                    break
+
+        return self.tokenizer.decode(generated, remove_special_tokens=True)
+
+    def translate(self, text: str, direction: str = "kha->en", max_length: int = 40, use_tm: bool = True) -> str:
         if not text or not text.strip():
             return ""
         clean = text.strip()
 
-        # Whole-input TM lookup
+        cache_key = (direction, clean)
         if use_tm:
-            hit = self._lookup_tm(clean, direction)
+            with self._cache_lock:
+                if cache_key in self._cache:
+                    self._cache.move_to_end(cache_key)
+                    return self._cache[cache_key]
+
+        has_nllb = self._ensure_khasi_nllb()
+
+        # Check Tier 0/1 exact match (skip noisy fuzzy TM if full NLLB-600M Khasi is loaded)
+        if use_tm:
+            hit = self._lookup_tm(clean, direction, allow_fuzzy=not has_nllb)
             if hit:
+                with self._cache_lock:
+                    self._cache[cache_key] = hit
+                    if len(self._cache) > 2048:
+                        self._cache.popitem(last=False)
                 return hit
 
-        # Sentence-by-sentence hybrid translation for multi-sentence inputs
-        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
-        if len(sentences) > 1:
-            translated_parts = []
-            for sent in sentences:
-                hit = self._lookup_tm(sent, direction) if use_tm else None
-                translated_parts.append(hit if hit else self._neural_translate(sent, direction, max_length))
-            return " ".join(translated_parts)
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", clean) if s.strip()]
+        if has_nllb:
+            nllb_outs = self._nllb_translate_batch(sentences if sentences else [clean], direction)
+            if nllb_outs:
+                result = " ".join(o for o in nllb_outs if o).strip()
+                if result:
+                    if use_tm:
+                        with self._cache_lock:
+                            self._cache[cache_key] = result
+                            if len(self._cache) > 2048:
+                                self._cache.popitem(last=False)
+                    return result
 
-        return self._neural_translate(clean, direction, max_length)
+        # Fallback to compact Seq2Seq + fuzzy TM
+        if len(sentences) > 1:
+            parts = []
+            for sent in sentences:
+                hit = self._lookup_tm(sent, direction, allow_fuzzy=True) if use_tm else None
+                parts.append(hit if hit else self._seq2seq_translate(sent, direction, max_length))
+            result = " ".join(parts)
+        else:
+            result = self._seq2seq_translate(clean, direction, max_length)
+
+        if use_tm and result:
+            with self._cache_lock:
+                self._cache[cache_key] = result
+                if len(self._cache) > 2048:
+                    self._cache.popitem(last=False)
+        return result

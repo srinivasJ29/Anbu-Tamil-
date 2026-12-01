@@ -22,3 +22,5 @@ slowapi==0.1.9
 python-magic-bin==0.4.14; sys_platform == "win32"
 pytest==8.3.4
 pytest-asyncio==0.25.2
+ctranslate2>=4.5.0
+sentencepiece>=0.2.0

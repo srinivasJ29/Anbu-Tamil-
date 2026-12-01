@@ -490,21 +490,41 @@ class KhasiTrainedProvider(TranslationProvider):
         elif src == "kha" and tgt not in ("en", "kha", "auto"):
             en_text = await asyncio.to_thread(translator.translate, text, "kha->en")
             if en_text and en_text.strip():
-                pivoted, _ = await FreeUniversalTranslationProvider().translate(
-                    text=en_text.strip(),
-                    source_language="en",
-                    target_language=tgt,
-                    style=style,
-                )
+                pivoted = None
+                try:
+                    from app.providers.nllb_provider import NLLBLocalProvider
+                    pivoted, _ = await NLLBLocalProvider().translate(
+                        text=en_text.strip(),
+                        source_language="en",
+                        target_language=tgt,
+                        style=style,
+                    )
+                except ProviderError:
+                    pivoted, _ = await FreeUniversalTranslationProvider().translate(
+                        text=en_text.strip(),
+                        source_language="en",
+                        target_language=tgt,
+                        style=style,
+                    )
                 if pivoted and pivoted.strip():
                     return pivoted.strip(), "kha"
         elif tgt == "kha" and src not in ("en", "kha", "auto"):
-            en_text, _ = await FreeUniversalTranslationProvider().translate(
-                text=text,
-                source_language=src,
-                target_language="en",
-                style=style,
-            )
+            en_text = None
+            try:
+                from app.providers.nllb_provider import NLLBLocalProvider
+                en_text, _ = await NLLBLocalProvider().translate(
+                    text=text,
+                    source_language=src,
+                    target_language="en",
+                    style=style,
+                )
+            except ProviderError:
+                en_text, _ = await FreeUniversalTranslationProvider().translate(
+                    text=text,
+                    source_language=src,
+                    target_language="en",
+                    style=style,
+                )
             if en_text and en_text.strip():
                 out = await asyncio.to_thread(translator.translate, en_text.strip(), "en->kha")
                 if out and out.strip():
@@ -527,9 +547,12 @@ class TranslationRouter:
         self.providers.append(KhasiTrainedProvider())
         # Classical Thirukkural exact/fuzzy match (instant, 0ms)
         self.providers.append(LocalTamilVisionProvider(mode="thirukkural"))
-        # Universal free translation provider for all Indian & international languages
+        # High-accuracy offline NLLB-200 CT2 INT8 (all 19 languages, zero spam)
+        from app.providers.nllb_provider import NLLBLocalProvider
+        self.providers.append(NLLBLocalProvider())
+        # Universal free translation provider fallback
         self.providers.append(FreeUniversalTranslationProvider())
-        # Offline local Tamil Seq2Seq Transformer fallback when online providers fail
+        # Offline local Tamil Seq2Seq Transformer fallback
         self.providers.append(LocalTamilVisionProvider(mode="fallback"))
 
     async def translate(
