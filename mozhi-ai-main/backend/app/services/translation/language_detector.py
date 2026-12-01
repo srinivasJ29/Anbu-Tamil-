@@ -28,15 +28,24 @@ TANGLISH_MARKERS = {
 }
 
 KHASI_MARKERS = {
-    "ka", "ki", "jong", "kaba", "kiba", "nga", "phi", "ym", "hynrei",
-    "kumno", "khublei", "shaphang", "jinglong", "pyrthei", "baroh",
-    "ïa", "jingïathuh", "kyrteng", "sngew", "kane", "kata", "dei",
-    "na", "iing", "shnong", "mynta", "bha", "blei", "khasi",
+    "ka", "ki", "jong", "kaba", "kiba", "nga", "phi", "ngi", "ym", "ynda",
+    "hynrei", "kumno", "khublei", "shaphang", "jinglong", "pyrthei", "baroh",
+    "ïa", "ia", "jingïathuh", "kyrteng", "sngew", "sngewbha", "kane", "kata",
+    "kine", "dei", "sha", "ban", "iing", "ïing", "shnong",
+    "mynta", "bha", "blei", "khasi", "leit", "wan", "shano", "hangno",
+    "hangne", "shane", "balei", "kwah", "bam", "pule", "kot", "skul",
+    "khynnah", "ngam", "phim", "ngim", "tip", "hooid", "shibun",
+    "sngi", "miet", "mynsngi", "slem", "syaid",
+    "lada", "kumta", "shong", "thiah", "kren", "iarap", "ïarap", "ieit",
 }
 
 STRONG_KHASI_MARKERS = {
-    "khublei", "kumno", "jingïathuh", "jinglong", "pyrthei", "shaphang",
-    "hynrei", "kiba", "kaba", "iing", "shnong", "mynta", "khasi",
+    "khublei", "kumno", "sngewbha", "jingïathuh", "jinglong", "pyrthei",
+    "shaphang", "hynrei", "kiba", "kaba", "kane", "kine", "iing", "ïing",
+    "shnong", "mynta", "khasi", "khynnah", "hangne", "hangno", "shano",
+    "shane", "balei", "ngam", "phim", "ngim", "nga", "ngi", "shibun",
+    "kyrteng", "hooid", "syaid", "kwah", "thiah", "mynsngi", "jong",
+    "iarap", "ïarap", "ieit", "ynda", "kumta",
 }
 
 

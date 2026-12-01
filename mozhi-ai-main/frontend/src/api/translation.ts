@@ -42,7 +42,7 @@ function detectClientSourceLang(text: string): string {
   if (/[\u0D00-\u0D7F]/.test(text)) return 'ml';
   if (/[\u0C80-\u0CFF]/.test(text)) return 'kn';
   if (/[\u0980-\u09FF]/.test(text)) return 'bn';
-  if (/[ïÏñÑ]/.test(text) || /\b(kumno|khublei|kaba|kiba|jong|hynrei|shnong|nga|phi)\b/i.test(text)) {
+  if (/[ïÏñÑ]/.test(text) || /\b(kumno|khublei|sngewbha|kaba|kiba|jong|hynrei|shnong|nga|phi|ngi|ngam|shano|balei|khynnah|mynta|hangne|hangno|kyrteng|kwah|pule|leit)\b/i.test(text)) {
     return 'kha';
   }
   return 'en';

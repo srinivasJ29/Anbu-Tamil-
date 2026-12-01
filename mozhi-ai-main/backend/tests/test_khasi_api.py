@@ -74,6 +74,32 @@ def test_khasi_translation_api_endpoints():
     assert d3["provider"] == "khasi_trained"
     assert "jingtrei" in d3["translated_content"].lower() or len(d3["translated_content"]) > 0
 
+    # Everyday Khasi phrases with source_language="auto" -> "en" must NOT fall into passthrough
+    for phrase in [
+        "Nga kwah ban bam ja.",
+        "Phi leit shano?",
+        "Balei phi wan slem?",
+        "U khynnah u pule kot.",
+        "Sngewbha ai um ia nga.",
+    ]:
+        rx = client.post(
+            "/api/v1/translate/text",
+            json={"text": phrase, "source_language": "auto", "target_language": "en", "style": "Natural", "save_history": False},
+        )
+        assert rx.status_code == 200
+        dx = rx.json()
+        assert dx["detected_language"] == "kha", f"Expected kha for {phrase!r}, got {dx}"
+        assert dx["provider"] == "khasi_trained"
+        assert dx["translated_content"].strip().lower() != phrase.strip().lower()
+
+    # Ensure dirty CSV quote artifacts never leak from TM on en->kha
+    r4 = client.post(
+        "/api/v1/translate/text",
+        json={"text": "Where are you going?", "source_language": "en", "target_language": "kha", "style": "Natural", "save_history": False},
+    )
+    assert r4.status_code == 200
+    assert '"""' not in r4.json()["translated_content"]
+
 
 def test_same_language_passthrough_and_auto_english_safety():
     # English -> English must return input cleanly (never MyMemory error or Tamil Seq2Seq)

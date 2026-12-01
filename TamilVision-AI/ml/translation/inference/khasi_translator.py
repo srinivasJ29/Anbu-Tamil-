@@ -39,8 +39,11 @@ _CORE_KHA_TO_EN: Dict[str, str] = {
     "kumno phi long": "How are you?",
     "phi long kumno": "How are you?",
     "phi long kumno mynta": "How are you today?",
+    "shano phi leit": "Where are you going?",
+    "phi leit shano": "Where are you going?",
     "nga long bha": "I am fine.",
     "nga sngew bha": "I feel good.",
+    "nga kwah ban bam ja": "I want to eat.",
     "kaei ka kyrteng jong phi": "What is your name?",
     "kyrteng jong phi dei uei": "What is your name?",
     "ka kyrteng jong nga ka dei": "My name is",
@@ -64,7 +67,12 @@ _CORE_EN_TO_KHA: Dict[str, str] = {
     "how are you": "Kumno phi long?",
     "how are you doing": "Phi long kumno?",
     "how are you today": "Phi long kumno mynta ka sngi?",
+    "where are you going": "Shano phi leit?",
+    "hello": "Khublei!",
+    "hello how are you": "Khublei, kumno phi long?",
     "i am fine": "Nga long bha.",
+    "i want to eat": "Nga kwah ban bam ja.",
+    "i want to eat food": "Nga kwah ban bam jingbam.",
     "what is your name": "Kaei ka kyrteng jong phi?",
     "thank you": "Khublei.",
     "thank you very much": "Khublei shibun.",
@@ -83,6 +91,19 @@ _CORE_EN_TO_KHA: Dict[str, str] = {
     "come here": "Wan shane.",
     "welcome": "Pdiang sngewbha.",
 }
+
+
+def _is_clean_tm_result(candidate: str) -> bool:
+    if not candidate or not candidate.strip():
+        return False
+    if '"""' in candidate or "''" in candidate or '""' in candidate:
+        return False
+    if re.search(r"%\d|%\w|https?://|<[^>]+>", candidate):
+        return False
+    # Reject unbalanced single or double CSV quote garbage
+    if candidate.count('"') % 2 != 0:
+        return False
+    return True
 
 
 def _norm_key(s: str) -> str:
@@ -233,12 +254,13 @@ class KhasiBidirectionalTranslator:
 
         try:
             cur = conn.cursor()
-            row = cur.execute(
-                f"SELECT {tgt_col} FROM pairs WHERE {src_col} = ? LIMIT 1",
+            rows = cur.execute(
+                f"SELECT {tgt_col} FROM pairs WHERE {src_col} = ? LIMIT 8",
                 (raw_key,),
-            ).fetchone()
-            if row:
-                return row[0]
+            ).fetchall()
+            for r in rows:
+                if _is_clean_tm_result(r[0]):
+                    return r[0]
 
             if not allow_fuzzy:
                 return None
