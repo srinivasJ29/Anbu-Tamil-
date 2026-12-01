@@ -118,6 +118,7 @@ class KhasiBidirectionalTranslator:
         self._ct2_translator = None
         self._ct2_sp = None
         self._ct2_lock = threading.Lock()
+        self._local = threading.local()
         self._cache: "OrderedDict[Tuple[str, str], str]" = OrderedDict()
         self._cache_lock = threading.Lock()
 
@@ -193,6 +194,25 @@ class KhasiBidirectionalTranslator:
             outputs.append(self._ct2_sp.decode(hyp).strip())
         return outputs
 
+    def _get_tm_conn(self) -> Optional[sqlite3.Connection]:
+        if not self.tm_db_path or not os.path.exists(self.tm_db_path):
+            return None
+        conn = getattr(self._local, "tm_conn", None)
+        if conn is not None:
+            return conn
+        try:
+            conn = sqlite3.connect(f"file:{self.tm_db_path}?mode=ro", uri=True, timeout=2.0)
+        except sqlite3.Error:
+            conn = sqlite3.connect(self.tm_db_path, timeout=2.0)
+        try:
+            conn.execute("PRAGMA mmap_size=67108864;")
+            conn.execute("PRAGMA cache_size=-16000;")
+            conn.execute("PRAGMA temp_store=MEMORY;")
+        except sqlite3.Error:
+            pass
+        self._local.tm_conn = conn
+        return conn
+
     def _lookup_tm(self, text: str, direction: str, allow_fuzzy: bool = True, min_sim: float = 0.78) -> Optional[str]:
         key = _ascii_fold(_norm_key(text))
         if not key:
@@ -202,7 +222,8 @@ class KhasiBidirectionalTranslator:
         if key in core_map:
             return core_map[key]
 
-        if not self.tm_db_path or not os.path.exists(self.tm_db_path):
+        conn = self._get_tm_conn()
+        if conn is None:
             return None
 
         raw_key = _norm_key(text)
@@ -210,7 +231,6 @@ class KhasiBidirectionalTranslator:
         tgt_col = "en" if direction == "kha->en" else "kha"
         src_raw_col = "kha" if direction == "kha->en" else "en"
 
-        conn = sqlite3.connect(self.tm_db_path)
         try:
             cur = conn.cursor()
             row = cur.execute(
@@ -256,8 +276,6 @@ class KhasiBidirectionalTranslator:
                 return best_tgt
         except Exception:
             return None
-        finally:
-            conn.close()
         return None
 
     def _seq2seq_translate(self, text: str, direction: str, max_length: int = 40) -> str:

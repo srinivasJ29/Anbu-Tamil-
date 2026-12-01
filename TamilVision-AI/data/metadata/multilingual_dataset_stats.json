@@ -1,0 +1,244 @@
+{
+  "generated_at": "2026-12-01T18:41:27.136599",
+  "languages_covered": 20,
+  "total_clean_unique_pairs": 313038,
+  "multilingual_tm_rows": 308288,
+  "multilingual_tm_size_mb": 169.16,
+  "khasi_new_bhasaflow_added_to_khasi_tm": 33,
+  "joint_train_bidir_rows": 228000,
+  "joint_val_bidir_rows": 4560,
+  "joint_test_bidir_rows": 3040,
+  "per_language": {
+    "ta": {
+      "clean_unique_pairs": 13616,
+      "train_pairs": 13066,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "opus-100": 5300,
+        "ai4bharat/samanantar": 6796,
+        "ncert-indic": 1214,
+        "mteb/tatoeba": 306
+      }
+    },
+    "hi": {
+      "clean_unique_pairs": 24981,
+      "train_pairs": 24431,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ai4bharat/samanantar": 6703,
+        "st/tatoeba": 4577,
+        "st/talks": 4883,
+        "opus-100": 6257,
+        "ncert-indic": 1567,
+        "mteb/tatoeba": 994
+      }
+    },
+    "te": {
+      "clean_unique_pairs": 13667,
+      "train_pairs": 13117,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ai4bharat/samanantar": 6935,
+        "opus-100": 5277,
+        "ncert-indic": 1231,
+        "mteb/tatoeba": 224
+      }
+    },
+    "ml": {
+      "clean_unique_pairs": 15409,
+      "train_pairs": 14859,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ncert-indic": 1223,
+        "ai4bharat/samanantar": 6904,
+        "opus-100": 6602,
+        "mteb/tatoeba": 680
+      }
+    },
+    "kn": {
+      "clean_unique_pairs": 14104,
+      "train_pairs": 13554,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ai4bharat/samanantar": 6932,
+        "opus-100": 5943,
+        "ncert-indic": 1229
+      }
+    },
+    "bn": {
+      "clean_unique_pairs": 15622,
+      "train_pairs": 15072,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ai4bharat/samanantar": 6846,
+        "opus-100": 6543,
+        "ncert-indic": 1236,
+        "mteb/tatoeba": 997
+      }
+    },
+    "mr": {
+      "clean_unique_pairs": 24864,
+      "train_pairs": 24314,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ai4bharat/samanantar": 6903,
+        "opus-100": 6572,
+        "st/tatoeba": 4427,
+        "st/talks": 4863,
+        "mteb/tatoeba": 923,
+        "ncert-indic": 1176
+      }
+    },
+    "gu": {
+      "clean_unique_pairs": 18762,
+      "train_pairs": 18212,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ncert-indic": 1227,
+        "opus-100": 5622,
+        "ai4bharat/samanantar": 6908,
+        "st/talks": 4854,
+        "st/tatoeba": 151
+      }
+    },
+    "pa": {
+      "clean_unique_pairs": 12765,
+      "train_pairs": 12215,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ncert-indic": 1231,
+        "ai4bharat/samanantar": 6780,
+        "opus-100": 4754
+      }
+    },
+    "ur": {
+      "clean_unique_pairs": 13918,
+      "train_pairs": 13368,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "ncert-indic": 1235,
+        "opus-100": 6013,
+        "st/talks": 4842,
+        "st/tatoeba": 860,
+        "mteb/tatoeba": 968
+      }
+    },
+    "fr": {
+      "clean_unique_pairs": 16675,
+      "train_pairs": 16125,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "opus-100": 6161,
+        "mteb/tatoeba": 996,
+        "st/talks": 4793,
+        "st/tatoeba": 4725
+      }
+    },
+    "de": {
+      "clean_unique_pairs": 16053,
+      "train_pairs": 15503,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "mteb/tatoeba": 998,
+        "st/tatoeba": 4177,
+        "st/talks": 4809,
+        "opus-100": 6069
+      }
+    },
+    "es": {
+      "clean_unique_pairs": 17267,
+      "train_pairs": 16717,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "st/talks": 4854,
+        "opus-100": 6444,
+        "st/tatoeba": 4970,
+        "mteb/tatoeba": 999
+      }
+    },
+    "ar": {
+      "clean_unique_pairs": 18439,
+      "train_pairs": 17889,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "opus-100": 6637,
+        "st/talks": 4867,
+        "mteb/tatoeba": 1000,
+        "st/tatoeba": 4722,
+        "ncert-indic": 1213
+      }
+    },
+    "ja": {
+      "clean_unique_pairs": 17082,
+      "train_pairs": 16532,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "st/talks": 4866,
+        "opus-100": 6740,
+        "st/tatoeba": 4476,
+        "mteb/tatoeba": 1000
+      }
+    },
+    "ko": {
+      "clean_unique_pairs": 16797,
+      "train_pairs": 16247,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "st/tatoeba": 4271,
+        "mteb/tatoeba": 996,
+        "st/talks": 4878,
+        "opus-100": 6652
+      }
+    },
+    "zh": {
+      "clean_unique_pairs": 12011,
+      "train_pairs": 11461,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "st/tatoeba": 4864,
+        "opus-100": 6152,
+        "mteb/tatoeba": 995
+      }
+    },
+    "ru": {
+      "clean_unique_pairs": 17055,
+      "train_pairs": 16505,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "st/tatoeba": 4928,
+        "opus-100": 6288,
+        "st/talks": 4839,
+        "mteb/tatoeba": 1000
+      }
+    },
+    "kha": {
+      "clean_unique_pairs": 13951,
+      "train_pairs": 13401,
+      "val_pairs": 300,
+      "test_pairs": 250,
+      "sources": {
+        "bhasaflow-corpus-v1": 199,
+        "bhasaflow-sample-v1": 61,
+        "khasi-hf": 13691
+      }
+    }
+  }
+}

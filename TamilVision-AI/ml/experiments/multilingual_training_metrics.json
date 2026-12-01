@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-01T19:07:52.266749",
+  "checkpoint": "D:\\TamilVision-AI-Data\\models\\multilingual_seq2seq\\best_multilingual_seq2seq.pt",
+  "checkpoint_mb": 23.68,
+  "spm_model": "D:\\TamilVision-AI-Data\\models\\multilingual_seq2seq\\multilingual_spm.model",
+  "vocab_size": 8000,
+  "parameters": 6102080,
+  "train_samples": 9500,
+  "val_samples": 1140,
+  "languages_covered": [
+    "en",
+    "ta",
+    "hi",
+    "te",
+    "ml",
+    "kn",
+    "bn",
+    "mr",
+    "gu",
+    "pa",
+    "ur",
+    "fr",
+    "de",
+    "es",
+    "ar",
+    "ja",
+    "ko",
+    "zh",
+    "ru",
+    "kha"
+  ],
+  "best_val_loss": 4.8567,
+  "training_seconds": 716.0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.6773,
+      "val_loss": 5.3004,
+      "sec": 127.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.0216,
+      "val_loss": 5.0215,
+      "sec": 157.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.5755,
+      "val_loss": 4.8943,
+      "sec": 168.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.2523,
+      "val_loss": 4.8567,
+      "sec": 262.1
+    }
+  ]
+}

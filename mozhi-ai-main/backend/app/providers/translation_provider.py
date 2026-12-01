@@ -1,7 +1,9 @@
 import asyncio
+from collections import OrderedDict
 import json
 import logging
 import re
+import threading
 from abc import ABC, abstractmethod
 from typing import Optional, Tuple
 
@@ -533,7 +535,80 @@ class KhasiTrainedProvider(TranslationProvider):
         raise ProviderError("Trained Khasi model supports kha <-> en pairs", self.name, retryable=False)
 
 
+class MultilingualTrainedProvider(TranslationProvider):
+    """Joint 20-language Translation Memory (308k+ multi-source pairs) & trained Seq2Seq provider."""
+
+    _translator = None
+
+    def __init__(self, mode: str = "neural"):
+        # mode='tm_fastpath': exact high-precision (priority=1) TM lookup (<1ms)
+        # mode='neural': full 308k-pair TM + trained 20-language Seq2Seq Transformer
+        self.mode = mode
+        self.name = "multilingual_tm" if mode == "tm_fastpath" else "multilingual_trained"
+
+    @classmethod
+    def get_translator(cls):
+        if cls._translator is None:
+            import os
+            import sys
+
+            candidates = [
+                os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "TamilVision-AI")),
+                os.path.abspath(os.path.join(os.getcwd(), "TamilVision-AI")),
+                os.path.abspath(os.path.join(os.getcwd(), "..", "TamilVision-AI")),
+            ]
+            for c in candidates:
+                if os.path.exists(c) and c not in sys.path:
+                    sys.path.insert(0, c)
+
+            from ml.translation.inference.multilingual_translator import MultilingualTranslator
+
+            inst = MultilingualTranslator(device="cpu")
+            if inst.is_ready():
+                cls._translator = inst
+        return cls._translator
+
+    async def translate(
+        self,
+        text: str,
+        source_language: str,
+        target_language: str,
+        style: str = "Natural",
+    ) -> Tuple[str, str]:
+        src = (source_language or "auto").lower()
+        tgt = (target_language or "en").lower()
+        if src == "auto":
+            from app.services.translation.language_detector import detect_language_local
+            src = detect_language_local(text).detected_language
+        if src == tgt:
+            return text.strip(), src
+
+        translator = self.get_translator()
+        if translator is None:
+            raise ProviderError("Multilingual trained artifacts not available", self.name, retryable=False)
+
+        if self.mode == "tm_fastpath":
+            hit = await asyncio.to_thread(translator.lookup_tm, text, src, tgt, True)
+            if hit and hit[0].strip():
+                return hit[0].strip(), src
+            raise ProviderError("No high-precision TM exact match", self.name, retryable=False)
+
+        try:
+            res = await asyncio.to_thread(translator.translate, text, src, tgt, 44, True)
+            out = (res or {}).get("translated_text", "").strip()
+            if out and out != text.strip():
+                return out, src
+        except Exception as exc:
+            raise ProviderError(f"Multilingual trained inference error: {exc}", self.name, retryable=False)
+
+        raise ProviderError("Multilingual trained provider produced no translation", self.name, retryable=False)
+
+
 class TranslationRouter:
+    _route_cache: "OrderedDict[Tuple[Tuple[str, ...], str, str, str, str], Tuple[str, str, str]]" = OrderedDict()
+    _route_cache_lock = threading.Lock()
+    _route_cache_max = 2048
+
     def __init__(self):
         settings = get_settings()
         self.providers: list[TranslationProvider] = []
@@ -547,9 +622,13 @@ class TranslationRouter:
         self.providers.append(KhasiTrainedProvider())
         # Classical Thirukkural exact/fuzzy match (instant, 0ms)
         self.providers.append(LocalTamilVisionProvider(mode="thirukkural"))
+        # High-precision Tatoeba/NCERT exact Translation Memory (<1ms across 20 languages)
+        self.providers.append(MultilingualTrainedProvider(mode="tm_fastpath"))
         # High-accuracy offline NLLB-200 CT2 INT8 (all 19 languages, zero spam)
         from app.providers.nllb_provider import NLLBLocalProvider
         self.providers.append(NLLBLocalProvider())
+        # Joint 20-language trained Seq2Seq Transformer + 308k-pair TM offline fallback
+        self.providers.append(MultilingualTrainedProvider(mode="neural"))
         # Universal free translation provider fallback
         self.providers.append(FreeUniversalTranslationProvider())
         # Offline local Tamil Seq2Seq Transformer fallback
@@ -579,6 +658,19 @@ class TranslationRouter:
         if effective_source == effective_target:
             return text.strip(), effective_source, "passthrough"
 
+        cache_key = (
+            tuple(p.name for p in self.providers),
+            effective_source,
+            effective_target,
+            style,
+            text.strip(),
+        )
+        with self._route_cache_lock:
+            cached = self._route_cache.get(cache_key)
+            if cached is not None:
+                self._route_cache.move_to_end(cache_key)
+                return cached
+
         last_error: Optional[Exception] = None
         for provider in self.providers:
             for attempt in range(2):
@@ -589,7 +681,12 @@ class TranslationRouter:
                         target_language=effective_target,
                         style=style,
                     )
-                    return translated, detected, provider.name
+                    res = (translated, detected, provider.name)
+                    with self._route_cache_lock:
+                        self._route_cache[cache_key] = res
+                        if len(self._route_cache) > self._route_cache_max:
+                            self._route_cache.popitem(last=False)
+                    return res
                 except ProviderError as err:
                     last_error = err
                     if not err.retryable:
@@ -601,3 +698,16 @@ class TranslationRouter:
             "router",
             retryable=False,
         )
+
+
+_singleton_router: Optional[TranslationRouter] = None
+_router_init_lock = threading.Lock()
+
+
+def get_translation_router() -> TranslationRouter:
+    global _singleton_router
+    if _singleton_router is None:
+        with _router_init_lock:
+            if _singleton_router is None:
+                _singleton_router = TranslationRouter()
+    return _singleton_router

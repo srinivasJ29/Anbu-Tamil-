@@ -41,32 +41,43 @@ def main():
         os.path.join(RAW_DIR, "user10383_small_test.parquet"),
     ]
 
-    seen = set()
     rows = []
+    seen = set()
+
+    def _add_pair(en_raw, kha_raw):
+        if en_raw is None or kha_raw is None:
+            return
+        en = norm_display(en_raw)
+        kha = norm_display(kha_raw)
+        if not en or not kha or en.lower() == kha.lower():
+            return
+        if NOISE_RE.search(en) or NOISE_RE.search(kha):
+            return
+        ek = norm_key(en)
+        kk = norm_key(kha)
+        if not ek or not kk:
+            return
+        pair_key = (ek, kk)
+        if pair_key in seen:
+            return
+        seen.add(pair_key)
+        rows.append((en, kha, ek, kk))
+
     for fpath in files:
         if not os.path.exists(fpath):
             continue
         table = pq.read_table(fpath, columns=["en", "kha"])
-        en_col = table["en"].to_pylist()
-        kha_col = table["kha"].to_pylist()
-        for en_raw, kha_raw in zip(en_col, kha_col):
-            if en_raw is None or kha_raw is None:
-                continue
-            en = norm_display(en_raw)
-            kha = norm_display(kha_raw)
-            if not en or not kha or en.lower() == kha.lower():
-                continue
-            if NOISE_RE.search(en) or NOISE_RE.search(kha):
-                continue
-            ek = norm_key(en)
-            kk = norm_key(kha)
-            if not ek or not kk:
-                continue
-            pair_key = (ek, kk)
-            if pair_key in seen:
-                continue
-            seen.add(pair_key)
-            rows.append((en, kha, ek, kk))
+        for en_raw, kha_raw in zip(table["en"].to_pylist(), table["kha"].to_pylist()):
+            _add_pair(en_raw, kha_raw)
+
+    import csv
+    for csv_name in ("bhasaflow_corpus_v1.csv", "bhasaflow_sample_v1.csv"):
+        cpath = os.path.join(RAW_DIR, csv_name)
+        if not os.path.exists(cpath):
+            continue
+        with open(cpath, "r", encoding="utf-8", errors="ignore") as f:
+            for rec in csv.DictReader(f):
+                _add_pair(rec.get("english_text"), rec.get("khasi_text"))
 
     print(f"Collected {len(rows):,} clean unique Khasi-English pairs in {time.perf_counter() - t0:.1f}s")
 

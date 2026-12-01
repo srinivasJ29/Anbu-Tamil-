@@ -1,0 +1,383 @@
+{
+  "generated_at": "2026-12-01T19:15:05.468284",
+  "total_eval_directions": 228,
+  "overall_trained_seq2seq": {
+    "num_samples": 228,
+    "sacrebleu": 0.18,
+    "chrf2": 7.67,
+    "token_overlap_f1": 3.98,
+    "mean_latency_ms": 218.2,
+    "total_inference_time_s": 49.75
+  },
+  "overall_hybrid_neural": {
+    "num_samples": 228,
+    "sacrebleu": 28.11,
+    "chrf2": 49.29,
+    "token_overlap_f1": 46.77,
+    "mean_latency_ms": 1359.59,
+    "total_inference_time_s": 309.99
+  },
+  "per_language": {
+    "ta": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 1.14,
+        "chrf2": 8.86,
+        "token_overlap_f1": 4.97,
+        "mean_latency_ms": 966.39,
+        "total_inference_time_s": 11.6
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 26.55,
+        "chrf2": 50.53,
+        "token_overlap_f1": 36.23,
+        "mean_latency_ms": 1899.0,
+        "total_inference_time_s": 22.79
+      }
+    },
+    "hi": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.36,
+        "chrf2": 8.08,
+        "token_overlap_f1": 3.99,
+        "mean_latency_ms": 273.38,
+        "total_inference_time_s": 3.28
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 12.31,
+        "chrf2": 39.59,
+        "token_overlap_f1": 48.31,
+        "mean_latency_ms": 1846.67,
+        "total_inference_time_s": 22.16
+      }
+    },
+    "te": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.59,
+        "chrf2": 7.35,
+        "token_overlap_f1": 3.54,
+        "mean_latency_ms": 265.34,
+        "total_inference_time_s": 3.18
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 25.42,
+        "chrf2": 52.17,
+        "token_overlap_f1": 45.69,
+        "mean_latency_ms": 1738.66,
+        "total_inference_time_s": 20.86
+      }
+    },
+    "ml": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.71,
+        "chrf2": 8.13,
+        "token_overlap_f1": 1.95,
+        "mean_latency_ms": 215.24,
+        "total_inference_time_s": 2.58
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 18.44,
+        "chrf2": 43.53,
+        "token_overlap_f1": 34.75,
+        "mean_latency_ms": 1284.54,
+        "total_inference_time_s": 15.41
+      }
+    },
+    "kn": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.67,
+        "chrf2": 6.44,
+        "token_overlap_f1": 5.6,
+        "mean_latency_ms": 274.98,
+        "total_inference_time_s": 3.3
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 11.14,
+        "chrf2": 50.33,
+        "token_overlap_f1": 47.05,
+        "mean_latency_ms": 1415.79,
+        "total_inference_time_s": 16.99
+      }
+    },
+    "bn": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.87,
+        "chrf2": 7.85,
+        "token_overlap_f1": 3.41,
+        "mean_latency_ms": 333.96,
+        "total_inference_time_s": 4.01
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 12.16,
+        "chrf2": 37.88,
+        "token_overlap_f1": 34.29,
+        "mean_latency_ms": 1410.89,
+        "total_inference_time_s": 16.93
+      }
+    },
+    "mr": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 2.0,
+        "chrf2": 8.78,
+        "token_overlap_f1": 3.94,
+        "mean_latency_ms": 114.66,
+        "total_inference_time_s": 1.38
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 16.19,
+        "chrf2": 38.55,
+        "token_overlap_f1": 38.33,
+        "mean_latency_ms": 880.94,
+        "total_inference_time_s": 10.57
+      }
+    },
+    "gu": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.4,
+        "chrf2": 6.33,
+        "token_overlap_f1": 2.83,
+        "mean_latency_ms": 142.01,
+        "total_inference_time_s": 1.7
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 21.3,
+        "chrf2": 45.63,
+        "token_overlap_f1": 51.38,
+        "mean_latency_ms": 1277.07,
+        "total_inference_time_s": 15.32
+      }
+    },
+    "pa": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.83,
+        "chrf2": 5.48,
+        "token_overlap_f1": 0.93,
+        "mean_latency_ms": 130.43,
+        "total_inference_time_s": 1.57
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 6.19,
+        "chrf2": 30.66,
+        "token_overlap_f1": 22.91,
+        "mean_latency_ms": 890.53,
+        "total_inference_time_s": 10.69
+      }
+    },
+    "ur": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.47,
+        "chrf2": 8.63,
+        "token_overlap_f1": 10.31,
+        "mean_latency_ms": 297.54,
+        "total_inference_time_s": 3.57
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 21.97,
+        "chrf2": 48.64,
+        "token_overlap_f1": 55.66,
+        "mean_latency_ms": 2459.64,
+        "total_inference_time_s": 29.52
+      }
+    },
+    "fr": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.31,
+        "chrf2": 7.44,
+        "token_overlap_f1": 2.9,
+        "mean_latency_ms": 183.27,
+        "total_inference_time_s": 2.2
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 51.71,
+        "chrf2": 67.07,
+        "token_overlap_f1": 65.72,
+        "mean_latency_ms": 1788.19,
+        "total_inference_time_s": 21.46
+      }
+    },
+    "de": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.68,
+        "chrf2": 8.64,
+        "token_overlap_f1": 6.28,
+        "mean_latency_ms": 115.61,
+        "total_inference_time_s": 1.39
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 31.58,
+        "chrf2": 56.12,
+        "token_overlap_f1": 55.36,
+        "mean_latency_ms": 1355.16,
+        "total_inference_time_s": 16.26
+      }
+    },
+    "es": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.95,
+        "chrf2": 9.09,
+        "token_overlap_f1": 7.23,
+        "mean_latency_ms": 95.9,
+        "total_inference_time_s": 1.15
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 62.89,
+        "chrf2": 70.69,
+        "token_overlap_f1": 70.39,
+        "mean_latency_ms": 1141.59,
+        "total_inference_time_s": 13.7
+      }
+    },
+    "ar": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.67,
+        "chrf2": 6.83,
+        "token_overlap_f1": 2.7,
+        "mean_latency_ms": 160.62,
+        "total_inference_time_s": 1.93
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 31.14,
+        "chrf2": 49.53,
+        "token_overlap_f1": 55.72,
+        "mean_latency_ms": 1486.74,
+        "total_inference_time_s": 17.84
+      }
+    },
+    "ja": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.81,
+        "chrf2": 6.67,
+        "token_overlap_f1": 2.38,
+        "mean_latency_ms": 143.32,
+        "total_inference_time_s": 1.72
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 18.89,
+        "chrf2": 33.59,
+        "token_overlap_f1": 20.1,
+        "mean_latency_ms": 1198.7,
+        "total_inference_time_s": 14.38
+      }
+    },
+    "ko": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 0.6,
+        "chrf2": 6.15,
+        "token_overlap_f1": 2.38,
+        "mean_latency_ms": 128.51,
+        "total_inference_time_s": 1.54
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 5.45,
+        "chrf2": 23.81,
+        "token_overlap_f1": 29.5,
+        "mean_latency_ms": 979.06,
+        "total_inference_time_s": 11.75
+      }
+    },
+    "zh": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 1.27,
+        "chrf2": 6.1,
+        "token_overlap_f1": 0.62,
+        "mean_latency_ms": 97.71,
+        "total_inference_time_s": 1.17
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 24.16,
+        "chrf2": 42.41,
+        "token_overlap_f1": 28.17,
+        "mean_latency_ms": 1010.67,
+        "total_inference_time_s": 12.13
+      }
+    },
+    "ru": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 1.76,
+        "chrf2": 8.87,
+        "token_overlap_f1": 2.26,
+        "mean_latency_ms": 101.12,
+        "total_inference_time_s": 1.21
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 37.35,
+        "chrf2": 52.54,
+        "token_overlap_f1": 53.97,
+        "mean_latency_ms": 856.13,
+        "total_inference_time_s": 10.27
+      }
+    },
+    "kha": {
+      "samples": 12,
+      "trained_seq2seq": {
+        "num_samples": 12,
+        "sacrebleu": 1.43,
+        "chrf2": 8.86,
+        "token_overlap_f1": 7.41,
+        "mean_latency_ms": 105.71,
+        "total_inference_time_s": 1.27
+      },
+      "hybrid_neural": {
+        "num_samples": 12,
+        "sacrebleu": 93.54,
+        "chrf2": 97.24,
+        "token_overlap_f1": 95.0,
+        "mean_latency_ms": 912.26,
+        "total_inference_time_s": 10.95
+      }
+    }
+  }
+}

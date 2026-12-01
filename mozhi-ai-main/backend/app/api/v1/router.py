@@ -30,7 +30,7 @@ from app.core.database import SessionLocal, get_db
 from app.core.languages import get_languages_for_provider
 from app.core.security import get_current_user_optional, read_validated_upload
 from app.models.db_models import ProcessingJob, Translation, User, UserSetting
-from app.providers.translation_provider import ProviderError, TranslationRouter
+from app.providers.translation_provider import ProviderError, TranslationRouter, get_translation_router
 from app.schemas.translation import (
     DetectLanguageRequest,
     DetectLanguageResponse,
@@ -118,7 +118,7 @@ async def translate_text(
     if source_lang == "auto":
         source_lang = local_detect.detected_language
 
-    translation_router = TranslationRouter()
+    translation_router = get_translation_router()
     try:
         translated, detected, provider = await translation_router.translate(
             text=payload.text,
@@ -213,7 +213,7 @@ async def translate_image(
         detected = "ta"
         trans_provider = "thirukkural_literary_db"
     else:
-        translation_router = TranslationRouter()
+        translation_router = get_translation_router()
         detected = source_language
         try:
             translated, detected, trans_provider = await translation_router.translate(
@@ -289,7 +289,7 @@ async def translate_audio(
     except ProviderError as err:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(err))
 
-    translation_router = TranslationRouter()
+    translation_router = get_translation_router()
     try:
         translated, detected_final, trans_provider = await translation_router.translate(
             text=transcript,
@@ -371,7 +371,7 @@ async def _process_document_job(
         job.status_message = f"Translating {page_count} page(s)..."
         db.commit()
 
-        translation_router = TranslationRouter()
+        translation_router = get_translation_router()
         translated, detected, provider = await translation_router.translate(
             text=extracted_text,
             source_language=source_language,
@@ -470,7 +470,7 @@ async def translate_video(
     except ProviderError as err:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(err))
 
-    translation_router = TranslationRouter()
+    translation_router = get_translation_router()
     try:
         translated, detected_final, trans_provider = await translation_router.translate(
             text=transcript,
@@ -546,7 +546,7 @@ async def translate_website(
     title = article.get("title") or ""
     combined = f"# {title}\n\n{content}" if title else content
 
-    translation_router = TranslationRouter()
+    translation_router = get_translation_router()
     try:
         translated, detected, provider = await translation_router.translate(
             text=combined[:30000],
@@ -732,7 +732,7 @@ async def update_user_settings(
 @router.websocket("/live/translate")
 async def live_translate_ws(websocket: WebSocket):
     await websocket.accept()
-    translation_router = TranslationRouter()
+    translation_router = get_translation_router()
     try:
         while True:
             data = await websocket.receive_json()
@@ -1180,7 +1180,7 @@ async def tamilvision_khasi_translate(payload: TextTranslateRequest):
             style=payload.style,
         )
     except ProviderError:
-        translation_router = TranslationRouter()
+        translation_router = get_translation_router()
         try:
             translated, detected, provider_used = await translation_router.translate(
                 text=payload.text,

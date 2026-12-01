@@ -49,10 +49,13 @@ async def lifespan(app: FastAPI):
         except Exception:
             pass
         try:
-            from app.providers.translation_provider import KhasiTrainedProvider
+            from app.providers.translation_provider import KhasiTrainedProvider, MultilingualTrainedProvider
             tr = KhasiTrainedProvider.get_translator()
             if tr is not None:
                 tr._ensure_khasi_nllb()
+            mtr = MultilingualTrainedProvider.get_translator()
+            if mtr is not None:
+                mtr._ensure_neural()
         except Exception:
             pass
 
