@@ -86,6 +86,9 @@ export async function requestJson<T>(
       clearTimeout(timeoutId);
 
       if (err instanceof DOMException && err.name === 'AbortError') {
+        if (fetchInit.signal?.aborted) {
+          throw err;
+        }
         throw new TimeoutError(timeoutMs);
       }
 

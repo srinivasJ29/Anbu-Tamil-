@@ -10,15 +10,15 @@ This evaluation report measures the stability, latency distribution, throughput,
 - **Concurrent Workers**: 3
 - **Total Requests**: 9
 - **Success Rate**: **100.0%**
-- **Throughput**: **0.56 Queries / Second**
+- **Throughput**: **3.66 Queries / Second**
 
 ### Latency Percentiles (End-to-End Image OCR + Translation Pipeline)
 
 | Percentile | Latency (ms) | Description |
 |---|---|---|
-| **p50 (Median)** | **3799.81 ms** | Typical document processing speed |
-| **p90** | **8220.83 ms** | High-load latency upper bound |
-| **p95** | **8220.83 ms** | Tail latency during heavy CPU utilization |
+| **p50 (Median)** | **717.36 ms** | Typical document processing speed |
+| **p90** | **960.86 ms** | High-load latency upper bound |
+| **p95** | **960.86 ms** | Tail latency during heavy CPU utilization |
 
 ---
 

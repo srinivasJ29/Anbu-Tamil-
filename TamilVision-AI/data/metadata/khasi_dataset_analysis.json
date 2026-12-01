@@ -1,0 +1,458 @@
+{
+  "datasets": [
+    {
+      "file": "damerajee_khasi_datasets.csv",
+      "type": "monolingual_or_custom",
+      "columns": [
+        "id",
+        "text"
+      ],
+      "total_rows": 8393,
+      "nulls": {
+        "id": 0,
+        "text": 0
+      },
+      "samples": [
+        {
+          "id": "ee4e2d9b-ec11-4cb0-973f-1cf066f5a407",
+          "text": "Search Ka jingïathuhkhana shaphang ka jingpynlong  kaba mynnyngkong, haba U Blei u la thaw ïa ka pyrthei, ka pyrthei ka long kaba khlem dur "
+        },
+        {
+          "id": "87080f6f-3dce-4175-8e9f-0605c09d3b05",
+          "text": "Ha kaba mynnyngkong, haba U Blei u la thaw ïa ka pyrthei, ka pyrthei ka long kaba khlem dur bad kaba suda."
+        },
+        {
+          "id": "41569544-ee54-4101-bc2d-3ef2a27a46ac",
+          "text": "duriaw kaba khih phaloh kaba tap ïa kiei kiei baroh ka la shah tyllep ha ka jingdum ïong ngit, bad U Mynsiem U Blei u khih halor ki um."
+        }
+      ]
+    },
+    {
+      "file": "damerajee_khasi_essays.csv",
+      "type": "monolingual_or_custom",
+      "columns": [
+        "text"
+      ],
+      "total_rows": 3539,
+      "nulls": {
+        "text": 0
+      },
+      "samples": [
+        {
+          "text": "Ki Essay ki long ka bynta ha donkam shibun ha school\n"
+        },
+        {
+          "text": "ka Course jingpule ia kano kano ka Language lane \n"
+        },
+        {
+          "text": "ka jingpule ia la ka jong ka ktien bad ia ka thoh ka \n"
+        }
+      ]
+    },
+    {
+      "file": "user10383_large_test.parquet",
+      "type": "parallel_en_kha",
+      "total_rows": 101838,
+      "nulls": {
+        "en": 0,
+        "kha": 0
+      },
+      "empty_rows": 0,
+      "identical_en_kha_rows": 10,
+      "punct_or_digit_only_rows": 11,
+      "exact_duplicate_rows": 0,
+      "clean_unique_valid_pairs": 101550,
+      "clean_yield_pct": 99.72,
+      "en_words_stats": {
+        "mean": 13.22,
+        "p50": 11.0,
+        "p95": 28.0
+      },
+      "kha_words_stats": {
+        "mean": 18.14,
+        "p50": 15.0,
+        "p95": 39.0
+      },
+      "khasi_diacritics": {
+        "rows_with_i_diaeresis": 4163,
+        "pct_with_i_diaeresis": 4.09,
+        "rows_with_n_tilde": 801,
+        "pct_with_n_tilde": 0.79
+      },
+      "top_20_khasi_tokens": [
+        [
+          "ka",
+          107229
+        ],
+        [
+          "ki",
+          49807
+        ],
+        [
+          "u",
+          38583
+        ],
+        [
+          "la",
+          36007
+        ],
+        [
+          "ia",
+          34123
+        ],
+        [
+          "ha",
+          23786
+        ],
+        [
+          "jong",
+          23777
+        ],
+        [
+          "bad",
+          17431
+        ],
+        [
+          "kaba",
+          16304
+        ],
+        [
+          "ban",
+          15388
+        ],
+        [
+          "ba",
+          13485
+        ],
+        [
+          "long",
+          7681
+        ],
+        [
+          "na",
+          7018
+        ],
+        [
+          "kiba",
+          6881
+        ],
+        [
+          "don",
+          6863
+        ],
+        [
+          "kane",
+          6468
+        ],
+        [
+          "dei",
+          5416
+        ],
+        [
+          "da",
+          4750
+        ],
+        [
+          "nga",
+          4710
+        ],
+        [
+          "kam",
+          4534
+        ]
+      ],
+      "clean_samples": [
+        {
+          "en": "Mike Brearley , the captain Botham had replaced , resumed the reins for the third Test , at Headingley .",
+          "kha": "U Mike Brearley uba dei u kapten uba la bujli da u Botham u la shimti biang ïa ka jingsynshar na ka bynta ka Test kaba lai , ha Headingley ."
+        },
+        {
+          "en": "CBI probe into charges against CM sought",
+          "kha": "Ka jingtohkit jong ka CBI ia ki jingkynnoh pyrshah ia u CM la wad"
+        },
+        {
+          "en": "However , the transactions between the parties always start after the agreement and the period of limitation cannot be counted from the date of the agreement .",
+          "kha": "Hynrei ki jingpyniaid hapdeng ki arliang mamla ki sdang beit hadien ka jingiateh bad ia ka por ba la buh por ym lah ban khein naduh ka tarik ba la iateh ."
+        },
+        {
+          "en": "Shah Rukh Khan has become the first Indian to own 2020 Hyundai Creta .",
+          "kha": "U Shah Rukh Khan u la long u nong India uba nyngkong eh ban ioh ia ka 2020 Hyundai Creta ."
+        },
+        {
+          "en": "However , your positivity will help overcome all those challenges .",
+          "kha": "Hynrei ka jinglong babha jong phi kan iarap ban jop ia kita ki jingeh baroh ."
+        }
+      ]
+    },
+    {
+      "file": "user10383_small_test.parquet",
+      "type": "parallel_en_kha",
+      "total_rows": 35241,
+      "nulls": {
+        "en": 0,
+        "kha": 0
+      },
+      "empty_rows": 0,
+      "identical_en_kha_rows": 547,
+      "punct_or_digit_only_rows": 21,
+      "exact_duplicate_rows": 0,
+      "clean_unique_valid_pairs": 33214,
+      "clean_yield_pct": 94.25,
+      "en_words_stats": {
+        "mean": 3.29,
+        "p50": 4.0,
+        "p95": 4.0
+      },
+      "kha_words_stats": {
+        "mean": 5.05,
+        "p50": 5.0,
+        "p95": 9.0
+      },
+      "khasi_diacritics": {
+        "rows_with_i_diaeresis": 64,
+        "pct_with_i_diaeresis": 0.18,
+        "rows_with_n_tilde": 55,
+        "pct_with_n_tilde": 0.16
+      },
+      "top_20_khasi_tokens": [
+        [
+          "ka",
+          22597
+        ],
+        [
+          "ki",
+          11279
+        ],
+        [
+          "ia",
+          5939
+        ],
+        [
+          "la",
+          5708
+        ],
+        [
+          "u",
+          5097
+        ],
+        [
+          "kaba",
+          3480
+        ],
+        [
+          "long",
+          2934
+        ],
+        [
+          "jong",
+          2692
+        ],
+        [
+          "ha",
+          2006
+        ],
+        [
+          "ba",
+          1958
+        ],
+        [
+          "don",
+          1948
+        ],
+        [
+          "ban",
+          1840
+        ],
+        [
+          "kiba",
+          1404
+        ],
+        [
+          "nga",
+          1385
+        ],
+        [
+          "dei",
+          1324
+        ],
+        [
+          "kane",
+          1307
+        ],
+        [
+          "bad",
+          1294
+        ],
+        [
+          "kata",
+          1109
+        ],
+        [
+          "ym",
+          1045
+        ],
+        [
+          "kam",
+          899
+        ]
+      ],
+      "clean_samples": [
+        {
+          "en": "would you know?",
+          "kha": "phi tip?"
+        },
+        {
+          "en": "Breast enlargement",
+          "kha": "Ka jingpynheh ia ki shyieng"
+        },
+        {
+          "en": "Him: Yes",
+          "kha": "U: Hooid"
+        },
+        {
+          "en": "You prepare yourself.",
+          "kha": "U pynkhreh ia lade."
+        },
+        {
+          "en": "Edited video.",
+          "kha": "Ka video ba la buh."
+        }
+      ]
+    },
+    {
+      "file": "user10383_small_train.parquet",
+      "type": "parallel_en_kha",
+      "total_rows": 431337,
+      "nulls": {
+        "en": 0,
+        "kha": 1
+      },
+      "empty_rows": 0,
+      "identical_en_kha_rows": 8468,
+      "punct_or_digit_only_rows": 270,
+      "exact_duplicate_rows": 0,
+      "clean_unique_valid_pairs": 405888,
+      "clean_yield_pct": 94.1,
+      "en_words_stats": {
+        "mean": 3.26,
+        "p50": 3.0,
+        "p95": 4.0
+      },
+      "kha_words_stats": {
+        "mean": 5.04,
+        "p50": 5.0,
+        "p95": 9.0
+      },
+      "khasi_diacritics": {
+        "rows_with_i_diaeresis": 988,
+        "pct_with_i_diaeresis": 0.23,
+        "rows_with_n_tilde": 553,
+        "pct_with_n_tilde": 0.13
+      },
+      "top_20_khasi_tokens": [
+        [
+          "ka",
+          35241
+        ],
+        [
+          "ki",
+          16076
+        ],
+        [
+          "ia",
+          8654
+        ],
+        [
+          "u",
+          7603
+        ],
+        [
+          "la",
+          7500
+        ],
+        [
+          "kaba",
+          5343
+        ],
+        [
+          "jong",
+          4171
+        ],
+        [
+          "long",
+          3905
+        ],
+        [
+          "ba",
+          3140
+        ],
+        [
+          "ha",
+          3005
+        ],
+        [
+          "ban",
+          2548
+        ],
+        [
+          "don",
+          2444
+        ],
+        [
+          "nga",
+          2104
+        ],
+        [
+          "bad",
+          2023
+        ],
+        [
+          "kiba",
+          1977
+        ],
+        [
+          "dei",
+          1674
+        ],
+        [
+          "kane",
+          1433
+        ],
+        [
+          "ym",
+          1295
+        ],
+        [
+          "kata",
+          1252
+        ],
+        [
+          "kam",
+          1198
+        ]
+      ],
+      "clean_samples": [
+        {
+          "en": "Malda (WB), April 11",
+          "kha": "Malda (WB), 11."
+        },
+        {
+          "en": "(Thread %1)",
+          "kha": "(Thd %1) ."
+        },
+        {
+          "en": "paramera (parameres)",
+          "kha": "parara (paralok) ."
+        },
+        {
+          "en": "Peace at Last!",
+          "kha": "Ka jingsuk ha kaba kut!"
+        },
+        {
+          "en": "What are your plans",
+          "kha": "Kiei ki jingthmu jong phi"
+        }
+      ]
+    }
+  ]
+}

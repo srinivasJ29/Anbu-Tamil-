@@ -1,0 +1,9 @@
+{
+  "train_parallel_pairs": 18000,
+  "train_bidirectional_examples": 36000,
+  "val_parallel_pairs": 2000,
+  "test_parallel_pairs": 2000,
+  "tokenizer_vocab_size": 3200,
+  "tokenizer_path": "C:\\Users\\srini\\OneDrive\\Desktop\\anbu final\\Anbu-Tamil\\TamilVision-AI\\ml\\checkpoints\\translation\\khasi\\khasi_bpe_tokenizer.json",
+  "processed_dir": "D:\\TamilVision-AI-Data\\khasi\\processed"
+}

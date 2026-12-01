@@ -25,7 +25,7 @@ export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }
         <div className="flex items-center gap-3">
           <div
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#111111] p-1 shadow-sm ring-1 ring-white/15"
-            title="Anbu Tamil - Tamil-First AI"
+            title="Anbu Tamil (அன்பு தமிழ்) · TamilVision"
           >
             <picture>
               <source srcSet="/brand-logo.jpg" type="image/jpeg" />
@@ -39,11 +39,16 @@ export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }
             </picture>
           </div>
           <div>
-            <strong className="text-base font-bold tracking-tight text-[var(--ink)] block leading-tight">
-              {appName || 'Anbu Tamil'}
-            </strong>
+            <div className="flex items-center gap-1.5">
+              <strong className="text-base font-bold tracking-tight text-[var(--ink)] block leading-tight">
+                {appName || 'Anbu Tamil'}
+              </strong>
+              <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                · TamilVision
+              </span>
+            </div>
             <small className="text-[10px] uppercase tracking-widest text-[var(--steel)] font-semibold block">
-              TAMIL-FIRST AI
+              TAMIL-FIRST LANGUAGE PLATFORM
             </small>
           </div>
         </div>
@@ -61,10 +66,10 @@ export function Header({ onOpenSettings, onOpenTelemetry, onOpenCommandPalette }
                 key={m.id}
                 type="button"
                 onClick={() => setActiveMode(m.id)}
-                className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all ${
+                className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-all ${
                   active
-                    ? 'bg-[var(--ink)] text-[var(--bg)] shadow-xs'
-                    : 'text-[var(--steel)] hover:text-[var(--ink)]'
+                    ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm shadow-orange-500/25'
+                    : 'text-[var(--steel)] hover:text-amber-600 hover:bg-amber-500/10'
                 }`}
                 aria-pressed={active}
               >

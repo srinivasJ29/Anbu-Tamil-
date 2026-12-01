@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T09:32:01.506057",
+  "timestamp": "2026-11-30T21:30:36.973854",
   "environment": {
     "os": "Windows 11",
     "cpu": "Intel Core i5-1135G7",
@@ -10,10 +10,10 @@
     "total_requests": 9,
     "concurrency": 3,
     "success_rate_pct": 100.0,
-    "throughput_qps": 0.56,
-    "latency_p50_ms": 3799.81,
-    "latency_p90_ms": 8220.83,
-    "latency_p95_ms": 8220.83
+    "throughput_qps": 3.66,
+    "latency_p50_ms": 717.36,
+    "latency_p90_ms": 960.86,
+    "latency_p95_ms": 960.86
   },
   "edge_case_results": {
     "blank_image": {

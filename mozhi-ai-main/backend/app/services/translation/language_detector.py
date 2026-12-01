@@ -27,6 +27,18 @@ TANGLISH_MARKERS = {
     "kalyanam", "veedu", "kaasu", "neram", "valakkam", "nandri", "innum",
 }
 
+KHASI_MARKERS = {
+    "ka", "ki", "jong", "kaba", "kiba", "nga", "phi", "ym", "hynrei",
+    "kumno", "khublei", "shaphang", "jinglong", "pyrthei", "baroh",
+    "ïa", "jingïathuh", "kyrteng", "sngew", "kane", "kata", "dei",
+    "na", "iing", "shnong", "mynta", "bha", "blei", "khasi",
+}
+
+STRONG_KHASI_MARKERS = {
+    "khublei", "kumno", "jingïathuh", "jinglong", "pyrthei", "shaphang",
+    "hynrei", "kiba", "kaba", "iing", "shnong", "mynta", "khasi",
+}
+
 
 def detect_language_local(text: str) -> DetectLanguageResponse:
     if not text or not text.strip():
@@ -107,6 +119,24 @@ def detect_language_local(text: str) -> DetectLanguageResponse:
             is_mixed=True,
             detected_scripts=["Latin"],
             is_tanglish=True,
+        )
+
+    # Check for Khasi (Latin script + optional ï/ñ diacritics)
+    khasi_words = set(re.findall(r"[a-zA-Z\u00C0-\u024F]+", text.lower()))
+    khasi_hits = khasi_words.intersection(KHASI_MARKERS)
+    has_khasi_diacritic = bool(re.search(r"[ïÏñÑ]", text))
+    has_jing_prefix = any(w.startswith("jing") and len(w) >= 6 for w in khasi_words)
+    if (
+        len(khasi_hits) >= 2
+        or (len(khasi_hits) >= 1 and (has_khasi_diacritic or has_jing_prefix or bool(khasi_hits.intersection(STRONG_KHASI_MARKERS))))
+    ):
+        return DetectLanguageResponse(
+            detected_language="kha",
+            language_name="Khasi",
+            confidence=0.90 if len(khasi_hits) >= 2 or has_khasi_diacritic else 0.80,
+            is_mixed=False,
+            detected_scripts=["Latin"],
+            is_tanglish=False,
         )
 
     return DetectLanguageResponse(

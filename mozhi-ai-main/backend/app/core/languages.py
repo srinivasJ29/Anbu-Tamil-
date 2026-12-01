@@ -32,6 +32,7 @@ SUPPORTED_LANGUAGES: List[LanguageInfo] = [
     LanguageInfo(code="ko", name="Korean", native_name="한국어", script="Hangul", priority=17),
     LanguageInfo(code="zh", name="Chinese", native_name="中文", script="Han", priority=18),
     LanguageInfo(code="ru", name="Russian", native_name="Русский", script="Cyrillic", priority=19),
+    LanguageInfo(code="kha", name="Khasi", native_name="Ka Ktien Khasi", script="Latin", providers=["khasi_trained", "gemini", "groq", "openai"], priority=20),
 ]
 
 LANGUAGE_MAP: Dict[str, LanguageInfo] = {lang.code: lang for lang in SUPPORTED_LANGUAGES}

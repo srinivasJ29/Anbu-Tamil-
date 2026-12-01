@@ -86,11 +86,12 @@ def _save_history(
 @router.get("/health")
 async def health_check():
     settings = get_settings()
+    from app.providers.translation_provider import is_valid_api_key
     return {
         "status": "ok",
         "app_name": settings.APP_NAME,
-        "gemini_configured": bool(settings.GEMINI_API_KEY),
-        "openai_configured": bool(settings.OPENAI_API_KEY),
+        "gemini_configured": is_valid_api_key(settings.GEMINI_API_KEY),
+        "openai_configured": is_valid_api_key(settings.OPENAI_API_KEY),
     }
 
 
@@ -1137,6 +1138,71 @@ async def tamilvision_telemetry():
         return collector.get_summary()
     except Exception as e:
         return {"status": "degraded", "error": str(e)}
+
+
+# ---------------------------------------------------------------------------
+# TamilVision AI - Khasi Trained Bidirectional Translation API
+# ---------------------------------------------------------------------------
+@router.post("/tamilvision/khasi/translate", response_model=TranslationResponse)
+async def tamilvision_khasi_translate(payload: TextTranslateRequest):
+    """
+    Direct inference endpoint for the trained Khasi <-> English Seq2Seq model,
+    with optional cloud API fallback when direction is outside kha <-> en.
+    """
+    start = time.perf_counter()
+    local_detect = detect_language_local(payload.text)
+    src = (payload.source_language or "auto").lower()
+    if src == "auto":
+        src = local_detect.detected_language
+    tgt = (payload.target_language or "en").lower()
+
+    if src == tgt:
+        return TranslationResponse(
+            request_id=str(uuid.uuid4()),
+            status="completed",
+            detected_language=src,
+            target_language=tgt,
+            original_content=payload.text,
+            translated_content=payload.text.strip(),
+            processing_duration_ms=int((time.perf_counter() - start) * 1000),
+            provider="passthrough",
+            metadata={"is_mixed": local_detect.is_mixed, "is_tanglish": local_detect.is_tanglish},
+        )
+
+    from app.providers.translation_provider import KhasiTrainedProvider
+
+    provider_used = "khasi_trained"
+    try:
+        translated, detected = await KhasiTrainedProvider().translate(
+            text=payload.text,
+            source_language=src,
+            target_language=tgt,
+            style=payload.style,
+        )
+    except ProviderError:
+        translation_router = TranslationRouter()
+        try:
+            translated, detected, provider_used = await translation_router.translate(
+                text=payload.text,
+                source_language=src,
+                target_language=tgt,
+                style=payload.style,
+            )
+        except ProviderError as err:
+            raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(err))
+
+    duration_ms = int((time.perf_counter() - start) * 1000)
+    return TranslationResponse(
+        request_id=str(uuid.uuid4()),
+        status="completed",
+        detected_language=detected,
+        target_language=tgt,
+        original_content=payload.text,
+        translated_content=translated,
+        processing_duration_ms=duration_ms,
+        provider=provider_used,
+        metadata={"is_mixed": local_detect.is_mixed, "is_tanglish": local_detect.is_tanglish},
+    )
 
 
 

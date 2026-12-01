@@ -70,24 +70,25 @@ body {
   border-bottom: 1px solid var(--glass-border);
 }
 
-/* Primary Button: Ink fill, 12px radius, slight lift, focus ring */
+/* Primary Button: Vibrant Amber-Orange Gradient with Glow */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--button-primary-bg);
-  color: var(--button-primary-text);
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #dc2626 100%);
+  color: #ffffff;
   border-radius: 12px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.625rem 1.25rem;
   font-size: 0.875rem;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 14px -2px rgba(234, 88, 12, 0.45);
 }
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 20px -2px rgba(234, 88, 12, 0.6);
+  filter: brightness(1.05);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -236,16 +237,36 @@ body {
   .hero-ref > div:not(.college) { grid-column: auto; }
 }
 
-/* College Crest and Patron Framing with Signature Noir Shadow */
-.crest {
-  width: var(--pw);
-  height: var(--ph);
-  object-fit: contain;
+/* College Crest & Anbu IoT Dual Lockup */
+.side-logo-container {
+  width: clamp(92px, 9vw, 120px);
+  height: clamp(92px, 9vw, 120px);
   background: #ffffff;
-  border-radius: 28px;
-  padding: 14px;
-  border: 1px solid var(--ink);
-  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.55), 0 0 0 6px var(--bg), 0 0 0 7px var(--mist);
+  border-radius: 20px;
+  padding: 10px;
+  border: 1.5px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 16px 36px -12px rgba(245, 158, 11, 0.22), 0 0 0 3px var(--bg), 0 0 0 4px rgba(245, 158, 11, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dark .side-logo-container {
+  background: #18181b;
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 0 0 3px var(--bg), 0 0 0 4px rgba(245, 158, 11, 0.2);
+}
+
+.side-logo-container:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 22px 42px -12px rgba(245, 158, 11, 0.35);
+}
+
+.side-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .pf {
@@ -254,26 +275,31 @@ body {
   height: var(--ph);
 }
 
+/* Full Vibrant Color Portraits with Warm Golden Frame */
 .ph-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 28px;
-  filter: grayscale(1) contrast(1.12) brightness(1.03);
-  border: 1px solid var(--ink);
-  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.55), 0 0 0 6px var(--bg), 0 0 0 7px var(--mist);
+  filter: contrast(1.04) saturate(1.1);
+  border: 2px solid rgba(245, 158, 11, 0.4);
+  box-shadow: 0 25px 60px -20px rgba(245, 158, 11, 0.25), 0 0 0 5px var(--bg), 0 0 0 7px rgba(245, 158, 11, 0.2);
+  transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .cap {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  background: #111111;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: linear-gradient(135deg, rgba(17, 17, 17, 0.94), rgba(38, 26, 12, 0.94));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  backdrop-filter: blur(12px);
   color: #ffffff;
   border-radius: 16px;
   padding: 10px 14px;
   text-align: left;
+  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.5);
 }
 
 .dots {
@@ -295,6 +321,30 @@ body {
   0% { transform: scaleX(0); }
   33.3% { transform: scaleX(1); }
   33.4%, 100% { transform: scaleX(0); }
+}
+
+/* OCR Laser Scanning Animation */
+@keyframes scanLaser {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 96%; opacity: 0; }
+}
+
+/* Liquid Glass Specular Edge Glow */
+.liquid-glass-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.dark .liquid-glass-card {
+  background: linear-gradient(135deg, rgba(16, 20, 48, 0.75) 0%, rgba(9, 13, 34, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Respect user's motion preference */

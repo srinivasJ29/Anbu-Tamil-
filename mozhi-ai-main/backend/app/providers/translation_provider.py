@@ -1,9 +1,11 @@
 import asyncio
 import json
 import logging
+import re
 from abc import ABC, abstractmethod
 from typing import Optional, Tuple
 
+import httpx
 from google import genai
 from google.genai import types
 from openai import AsyncOpenAI
@@ -12,6 +14,14 @@ from app.core.config import get_settings
 from app.core.languages import get_language_by_code
 
 logger = logging.getLogger(__name__)
+
+
+def is_valid_api_key(key: Optional[str]) -> bool:
+    if not key:
+        return False
+    k = key.strip()
+    return bool(k and not k.startswith("your_") and not k.startswith("change-") and len(k) > 10)
+
 
 TRANSLATION_SYSTEM_INSTRUCTION = """You are an expert multilingual translator specializing in Indian and international languages, particularly Tamil and English.
 
@@ -62,7 +72,7 @@ class GeminiTranslationProvider(TranslationProvider):
     def __init__(self, api_key: str, model: str):
         self.api_key = api_key
         self.model = model
-        self.client = genai.Client(api_key=api_key) if api_key else None
+        self.client = genai.Client(api_key=api_key) if is_valid_api_key(api_key) else None
 
     async def translate(
         self,
@@ -142,7 +152,7 @@ class OpenAITranslationProvider(TranslationProvider):
     def __init__(self, api_key: str, model: str):
         self.api_key = api_key
         self.model = model
-        self.client = AsyncOpenAI(api_key=api_key) if api_key else None
+        self.client = AsyncOpenAI(api_key=api_key, max_retries=0) if is_valid_api_key(api_key) else None
 
     async def translate(
         self,
@@ -187,7 +197,14 @@ class OpenAITranslationProvider(TranslationProvider):
             return translated, detected
         except Exception as exc:
             logger.exception("OpenAI translation error")
-            raise ProviderError(f"OpenAI translation failed: {exc}", self.name, retryable=True)
+            err_msg = str(exc)
+            retryable = not (
+                "insufficient_quota" in err_msg
+                or "credit_balance_exhausted" in err_msg
+                or "invalid_api_key" in err_msg
+                or "429" in err_msg
+            )
+            raise ProviderError(f"OpenAI translation failed: {exc}", self.name, retryable=retryable)
 
 
 class GroqTranslationProvider(TranslationProvider):
@@ -198,7 +215,7 @@ class GroqTranslationProvider(TranslationProvider):
         self.model = model
         self.client = (
             AsyncOpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
-            if api_key
+            if is_valid_api_key(api_key)
             else None
         )
 
@@ -248,8 +265,134 @@ class GroqTranslationProvider(TranslationProvider):
             raise ProviderError(f"Groq translation failed: {exc}", self.name, retryable=True)
 
 
+class FreeUniversalTranslationProvider(TranslationProvider):
+    name = "universal_free"
+    _ERROR_MARKERS = (
+        "QUERY LENGTH LIMIT",
+        "PLEASE SELECT TWO DISTINCT",
+        "IS AN INVALID SOURCE LANGUAGE",
+        "IS AN INVALID TARGET LANGUAGE",
+        "MYMEMORY WARNING",
+        "NO QUERY SPECIFIED",
+    )
+
+    def __init__(self):
+        self._client: Optional[httpx.AsyncClient] = None
+
+    async def _get_client(self) -> httpx.AsyncClient:
+        if self._client is None or self._client.is_closed:
+            self._client = httpx.AsyncClient(timeout=12.0)
+        return self._client
+
+    @classmethod
+    def _is_error_text(cls, value: str) -> bool:
+        upper = (value or "").strip().upper()
+        return any(marker in upper for marker in cls._ERROR_MARKERS)
+
+    async def _translate_single_chunk(
+        self, client: httpx.AsyncClient, chunk: str, src: str, tgt: str
+    ) -> Optional[str]:
+        clean = chunk.strip()
+        if not clean:
+            return chunk
+        try:
+            sl = src.lower()
+            tl = tgt.lower()
+            if sl == "auto" or sl == tl or sl == "kha" or tl == "kha":
+                return None
+            resp = await client.get(
+                "https://api.mymemory.translated.net/get",
+                params={"q": clean, "langpair": f"{sl}|{tl}"},
+            )
+            if resp.status_code == 200:
+                data = resp.json()
+                if data.get("responseStatus", 200) != 200:
+                    return None
+                resp_data = data.get("responseData") or {}
+                translated = (resp_data.get("translatedText") or "").strip()
+                if self._is_error_text(translated):
+                    translated = ""
+                # Filter out known spam/low-quality crowdsourced mismatches on Tamil->English
+                if translated and sl == "ta" and tl == "en":
+                    if "dosto" in translated.lower() or "ladkiyon" in translated.lower():
+                        translated = ""
+                if not translated or translated == clean:
+                    for m in data.get("matches", []):
+                        cand = (m.get("translation") or "").strip()
+                        if (
+                            cand
+                            and cand != clean
+                            and not self._is_error_text(cand)
+                            and "dosto" not in cand.lower()
+                            and "ladkiyon" not in cand.lower()
+                        ):
+                            translated = cand
+                            break
+                if translated and translated != clean and not self._is_error_text(translated):
+                    return translated
+        except Exception as exc:
+            logger.warning("Free universal translation chunk error: %s", exc)
+
+        return None
+
+    async def translate(
+        self,
+        text: str,
+        source_language: str,
+        target_language: str,
+        style: str = "Natural",
+    ) -> Tuple[str, str]:
+        if not text or not text.strip():
+            return "", source_language
+
+        src = (source_language or "auto").lower()
+        tgt = (target_language or "en").lower()
+        if src in ("auto", "kha") or tgt == "kha" or src == tgt:
+            raise ProviderError(
+                f"Universal free translator cannot handle pair {src}->{tgt}",
+                self.name,
+                retryable=False,
+            )
+
+        client = await self._get_client()
+
+        # Chunk by both character count (<=280) and UTF-8 bytes (<=380) to stay safely under 500-byte API limits
+        if len(text) > 280 or len(text.encode("utf-8")) > 380:
+            parts = re.split(r'(\n+|[\.\?\!\;]\s+)', text)
+            chunks = []
+            curr = ""
+            for p in parts:
+                cand = curr + p
+                if len(cand) <= 280 and len(cand.encode("utf-8")) <= 380:
+                    curr = cand
+                else:
+                    if curr:
+                        chunks.append(curr)
+                    curr = p
+            if curr:
+                chunks.append(curr)
+
+            tasks = [self._translate_single_chunk(client, c, src, tgt) for c in chunks]
+            translated_chunks = await asyncio.gather(*tasks)
+            if all(tc is None for tc in translated_chunks):
+                raise ProviderError("Universal free translator failed on all chunks", self.name, retryable=False)
+            translated = "".join(tc if tc is not None else orig for tc, orig in zip(translated_chunks, chunks))
+        else:
+            translated = await self._translate_single_chunk(client, text, src, tgt)
+
+        if translated and translated.strip() and translated.strip() != text.strip():
+            return translated, src
+
+        raise ProviderError("Universal free translator could not translate text", self.name, retryable=False)
+
+
 class LocalTamilVisionProvider(TranslationProvider):
     name = "tamilvision_local"
+
+    def __init__(self, mode: str = "all"):
+        # mode='thirukkural' checks only exact/fuzzy literary couplets;
+        # mode='fallback' runs local Seq2Seq Transformer after online providers.
+        self.mode = mode
 
     async def translate(
         self,
@@ -259,39 +402,135 @@ class LocalTamilVisionProvider(TranslationProvider):
         style: str = "Natural",
     ) -> Tuple[str, str]:
         """Free offline local neural and classical intelligence provider."""
+        src = (source_language or "auto").lower()
+        tgt = (target_language or "en").lower()
+        if src not in ("ta", "auto") or tgt not in ("en", "auto"):
+            raise ProviderError("Local TamilVision model only translates Tamil to English", self.name, retryable=False)
         try:
-            # 1. Classical Thirukkural lookup match
             from app.api.v1.router import get_tamilvision_pipeline
             pipeline = get_tamilvision_pipeline()
-            if pipeline and pipeline.thirukkural_engine:
-                match = pipeline.thirukkural_engine.match_couplet(text, min_similarity=0.55)
-                if match:
-                    return match["english_translation"], "ta"
 
-            # 2. Local Seq2Seq Transformer model
-            if pipeline and pipeline.translator:
-                res = pipeline.translator.translate(text)
-                if res and res.strip():
-                    return res.strip(), "ta"
+            if self.mode in ("all", "thirukkural"):
+                if pipeline and pipeline.thirukkural_engine:
+                    match = pipeline.thirukkural_engine.match_couplet(text, min_similarity=0.55)
+                    if match:
+                        return match["english_translation"], "ta"
 
-            return text, source_language
+            if self.mode in ("all", "fallback"):
+                if pipeline and pipeline.translator:
+                    res = pipeline.translator.translate(text)
+                    if res and res.strip() and res.strip() != text.strip():
+                        return res.strip(), "ta"
+
+            raise ProviderError("Local TamilVision model did not match", self.name, retryable=False)
+        except ProviderError:
+            raise
         except Exception as exc:
             logger.warning("Local TamilVision provider error: %s", exc)
-            return text, source_language
+            raise ProviderError(f"Local TamilVision error: {exc}", self.name, retryable=False)
+
+
+class KhasiTrainedProvider(TranslationProvider):
+    name = "khasi_trained"
+    _translator = None
+
+    @classmethod
+    def get_translator(cls):
+        if cls._translator is None:
+            import os
+            import sys
+
+            candidates = [
+                os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "TamilVision-AI")),
+                os.path.abspath(os.path.join(os.getcwd(), "TamilVision-AI")),
+                os.path.abspath(os.path.join(os.getcwd(), "..", "TamilVision-AI")),
+            ]
+            for c in candidates:
+                if os.path.exists(c) and c not in sys.path:
+                    sys.path.insert(0, c)
+
+            ckpt = None
+            tok = None
+            for c in candidates:
+                cand_ckpt = os.path.join(c, "ml", "checkpoints", "translation", "khasi", "best_khasi_seq2seq.pt")
+                cand_tok = os.path.join(c, "ml", "checkpoints", "translation", "khasi", "khasi_bpe_tokenizer.json")
+                if os.path.exists(cand_ckpt) and os.path.exists(cand_tok):
+                    ckpt, tok = cand_ckpt, cand_tok
+                    break
+
+            if ckpt and tok:
+                from ml.translation.inference.khasi_translator import KhasiBidirectionalTranslator
+                cls._translator = KhasiBidirectionalTranslator(ckpt, tok, device="cpu")
+        return cls._translator
+
+    async def translate(
+        self,
+        text: str,
+        source_language: str,
+        target_language: str,
+        style: str = "Natural",
+    ) -> Tuple[str, str]:
+        src = (source_language or "auto").lower()
+        tgt = (target_language or "en").lower()
+        if src != "kha" and tgt != "kha":
+            raise ProviderError("KhasiTrainedProvider only handles Khasi (kha) pairs", self.name, retryable=False)
+
+        translator = self.get_translator()
+        if translator is None:
+            raise ProviderError("Trained Khasi model checkpoint not available", self.name, retryable=False)
+
+        if src == "kha" and tgt in ("en", "auto"):
+            out = await asyncio.to_thread(translator.translate, text, "kha->en")
+            if out and out.strip():
+                return out.strip(), "kha"
+        elif tgt == "kha" and src in ("en", "auto"):
+            out = await asyncio.to_thread(translator.translate, text, "en->kha")
+            if out and out.strip():
+                return out.strip(), "en"
+        elif src == "kha" and tgt not in ("en", "kha", "auto"):
+            en_text = await asyncio.to_thread(translator.translate, text, "kha->en")
+            if en_text and en_text.strip():
+                pivoted, _ = await FreeUniversalTranslationProvider().translate(
+                    text=en_text.strip(),
+                    source_language="en",
+                    target_language=tgt,
+                    style=style,
+                )
+                if pivoted and pivoted.strip():
+                    return pivoted.strip(), "kha"
+        elif tgt == "kha" and src not in ("en", "kha", "auto"):
+            en_text, _ = await FreeUniversalTranslationProvider().translate(
+                text=text,
+                source_language=src,
+                target_language="en",
+                style=style,
+            )
+            if en_text and en_text.strip():
+                out = await asyncio.to_thread(translator.translate, en_text.strip(), "en->kha")
+                if out and out.strip():
+                    return out.strip(), src
+
+        raise ProviderError("Trained Khasi model supports kha <-> en pairs", self.name, retryable=False)
 
 
 class TranslationRouter:
     def __init__(self):
         settings = get_settings()
         self.providers: list[TranslationProvider] = []
-        if settings.GROQ_API_KEY:
+        if settings.GROQ_API_KEY and is_valid_api_key(settings.GROQ_API_KEY):
             self.providers.append(GroqTranslationProvider(settings.GROQ_API_KEY, settings.GROQ_MODEL))
-        if settings.GEMINI_API_KEY:
+        if settings.GEMINI_API_KEY and is_valid_api_key(settings.GEMINI_API_KEY):
             self.providers.append(GeminiTranslationProvider(settings.GEMINI_API_KEY, settings.GEMINI_MODEL))
-        if settings.OPENAI_API_KEY:
+        if settings.OPENAI_API_KEY and is_valid_api_key(settings.OPENAI_API_KEY):
             self.providers.append(OpenAITranslationProvider(settings.OPENAI_API_KEY, settings.OPENAI_MODEL))
-        # Always register local free offline translation provider as guarantee
-        self.providers.append(LocalTamilVisionProvider())
+        # Trained Khasi <-> English Seq2Seq + 524k TM model
+        self.providers.append(KhasiTrainedProvider())
+        # Classical Thirukkural exact/fuzzy match (instant, 0ms)
+        self.providers.append(LocalTamilVisionProvider(mode="thirukkural"))
+        # Universal free translation provider for all Indian & international languages
+        self.providers.append(FreeUniversalTranslationProvider())
+        # Offline local Tamil Seq2Seq Transformer fallback when online providers fail
+        self.providers.append(LocalTamilVisionProvider(mode="fallback"))
 
     async def translate(
         self,
@@ -308,14 +547,23 @@ class TranslationRouter:
                 retryable=False,
             )
 
+        effective_source = (source_language or "auto").lower()
+        effective_target = (target_language or "en").lower()
+        if effective_source == "auto":
+            from app.services.translation.language_detector import detect_language_local
+            effective_source = detect_language_local(text).detected_language
+
+        if effective_source == effective_target:
+            return text.strip(), effective_source, "passthrough"
+
         last_error: Optional[Exception] = None
         for provider in self.providers:
             for attempt in range(2):
                 try:
                     translated, detected = await provider.translate(
                         text=text,
-                        source_language=source_language,
-                        target_language=target_language,
+                        source_language=effective_source,
+                        target_language=effective_target,
                         style=style,
                     )
                     return translated, detected, provider.name

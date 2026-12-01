@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Anbu Tamil</string>
+    <string name="title_activity_main">Anbu Tamil</string>
+    <string name="package_name">org.anbutamil.app</string>
+    <string name="custom_url_scheme">org.anbutamil.app</string>
+</resources>
