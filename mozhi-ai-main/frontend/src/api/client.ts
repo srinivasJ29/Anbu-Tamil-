@@ -13,9 +13,50 @@ import {
   toAppError,
 } from './errors';
 
+import { isCapacitorNative } from './mobileEngine';
+
 const DEFAULT_TIMEOUT_MS = 25000;
+export const BACKEND_URL_STORAGE_KEY = 'anbu-tamil-backend-url';
+
+export function getConfiguredBackendUrl(): string {
+  try {
+    return (window.localStorage?.getItem(BACKEND_URL_STORAGE_KEY) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+export function setConfiguredBackendUrl(rawUrl: string): string {
+  const cleaned = (rawUrl || '').trim().replace(/\/+$/, '');
+  const normalized = cleaned
+    ? cleaned.endsWith('/api/v1')
+      ? cleaned
+      : `${cleaned}/api/v1`
+    : '';
+  try {
+    if (normalized) {
+      window.localStorage?.setItem(BACKEND_URL_STORAGE_KEY, normalized);
+    } else {
+      window.localStorage?.removeItem(BACKEND_URL_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage unavailability
+  }
+  return normalized;
+}
+
+export function shouldUseStandaloneMobile(): boolean {
+  if (!isCapacitorNative()) return false;
+  const custom = getConfiguredBackendUrl();
+  const envUrl = (import.meta.env.VITE_API_BASE_URL || '').trim();
+  return !custom && !envUrl;
+}
 
 export function getApiBaseUrl(): string {
+  const custom = getConfiguredBackendUrl();
+  if (custom) {
+    return custom.replace(/\/+$/, '');
+  }
   const envUrl = import.meta.env.VITE_API_BASE_URL;
   if (envUrl && typeof envUrl === 'string' && envUrl.trim().length > 0) {
     return envUrl.trim().replace(/\/+$/, '');

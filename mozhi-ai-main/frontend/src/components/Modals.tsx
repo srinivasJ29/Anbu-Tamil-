@@ -1,9 +1,25 @@
-import { useEffect } from 'react';
-import { X, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { X, ShieldCheck, Server } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
+import { getConfiguredBackendUrl, setConfiguredBackendUrl } from '../api/client';
 
 export function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { theme, setTheme } = useAppStore();
+  const [serverUrl, setServerUrl] = useState('');
+  const [savedNote, setSavedNote] = useState('');
+
+  useEffect(() => {
+    if (open) {
+      setServerUrl(getConfiguredBackendUrl());
+      setSavedNote('');
+    }
+  }, [open]);
+
+  const handleSaveServerUrl = () => {
+    const normalized = setConfiguredBackendUrl(serverUrl);
+    setServerUrl(normalized);
+    setSavedNote(normalized ? 'Custom backend saved' : 'Standalone mobile mode active');
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -51,6 +67,33 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
               <option value="light">Light (Noir White)</option>
               <option value="dark">Dark (Deep Ink)</option>
             </select>
+          </div>
+
+          <div className="rounded-xl border border-[var(--mist)] bg-[var(--bg)] p-4 text-xs text-[var(--steel)]">
+            <div className="mb-2 flex items-center gap-2 font-semibold text-[var(--ink)]">
+              <Server className="h-4 w-4 text-[var(--ink)]" />
+              <span>Optional Backend Server URL (Mobile / LAN)</span>
+            </div>
+            <p className="mb-2 leading-relaxed">
+              Leave blank for standalone mobile mode, or enter your LAN/cloud FastAPI URL (e.g. http://192.168.1.10:8000) to use full local NLLB-200 &amp; OCR/ASR models.
+            </p>
+            <div className="flex gap-2">
+              <input
+                type="url"
+                value={serverUrl}
+                onChange={(e) => setServerUrl(e.target.value)}
+                placeholder="Standalone Auto (or http://192.168.x.x:8000)"
+                className="flex-1 rounded-lg border border-[var(--mist)] bg-[var(--card-bg)] px-2.5 py-1.5 text-xs text-[var(--ink)] outline-none focus:ring-1 focus:ring-[var(--ink)]"
+              />
+              <button
+                type="button"
+                onClick={handleSaveServerUrl}
+                className="rounded-lg bg-[var(--ink)] px-3 py-1.5 text-xs font-semibold text-[var(--bg)] hover:opacity-90"
+              >
+                Save
+              </button>
+            </div>
+            {savedNote && <p className="mt-1.5 text-[11px] font-semibold text-emerald-500">{savedNote}</p>}
           </div>
 
           <div className="rounded-xl border border-[var(--mist)] bg-[var(--bg)] p-4 text-xs text-[var(--steel)]">

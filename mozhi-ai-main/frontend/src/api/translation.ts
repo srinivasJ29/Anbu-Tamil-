@@ -8,8 +8,9 @@
  * - GET /tamilvision/tts
  */
 
-import { getApiBaseUrl, requestBlob, requestJson } from './client';
+import { getApiBaseUrl, requestBlob, requestJson, shouldUseStandaloneMobile } from './client';
 import { EmptyContentError } from './errors';
+import { translateStandaloneMobile } from './mobileEngine';
 import type { LanguageInfo, TranslationResponse, TranslationStyle } from './types';
 
 const FALLBACK_LANGUAGES: LanguageInfo[] = [
@@ -35,108 +36,13 @@ const FALLBACK_LANGUAGES: LanguageInfo[] = [
   { code: 'kha', name: 'Khasi', native_name: 'Ka Ktien Khasi', script: 'Latin', rtl: false, providers: ['khasi_trained', 'gemini', 'groq'], priority: 20 },
 ];
 
-function detectClientSourceLang(text: string): string {
-  if (/[\u0B80-\u0BFF]/.test(text)) return 'ta';
-  if (/[\u0900-\u097F]/.test(text)) return 'hi';
-  if (/[\u0C00-\u0C7F]/.test(text)) return 'te';
-  if (/[\u0D00-\u0D7F]/.test(text)) return 'ml';
-  if (/[\u0C80-\u0CFF]/.test(text)) return 'kn';
-  if (/[\u0980-\u09FF]/.test(text)) return 'bn';
-  if (/[ïÏñÑ]/.test(text) || /\b(kumno|khublei|sngewbha|kaba|kiba|jong|hynrei|shnong|nga|phi|ngi|ngam|shano|balei|khynnah|mynta|hangne|hangno|kyrteng|kwah|pule|leit)\b/i.test(text)) {
-    return 'kha';
-  }
-  return 'en';
-}
-
-const MYMEMORY_ERROR_MARKERS = [
-  'QUERY LENGTH LIMIT',
-  'PLEASE SELECT TWO DISTINCT',
-  'IS AN INVALID',
-  'MYMEMORY WARNING',
-  'NO QUERY SPECIFIED',
-];
-
 async function directUniversalTranslate(
   text: string,
   sourceLang: string,
   targetLang: string,
-  _style: TranslationStyle
+  style: TranslationStyle
 ): Promise<TranslationResponse> {
-  const start = performance.now();
-  const sl = sourceLang === 'auto' ? detectClientSourceLang(text) : sourceLang.toLowerCase();
-  const tl = targetLang.toLowerCase();
-
-  if (sl === tl) {
-    return {
-      request_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-      status: 'completed',
-      detected_language: sl,
-      target_language: targetLang,
-      original_content: text,
-      translated_content: text,
-      processing_duration_ms: Math.round(performance.now() - start),
-      provider: 'passthrough',
-      metadata: { is_mixed: false, is_tanglish: false },
-    };
-  }
-
-  if (sl === 'kha' || tl === 'kha') {
-    throw new Error('Khasi translation requires the backend service. Please ensure the backend server is running.');
-  }
-
-  try {
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 280))}&langpair=${encodeURIComponent(`${sl}|${tl}`)}`;
-    const res = await fetch(url);
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.responseStatus && data.responseStatus !== 200) {
-        throw new Error(data?.responseDetails || 'Translation provider returned an error.');
-      }
-      let translated = data?.responseData?.translatedText?.trim() || '';
-      const isErr = (s: string) =>
-        MYMEMORY_ERROR_MARKERS.some((marker) => s.toUpperCase().includes(marker));
-      if (!translated || translated === text || isErr(translated)) {
-        translated = '';
-        if (Array.isArray(data?.matches)) {
-          for (const m of data.matches) {
-            const cand = (m.translation || '').trim();
-            if (cand && cand !== text && !isErr(cand)) {
-              translated = cand;
-              break;
-            }
-          }
-        }
-      }
-
-      if (translated && !isErr(translated)) {
-        return {
-          request_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-          status: 'completed',
-          detected_language: sl,
-          target_language: targetLang,
-          original_content: text,
-          translated_content: translated,
-          processing_duration_ms: Math.round(performance.now() - start),
-          provider: 'universal_free',
-          metadata: { is_mixed: false, is_tanglish: false },
-        };
-      }
-    }
-  } catch (err) {
-    console.error('Direct translation fallback failed:', err);
-  }
-
-  return {
-    request_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-    status: 'completed',
-    detected_language: sl,
-    target_language: targetLang,
-    original_content: text,
-    translated_content: text,
-    processing_duration_ms: Math.round(performance.now() - start),
-    provider: 'fallback',
-    metadata: { is_mixed: false, is_tanglish: false },
-  };
+  return await translateStandaloneMobile(text, sourceLang, targetLang, style);
 }
 
 export const translationApi = {
@@ -144,10 +50,13 @@ export const translationApi = {
    * Fetches supported language inventory.
    */
   async getLanguages(): Promise<LanguageInfo[]> {
+    if (shouldUseStandaloneMobile()) {
+      return FALLBACK_LANGUAGES;
+    }
     try {
       const data = await requestJson<{ languages: LanguageInfo[] }>('/languages', {
         method: 'GET',
-        timeoutMs: 8000,
+        timeoutMs: 6000,
       });
       if (data && Array.isArray(data.languages) && data.languages.length > 0) {
         return data.languages;
@@ -173,6 +82,15 @@ export const translationApi = {
       throw new EmptyContentError('Please enter text to translate.');
     }
 
+    if (shouldUseStandaloneMobile()) {
+      return await translateStandaloneMobile(
+        trimmed,
+        params.source_language,
+        params.target_language,
+        params.style
+      );
+    }
+
     try {
       return await requestJson<TranslationResponse>('/translate/text', {
         method: 'POST',
@@ -191,7 +109,7 @@ export const translationApi = {
       if (err?.name === 'AbortError' || err instanceof EmptyContentError) {
         throw err;
       }
-      console.warn('Backend translation failed, falling back to universal translator:', err);
+      console.warn('Backend translation unavailable, using standalone mobile engine:', err);
       return await directUniversalTranslate(
         trimmed,
         params.source_language,

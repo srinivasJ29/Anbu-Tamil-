@@ -9,6 +9,7 @@ import {
   Share2,
 } from 'lucide-react';
 import { translationApi } from '../api/translation';
+import { shouldUseStandaloneMobile } from '../api/client';
 
 interface OutputActionsProps {
   text: string;
@@ -52,6 +53,25 @@ export function OutputActions({
       return;
     }
 
+    const speakViaWebSpeech = () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = language === 'ta' ? 'ta-IN' : language;
+        utter.onend = () => setSpeaking(false);
+        utter.onerror = () => setSpeaking(false);
+        setSpeaking(true);
+        window.speechSynthesis.speak(utter);
+      } else {
+        setSpeaking(false);
+      }
+    };
+
+    if (shouldUseStandaloneMobile()) {
+      speakViaWebSpeech();
+      return;
+    }
+
     // Try high-fidelity backend TamilVision TTS first
     try {
       const audioUrl = translationApi.getTTSAudioUrl(text, language);
@@ -60,35 +80,11 @@ export function OutputActions({
       setSpeaking(true);
 
       audio.onended = () => setSpeaking(false);
-      audio.onerror = () => {
-        // Fallback to browser Web Speech API
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = language === 'ta' ? 'ta-IN' : language;
-          utter.onend = () => setSpeaking(false);
-          utter.onerror = () => setSpeaking(false);
-          window.speechSynthesis.speak(utter);
-        } else {
-          setSpeaking(false);
-        }
-      };
+      audio.onerror = speakViaWebSpeech;
 
-      audio.play().catch(() => {
-        // Browser autoplay or network fallback to Web Speech
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = language === 'ta' ? 'ta-IN' : language;
-          utter.onend = () => setSpeaking(false);
-          utter.onerror = () => setSpeaking(false);
-          window.speechSynthesis.speak(utter);
-        } else {
-          setSpeaking(false);
-        }
-      });
+      audio.play().catch(speakViaWebSpeech);
     } catch {
-      setSpeaking(false);
+      speakViaWebSpeech();
     }
   };
 

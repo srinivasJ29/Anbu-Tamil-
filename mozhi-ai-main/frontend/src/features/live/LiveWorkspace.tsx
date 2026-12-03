@@ -2,10 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, AlertCircle, Radio, Sparkles } from 'lucide-react';
 import { useAppStore } from '../../stores/useAppStore';
 import { OutputActions } from '../../components/OutputActions';
+import { translationApi } from '../../api/translation';
+import { getApiBaseUrl, shouldUseStandaloneMobile } from '../../api/client';
 
-const WS_BASE =
-  import.meta.env.VITE_WS_BASE_URL ||
-  `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/api/v1`;
+function getWsBaseUrl(): string {
+  if (import.meta.env.VITE_WS_BASE_URL) {
+    return import.meta.env.VITE_WS_BASE_URL;
+  }
+  try {
+    const apiUrl = getApiBaseUrl();
+    if (apiUrl.startsWith('http://') || apiUrl.startsWith('https://')) {
+      return apiUrl.replace(/^http/, 'ws');
+    }
+  } catch {
+    // fallback
+  }
+  return `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/api/v1`;
+}
 
 export function LiveWorkspace() {
   const { sourceLanguage, targetLanguage, style, setDetectedLanguage } = useAppStore();
@@ -106,26 +119,33 @@ export function LiveWorkspace() {
     }
 
     try {
-      const ws = new WebSocket(`${WS_BASE}/live/translate`);
-      wsRef.current = ws;
-
-      ws.onmessage = (event) => {
+      let ws: WebSocket | null = null;
+      if (!shouldUseStandaloneMobile()) {
         try {
-          const data = JSON.parse(event.data);
-          if (data.status === 'ok') {
-            setTranslatedLines((prev) => [...prev, data.translated_text]);
-            if (data.detected_language) setDetectedLanguage(data.detected_language);
-          } else if (data.status === 'error') {
-            setError(data.detail || 'WebSocket live translation error.');
-          }
-        } catch {
-          // ignore parsing error
-        }
-      };
+          ws = new WebSocket(`${getWsBaseUrl()}/live/translate`);
+          wsRef.current = ws;
 
-      ws.onerror = () => {
-        setError('Real-time streaming connection error. Reconnecting...');
-      };
+          ws.onmessage = (event) => {
+            try {
+              const data = JSON.parse(event.data);
+              if (data.status === 'ok') {
+                setTranslatedLines((prev) => [...prev, data.translated_text]);
+                if (data.detected_language) setDetectedLanguage(data.detected_language);
+              } else if (data.status === 'error') {
+                setError(data.detail || 'WebSocket live translation error.');
+              }
+            } catch {
+              // ignore parsing error
+            }
+          };
+
+          ws.onerror = () => {
+            // Silently fall back to HTTP/mobile translation per spoken segment
+          };
+        } catch {
+          ws = null;
+        }
+      }
 
       const recognition = new SpeechRecognition();
       recognition.continuous = true;
@@ -133,13 +153,13 @@ export function LiveWorkspace() {
       recognition.lang =
         sourceLanguage === 'ta' ? 'ta-IN' : sourceLanguage === 'auto' ? 'ta-IN' : sourceLanguage;
 
-      recognition.onresult = (event: any) => {
+      recognition.onresult = async (event: any) => {
         const last = event.results[event.results.length - 1];
         if (last && last.isFinal) {
           const text = last[0].transcript.trim();
           if (text) {
             setOriginalLines((prev) => [...prev, text]);
-            if (ws.readyState === WebSocket.OPEN) {
+            if (ws && ws.readyState === WebSocket.OPEN) {
               ws.send(
                 JSON.stringify({
                   text,
@@ -148,6 +168,19 @@ export function LiveWorkspace() {
                   style,
                 })
               );
+            } else {
+              try {
+                const res = await translationApi.translateText({
+                  text,
+                  source_language: sourceLanguage,
+                  target_language: targetLanguage,
+                  style,
+                });
+                setTranslatedLines((prev) => [...prev, res.translated_content]);
+                if (res.detected_language) setDetectedLanguage(res.detected_language);
+              } catch {
+                // Keep live session uninterrupted
+              }
             }
           }
         }
